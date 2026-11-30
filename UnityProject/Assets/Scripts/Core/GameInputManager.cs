@@ -1,15 +1,26 @@
-// GameInputManager.cs  — UPDATED V0.3
-// CSVS GOD MODE — Unified input management
-// Supports both property access and method calls seamlessly.
+// GameInputManager.cs — POWER UNKNOWN V0.4.0 (Phase 02)
+// CSVS IT Tech — Centralized Responsive Input Architecture
+// Supports Keyboard, Mouse, Gamepad, Context Switching & Character Wheel.
 
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 namespace CSVS.GodMode.Core
 {
+    public enum InputContext
+    {
+        Gameplay,
+        Vehicle,
+        CharacterWheel,
+        Mehazode,
+        Cutscene,
+        Menu
+    }
+
     public static class GameInputManager
     {
-        // ─── Key mappings (for tests & remapping) ──────────────────────────
+        // ─── Key mappings ──────────────────────────────────────────────────
         public const Key KeySuperPunch       = Key.F;
         public const Key KeyVehicleInteract  = Key.G;
         public const Key KeyGravityTether    = Key.Q;
@@ -17,39 +28,120 @@ namespace CSVS.GodMode.Core
         public const Key KeyCameraToggle     = Key.V;
         public const Key KeyMapToggle        = Key.M;
         public const Key KeyTransform        = Key.T;
+        public const Key KeyCharacterWheel   = Key.LeftAlt;
 
         private static Keyboard K => Keyboard.current;
         private static Mouse    M => Mouse.current;
+        private static Gamepad  G => Gamepad.current;
 
-        // ─── Movement ─────────────────────────────────────────────────────
-        public static Vector2 MoveInput => new Vector2(
-            (K != null ? (K.aKey.isPressed ? -1f : K.dKey.isPressed ? 1f : 0f) : 0f),
-            (K != null ? (K.sKey.isPressed ? -1f : K.wKey.isPressed ? 1f : 0f) : 0f)
-        );
+        // ─── Input Context State ───────────────────────────────────────────
+        public static InputContext CurrentContext { get; set; } = InputContext.Gameplay;
+        public static bool IsInputLocked => CurrentContext == InputContext.Cutscene || CurrentContext == InputContext.Menu;
 
-        public static bool IsSprintHeld() => K != null && K.leftShiftKey.isPressed;
-        public static bool WasJumpTriggered() => K != null && K.spaceKey.wasPressedThisFrame;
+        // ─── Movement Input (Normalized, Normalized Diagonals) ─────────────
+        public static Vector2 MoveInput
+        {
+            get
+            {
+                if (IsInputLocked || CurrentContext == InputContext.CharacterWheel)
+                    return Vector2.zero;
+
+                Vector2 input = Vector2.zero;
+
+                // Keyboard
+                if (K != null)
+                {
+                    if (K.wKey.isPressed) input.y += 1f;
+                    if (K.sKey.isPressed) input.y -= 1f;
+                    if (K.dKey.isPressed) input.x += 1f;
+                    if (K.aKey.isPressed) input.x -= 1f;
+                }
+
+                // Gamepad Left Stick
+                if (G != null && input.sqrMagnitude < 0.01f)
+                {
+                    Vector2 stick = G.leftStick.ReadValue();
+                    if (stick.magnitude > 0.15f) // Deadzone
+                        input = stick;
+                }
+
+                // Diagonal normalization prevents diagonal speed exploit
+                if (input.sqrMagnitude > 1f)
+                    input.Normalize();
+
+                return input;
+            }
+        }
+
+        // ─── Locomotion Modifiers ──────────────────────────────────────────
+        public static bool IsSprintHeld()
+        {
+            if (IsInputLocked || CurrentContext == InputContext.CharacterWheel) return false;
+            return (K != null && K.leftShiftKey.isPressed) || (G != null && G.leftStickButton.isPressed);
+        }
+
+        public static bool WasJumpTriggered()
+        {
+            if (IsInputLocked || CurrentContext == InputContext.CharacterWheel) return false;
+            return (K != null && K.spaceKey.wasPressedThisFrame) || (G != null && G.buttonSouth.wasPressedThisFrame);
+        }
+
+        public static bool WasCrouchTriggered()
+        {
+            if (IsInputLocked || CurrentContext == InputContext.CharacterWheel) return false;
+            return (K != null && (K.leftCtrlKey.wasPressedThisFrame || K.cKey.wasPressedThisFrame)) || (G != null && G.buttonEast.wasPressedThisFrame);
+        }
 
         // Flight controller aliases
-        public static bool IsSprintOrBoostPressed => K != null && K.leftShiftKey.isPressed;
-        public static bool WasAscendTriggered => K != null && K.spaceKey.wasPressedThisFrame;
-        public static bool IsAscendPressed => K != null && K.spaceKey.isPressed;
-        public static bool IsDescendPressed => K != null && (K.leftCtrlKey.isPressed || K.cKey.isPressed);
+        public static bool IsSprintOrBoostPressed => IsSprintHeld();
+        public static bool WasAscendTriggered => WasJumpTriggered();
+        public static bool IsAscendPressed => !IsInputLocked && ((K != null && K.spaceKey.isPressed) || (G != null && G.buttonSouth.isPressed));
+        public static bool IsDescendPressed => !IsInputLocked && ((K != null && (K.leftCtrlKey.isPressed || K.cKey.isPressed)) || (G != null && G.buttonEast.isPressed));
 
-        // Vehicle: G key
-        public static bool WasVehicleInteractTriggered => K != null && K.gKey.wasPressedThisFrame;
+        // ─── Character Selection Wheel (Left Alt / D-Pad) ───────────────────
+        public static bool IsCharacterWheelHeld => K != null && K.leftAltKey.isPressed;
+        public static bool WasCharacterWheelOpened => K != null && K.leftAltKey.wasPressedThisFrame;
+        public static bool WasCharacterWheelClosed => K != null && K.leftAltKey.wasReleasedThisFrame;
+
+        // Direct character hotkeys (1, 2, 3)
+        public static bool WasCharacterSlot1Triggered => (K != null && K.digit1Key.wasPressedThisFrame) || (G != null && G.dpad.left.wasPressedThisFrame);
+        public static bool WasCharacterSlot2Triggered => (K != null && K.digit2Key.wasPressedThisFrame) || (G != null && G.dpad.up.wasPressedThisFrame);
+        public static bool WasCharacterSlot3Triggered => (K != null && K.digit3Key.wasPressedThisFrame) || (G != null && G.dpad.right.wasPressedThisFrame);
+
+        // Character wheel radial cursor vector
+        public static Vector2 WheelSelectionVector
+        {
+            get
+            {
+                if (G != null && G.rightStick.ReadValue().magnitude > 0.2f)
+                    return G.rightStick.ReadValue();
+
+                if (M != null)
+                {
+                    Vector2 screenCenter = new Vector2(Screen.width * 0.5f, Screen.height * 0.5f);
+                    Vector2 mousePos = M.position.ReadValue();
+                    Vector2 dir = mousePos - screenCenter;
+                    if (dir.magnitude > 20f)
+                        return dir.normalized;
+                }
+                return Vector2.zero;
+            }
+        }
+
+        // ─── Actions & Powers ──────────────────────────────────────────────
+        public static bool WasVehicleInteractTriggered => !IsInputLocked && ((K != null && K.gKey.wasPressedThisFrame) || (G != null && G.buttonNorth.wasPressedThisFrame));
         public static bool WasVehicleInteractTriggeredMethod() => WasVehicleInteractTriggered;
 
-        // Powers - Properties and methods
-        public static bool WasSuperPunchTriggered => K != null && K.fKey.wasPressedThisFrame;
-        public static bool WasGravityTetherTriggered => K != null && K.qKey.wasPressedThisFrame;
-        public static bool WasGravityTetherReleased => K != null && K.qKey.wasReleasedThisFrame;
-        public static bool WasGrabInteractTriggered => K != null && K.eKey.wasPressedThisFrame;
-        public static bool WasPrimaryFireTriggered => M != null && M.leftButton.wasPressedThisFrame;
-        public static bool IsPrimaryFireHeld => M != null && M.leftButton.isPressed;
-        public static bool WasSecondaryFireTriggered => M != null && M.rightButton.wasPressedThisFrame;
+        public static bool WasSuperPunchTriggered => !IsInputLocked && CurrentContext != InputContext.CharacterWheel && ((K != null && K.fKey.wasPressedThisFrame) || (G != null && G.buttonWest.wasPressedThisFrame));
+        public static bool WasGravityTetherTriggered => !IsInputLocked && CurrentContext != InputContext.CharacterWheel && ((K != null && K.qKey.wasPressedThisFrame) || (G != null && G.leftShoulder.wasPressedThisFrame));
+        public static bool WasGravityTetherReleased => !IsInputLocked && ((K != null && K.qKey.wasReleasedThisFrame) || (G != null && G.leftShoulder.wasReleasedThisFrame));
+        public static bool WasGrabInteractTriggered => !IsInputLocked && CurrentContext != InputContext.CharacterWheel && ((K != null && K.eKey.wasPressedThisFrame) || (G != null && G.rightShoulder.wasPressedThisFrame));
 
-        // Method variants for invocations
+        public static bool WasPrimaryFireTriggered => !IsInputLocked && CurrentContext != InputContext.CharacterWheel && ((M != null && M.leftButton.wasPressedThisFrame) || (G != null && G.rightTrigger.wasPressedThisFrame));
+        public static bool IsPrimaryFireHeld => !IsInputLocked && CurrentContext != InputContext.CharacterWheel && ((M != null && M.leftButton.isPressed) || (G != null && G.rightTrigger.isPressed));
+        public static bool WasSecondaryFireTriggered => !IsInputLocked && CurrentContext != InputContext.CharacterWheel && ((M != null && M.rightButton.wasPressedThisFrame) || (G != null && G.leftTrigger.wasPressedThisFrame));
+
+        // Method variants for compatibility
         public static bool WasSuperPunchTriggeredMethod() => WasSuperPunchTriggered;
         public static bool WasGravityTetherTriggeredMethod() => WasGravityTetherTriggered;
         public static bool WasGravityTetherReleasedMethod() => WasGravityTetherReleased;
@@ -58,34 +150,42 @@ namespace CSVS.GodMode.Core
         public static bool IsPrimaryFireHeldMethod() => IsPrimaryFireHeld;
         public static bool WasSecondaryFireTriggeredMethod() => WasSecondaryFireTriggered;
 
-        // Transformation: T key (V0.3 new)
-        public static bool WasTransformTriggered => K != null && K.tKey.wasPressedThisFrame;
+        // ─── Mode / Transformation: T key ─────────────────────────────────
+        public static bool WasTransformTriggered => !IsInputLocked && CurrentContext != InputContext.CharacterWheel && ((K != null && K.tKey.wasPressedThisFrame) || (G != null && G.dpad.down.wasPressedThisFrame));
         public static bool WasTransformTriggeredMethod() => WasTransformTriggered;
 
-        // Camera
-        public static bool WasCameraToggleTriggered => K != null && K.vKey.wasPressedThisFrame;
+        // ─── Camera Look ───────────────────────────────────────────────────
+        public static bool WasCameraToggleTriggered => !IsInputLocked && ((K != null && K.vKey.wasPressedThisFrame) || (G != null && G.rightStickButton.wasPressedThisFrame));
         public static bool WasCameraToggleTriggeredMethod() => WasCameraToggleTriggered;
 
-        public static Vector2 LookDelta => M != null ? M.delta.ReadValue() : Vector2.zero;
-        public static Vector2 MouseDelta => M != null ? M.delta.ReadValue() : Vector2.zero;
-        public static float   ScrollDelta => M != null ? M.scroll.ReadValue().y : 0f;
-
-        // UI
-        public static bool WasMapToggleTriggered => K != null && K.mKey.wasPressedThisFrame;
-        public static bool WasMapToggleTriggeredMethod() => WasMapToggleTriggered;
-        public static bool WasPauseTriggered => K != null && K.escapeKey.wasPressedThisFrame;
-        public static bool WasResetTriggered => K != null && K.rKey.wasPressedThisFrame;
-
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
-        public static int WeatherPresetIndex()
+        public static Vector2 LookDelta
         {
-            if (K == null) return -1;
-            if (K.numpad1Key.wasPressedThisFrame) return 0;
-            if (K.numpad2Key.wasPressedThisFrame) return 1;
-            if (K.numpad3Key.wasPressedThisFrame) return 2;
-            if (K.numpad4Key.wasPressedThisFrame) return 3;
-            return -1;
+            get
+            {
+                if (IsInputLocked || CurrentContext == InputContext.CharacterWheel)
+                    return Vector2.zero;
+
+                Vector2 delta = Vector2.zero;
+                if (M != null)
+                    delta += M.delta.ReadValue();
+
+                if (G != null)
+                {
+                    Vector2 stick = G.rightStick.ReadValue();
+                    if (stick.magnitude > 0.15f)
+                        delta += stick * 120f * Time.deltaTime;
+                }
+                return delta;
+            }
         }
-#endif
+
+        public static Vector2 MouseDelta => LookDelta;
+        public static float ScrollDelta => (M != null && !IsInputLocked && CurrentContext != InputContext.CharacterWheel) ? M.scroll.ReadValue().y : 0f;
+
+        // ─── UI & Menus ───────────────────────────────────────────────────
+        public static bool WasMapToggleTriggered => (K != null && K.mKey.wasPressedThisFrame) || (G != null && G.selectButton.wasPressedThisFrame);
+        public static bool WasMapToggleTriggeredMethod() => WasMapToggleTriggered;
+        public static bool WasPauseTriggered => (K != null && K.escapeKey.wasPressedThisFrame) || (G != null && G.startButton.wasPressedThisFrame);
+        public static bool WasResetTriggered => K != null && K.rKey.wasPressedThisFrame;
     }
 }

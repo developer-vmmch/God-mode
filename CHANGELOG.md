@@ -5,6 +5,62 @@ All notable changes to this project are documented in this file in chronological
 
 ---
 
+## [V0.4.0-Phase02] — 2026-11-30 (Comic-Based Three-Character Gameplay, Smooth Controls & Zero-Cost Development)
+
+### Added
+- **Private Comic Vault Isolation (`D:\Development\PowerUnknown-Private\StorySource\`):** Safely archived the founder's 34-page original source comic *Power Unknown: The Intro* outside Git tracking.
+- **Three-Character Roster Architecture (`Assets/Scripts/Characters/`):**
+  - `PlayableCharacterID.cs`: Strictly defines exactly 3 playable character slots (Officer Lourduraj = 0, Strength Hero Raj = 1, Water Girl = 2).
+  - `OfficerGameplayMode.cs`: Implements 4 sequential gameplay modes for Officer Lourduraj in a single slot (Normal Officer, Riot Police Armor, Police Vehicle, Mehazode).
+  - `CharacterDefinition.cs`: Modular scriptable character configuration containing movement profiles, ability metrics, and camera distance mappings.
+  - `CharacterRuntimeState.cs`: Independent persistence for health, energy, world position, rotation, armor durability (250), Mehazode shield integrity (1500), and vehicle occupancy.
+  - `CharacterSwitchManager.cs`: Singleton coordinator managing input ownership, camera handoffs, and ambient standby behavior.
+  - `CharacterAIController.cs`: Ambient standby state machine for inactive heroes to maintain realistic world presence without physics jitter.
+  - `OfficerMehazodeController.cs`: Tactical mode switching (`T`), Kevin AI holographic radar scanning (`RMB`), plasma cannon artillery (`LMB`), and vertical rocket thrusters (`Space`).
+  - `StrengthHeroRajController.cs`: Heavy brawler mechanics including Seismic Ground Slam (`Q`), Super Heavy Object Grab & Throw (`E`), and Titanium Guard (`RMB`).
+  - `WaterGirlController.cs`: Hydro-kinetic continuous water beam (`LMB`), bullet-deflecting Aquatic Barrier (`RMB`), and Operation Freeze cryo-wave (`Q`).
+  - `CentralizedPlayerController.cs`: Kinematic locomotion motor with smooth acceleration, slope projection (45°), step-up offset (0.4m), coyote time (0.15s), and jump buffering (0.12s).
+- **GTA V-Style Character Selection Wheel (`Assets/Scripts/UI/CharacterSelectionWheel.cs`):**
+  - Radial 3-slice HUD interface with slow-motion time dilation (`Time.timeScale = 0.2f`).
+  - Live character portrait display, real-time HP/Energy telemetry bars, and instantaneous commitment upon releasing `Left Alt`.
+  - Direct hotkey selection support via number keys `1`, `2`, and `3`.
+- **Zero-Cost Motion Comic & Cinematic Pipeline (`Assets/Scripts/Cinematics/CinematicManager.cs`):**
+  - Unity `VideoPlayer` architecture with bilingual subtitle rendering (Tamil dialogue voiceover + English translation).
+  - Deterministic input locking (`InputContext.Cutscene`) and graceful fallback for missing media.
+  - Player skip handling (`Space`, `Enter`, Gamepad South) after 1.0s minimum view time.
+- **Automated Phase 02 Test Suite (`Assets/Tests/Editor/Phase02CharacterTests.cs`):**
+  - Unit tests verifying 3 roster slots, 4 officer modes, state independence, input context locking, and wheel math.
+- **Comprehensive Phase 02 Documentation Suite (`Docs/`):**
+  - `Docs/PHASE_02_IMPLEMENTATION_REPORT.md`
+  - `Docs/CHARACTER_ROSTER.md`
+  - `Docs/CHARACTER_SWITCHING_ARCHITECTURE.md`
+  - `Docs/CHARACTER_STATE_SYSTEM.md`
+  - `Docs/OFFICER_MEHAZODE_ARCHITECTURE.md`
+  - `Docs/STRENGTH_HERO_RAJ_PROFILE.md`
+  - `Docs/WATER_GIRL_PROFILE.md`
+  - `Docs/INPUT_ARCHITECTURE.md`
+  - `Docs/SMOOTH_MOVEMENT_REPORT.md`
+  - `Docs/CAMERA_SMOOTHNESS_REPORT.md`
+  - `Docs/ANIMATION_ARCHITECTURE.md`
+  - `Docs/GRAPHICS_QUALITY_STANDARDS.md`
+  - `Docs/FREE_ASSET_REGISTER.md`
+  - `Docs/GOOGLE_FLOW_CINEMATIC_PIPELINE.md`
+  - `Docs/FRAME_PACING_REPORT.md`
+  - `Docs/GAMEPLAY_QA_CHECKLIST.md`
+
+### Changed
+- **Centralized Input Manager (`Assets/Scripts/Core/GameInputManager.cs`):**
+  - Introduced context-sensitive input states (`Gameplay`, `Vehicle`, `CharacterWheel`, `Mehazode`, `Cutscene`, `Menu`).
+  - Added strict vector normalization for diagonal movement preventing double-speed exploits.
+  - Integrated full gamepad analog stick deadzones (0.15) and trigger handling.
+- **Updated Project Documentation:**
+  - `Docs/POWER_UNKNOWN_MASTER_ROADMAP.md`: Marked Phase 02 complete, Phase 03 upcoming.
+  - `Docs/GAMEPLAY_ACCEPTANCE_CRITERIA.md`: Added Section 6 for multi-character switching metrics.
+  - `INPUT_BINDINGS.md`: Updated with full 3-character wheel and comic abilities.
+  - `README.md`: Updated badge and added Section 3.1 detailing Phase 02 gameplay systems.
+
+---
+
 ## [V0.4.0-Phase01] — 2026-11-30 (Official Project Rebranding, Security, Recovery & Quality Foundation)
 
 ### Changed & Rebranded

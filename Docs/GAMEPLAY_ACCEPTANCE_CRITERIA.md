@@ -64,7 +64,21 @@ This document outlines the measurable technical and experiential criteria that e
 
 ---
 
-## 6. Performance & Stability Gates
+## 6. Multi-Character Switching & Comic Hero Gates (Phase 02)
+
+| Metric | Target Standard | Verification Method |
+|---|---|---|
+| **Character Wheel Dilation** | Time.timeScale = 0.20f within 1 frame of holding Left Alt | Time.timeScale assertion |
+| **Radial Slice Accuracy** | 3 equidistant 120° sectors mapping deterministically to Slots 0, 1, 2 | Mathematical angle tests |
+| **Switch Handoff Latency** | ≤ 150ms from wheel release to new character control acquisition | Frame timestamp logging |
+| **State Independence** | Health, energy, and durability metrics isolated across heroes | Unit and runtime state tests |
+| **Officer Lourduraj 4-Mode Cycle** | Instantaneous transition between Normal, Armor, Cruiser, and Mehazode | Controller state machine tests |
+| **Input Context Isolation** | Zero character movement or camera orbit during Cutscene or Wheel contexts | `GameInputManager` context gate |
+| **Zero Garbage Collection** | 0.00 KB GC allocation per frame during character switching and locomotion | Profiler GC allocation tracker |
+
+---
+
+## 7. Performance & Stability Gates
 
 1. **Crash-Free Requirement:** Zero unhandled NullReferenceExceptions, stack overflows, or hard crashes during a 60-minute continuous sandbox free-roam session.
 2. **Memory Leak Threshold:** Process Private Working Set must remain stable under 3.5 GB RAM over 30 minutes of gameplay.

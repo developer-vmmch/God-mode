@@ -21,13 +21,13 @@ The development lifecycle is divided into **20 discrete, sequentially validated 
 ## 2. Master Phase Overview
 
 ```
-PHASE 01: Project Security, Recovery & Rebranding (CURRENT - COMPLETED)
+PHASE 01: Project Security, Recovery & Rebranding (COMPLETED)
    │
    ▼
-PHASE 02: Original Story & Game Design Document (FOUNDER STORY INPUT)
+PHASE 02: Comic-Based 3-Character Gameplay, Smooth Controls & Zero-Cost Pipeline (COMPLETED)
    │
    ▼
-PHASE 03: Open-Source & AAA Reference Research
+PHASE 03: AAA Karaikadu Open-World Environment & Indian City Identity (UPCOMING)
    │
    ▼
 PHASE 04: Art Direction, Visual Standards & Shader Foundation
@@ -90,11 +90,11 @@ PHASE 20: Release Candidate, Gold Master & Founder Acceptance
 - **Objective:** Establish an uncompromised development foundation, audit Git and repository security, execute clean-clone recovery, transition user-facing identity to *POWER UNKNOWN* and *Karaikadu*, and define quality standards.
 - **Key Deliverables:** Clean clone verification, branch `develop/v0.4.0`, ProjectSettings rebranding, security audit report, current system audit.
 
-### Phase 02: Original Story & Game Design Document
-- **Status:** **PLANNED** (Awaiting Founder Story Input)
-- **Objective:** Ingest official founder narrative, establish protagonist identity, lore, factions, core gameplay loop, and high-level story arc.
-- **Entry Gate:** Founder completes `PHASE_02_STORY_INPUT_TEMPLATE.md`.
-- **Exit Gate:** Founder approval of the Power Unknown Game Design Document (GDD).
+### Phase 02: Comic-Based 3-Character Gameplay, Smooth Controls & Zero-Cost Pipeline
+- **Status:** **COMPLETED** (Milestone: `checkpoint-phase02`)
+- **Objective:** Implement 3-character switching wheel (Officer Lourduraj & Mehazode, Strength Hero Raj, Water Girl), centralize input architecture with context switching and diagonal normalization, deliver smooth kinematic locomotion, and establish the zero-cost comic cutscene pipeline.
+- **Key Deliverables:** `GameInputManager.cs`, `CharacterSwitchManager.cs`, `CharacterSelectionWheel.cs`, `OfficerMehazodeController.cs`, `StrengthHeroRajController.cs`, `WaterGirlController.cs`, `CentralizedPlayerController.cs`, `CinematicManager.cs`, and automated test suite `Phase02CharacterTests.cs`.
+- **Exit Gate:** All tests passing, private comic source secured in private vault, 100% zero-cost compliance verified.
 
 ### Phase 03: Gameplay Reference Research
 - **Status:** **PLANNED**

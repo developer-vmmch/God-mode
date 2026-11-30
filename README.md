@@ -5,7 +5,7 @@
 [![Blender](https://img.shields.io/badge/Blender-4.5.16_LTS-orange.svg)](https://www.blender.org/)
 [![Git LFS](https://img.shields.io/badge/Git_LFS-Enabled-brightgreen.svg)](https://git-lfs.github.com/)
 [![License](https://img.shields.io/badge/License-Proprietary-red.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/Version-Phase_01_·_v0.4.0--dev-purple.svg)]()
+[![Version](https://img.shields.io/badge/Version-Phase_02_·_v0.4.0--dev-purple.svg)]()
 
 > **An original, visually grounded, story-driven, third-person open-world action-adventure game set in the coastal world of Karaikadu.**
 
@@ -40,6 +40,24 @@ Set within the fictional coastal world of **Karaikadu**, players navigate a livi
 ---
 
 ## ⚡ 3. Core Gameplay Systems
+
+### 👥 Three-Character Comic System & GTA V-Style Radial Wheel (Phase 02)
+- **Direct Comic Roster:** Based on Martin Lourduraj's *Power Unknown: The Intro*, players command exactly three playable slots:
+  1. **Officer Lourduraj & Mehazode:** 4-mode tactical operative (Normal Officer, Riot Police Armor, Police Cruiser, 15m Heavy Mech Mehazode with Kevin AI).
+  2. **Strength Hero Raj (Arul Raj):** Heavy brawler capable of seismic ground slams (`Q`), lifting and throwing vehicles (`E`), and kinetic strikes (`F`).
+  3. **Water Girl (Kavitha):** Hydro-kinetic heroine commanding high-pressure water jets (`LMB`), bullet-deflecting aquatic shields (`RMB`), and cryo-freezing (`Q`).
+- **Radial Wheel UI (`Left Alt`):** Dilates game time to 0.20x bullet-time with 3-sector radial HUD showing character portraits, health, and energy.
+- **Direct Switch Hotkeys:** Instantaneous swap using keys `1`, `2`, and `3`.
+- **Zero-Loss State Persistence:** Independent health, energy, and transform tracking across all three heroes without resets.
+
+### 🎮 Centralized Responsive Input & Locomotion
+- **Context-Sensitive Model:** Isolated input states across Gameplay, Vehicle, Character Wheel, Mehazode, Cutscenes, and Menus.
+- **Kinematic Locomotion:** Smooth acceleration curves, coyote time (0.15s), jump buffering (0.12s), and automatic step offset (0.4m) over curbs.
+- **Full Gamepad Parity:** Native dual-stick deadzone filtering, triggers, and D-pad integration.
+
+### 🎬 Zero-Cost Comic Cutscene Pipeline
+- **Bilingual Subtitle Engine:** Synchronized Tamil dialogue voiceover and English subtitle overlay (`CinematicManager.cs`).
+- **Input Locking & Instant Skip:** Contextual input suppression during cutscenes with instant skip (`Space`/`Enter`/Gamepad A).
 
 ### 🦸 Superhuman Locomotion
 - **Supersonic Flight:** Seamless transition between grounded running and three-dimensional free flight with dynamic FOV scaling, air-friction effects, and sonic boom particle shockwaves (`Left Shift` boost).
