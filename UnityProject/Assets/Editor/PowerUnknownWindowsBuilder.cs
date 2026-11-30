@@ -1,0 +1,59 @@
+using System;
+using System.IO;
+using UnityEditor;
+using UnityEditor.Build.Reporting;
+using UnityEngine;
+
+namespace CSVS.GodMode.Editor
+{
+    /// <summary>
+    /// Standalone Windows x64 automated builder for POWER UNKNOWN.
+    /// Builds canonical executable PowerUnknown.exe into Builds/Windows/.
+    /// </summary>
+    public static class PowerUnknownWindowsBuilder
+    {
+        public static void BuildStandaloneWindows()
+        {
+            string outputDirectory = @"D:\Development\CSVS-GodMode\Builds\Windows";
+            string executablePath = Path.Combine(outputDirectory, "PowerUnknown.exe");
+
+            if (!Directory.Exists(outputDirectory))
+            {
+                Directory.CreateDirectory(outputDirectory);
+            }
+
+            string[] scenes = new string[]
+            {
+                "Assets/Scenes/MainCityScene.unity"
+            };
+
+            Debug.Log($"[PowerUnknownWindowsBuilder] Initiating Windows x64 build -> {executablePath}");
+
+            // Configure player settings for Power Unknown
+            PlayerSettings.companyName = "CSVS IT Tech";
+            PlayerSettings.productName = "Power Unknown";
+
+            BuildPlayerOptions buildPlayerOptions = new BuildPlayerOptions
+            {
+                scenes = scenes,
+                locationPathName = executablePath,
+                target = BuildTarget.StandaloneWindows64,
+                options = BuildOptions.None
+            };
+
+            BuildReport report = BuildPipeline.BuildPlayer(buildPlayerOptions);
+            BuildSummary summary = report.summary;
+
+            if (summary.result == BuildResult.Succeeded)
+            {
+                Debug.Log($"[PowerUnknownWindowsBuilder] SUCCESS: Build completed in {summary.totalTime.TotalSeconds:F1}s. Total size: {summary.totalSize} bytes.");
+                EditorApplication.Exit(0);
+            }
+            else
+            {
+                Debug.LogError($"[PowerUnknownWindowsBuilder] FAILED: Result={summary.result}, Errors={summary.totalErrors}");
+                EditorApplication.Exit(1);
+            }
+        }
+    }
+}

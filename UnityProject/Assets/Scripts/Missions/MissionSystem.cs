@@ -84,6 +84,7 @@ namespace CSVS.GodMode.Missions
         public event Action<MissionObjective> OnObjectiveCompleted;
 
         // ─── State ─────────────────────────────────────────────────────────
+        public IReadOnlyList<MissionData> AllMissions => allMissions;
         public MissionData ActiveMission { get; private set; }
         private bool _isMissionActive;
         private Coroutine _missionCoroutine;

@@ -1,38 +1,41 @@
-# CSVS GOD MODE — CITY OF CHAOS
+# POWER UNKNOWN
 
 [![Unity](https://img.shields.io/badge/Unity-6000.0.84f1_6_LTS-blue.svg)](https://unity.com/)
 [![Render Pipeline](https://img.shields.io/badge/Render_Pipeline-URP_17.0.3-green.svg)](https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@17.0/manual/index.html)
 [![Blender](https://img.shields.io/badge/Blender-4.5.16_LTS-orange.svg)](https://www.blender.org/)
 [![Git LFS](https://img.shields.io/badge/Git_LFS-Enabled-brightgreen.svg)](https://git-lfs.github.com/)
 [![License](https://img.shields.io/badge/License-Proprietary-red.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/Version-v0.3.0--alpha-purple.svg)]()
+[![Version](https://img.shields.io/badge/Version-Phase_01_·_v0.4.0--dev-purple.svg)]()
 
-> **An original, high-octane Indian open-world superhero action & environmental destruction sandbox set in the coastal city of Karaikal, Puducherry.**
+> **An original, visually grounded, story-driven, third-person open-world action-adventure game set in the coastal world of Karaikadu.**
 
 Developed by **CSVS IT Tech**  
-Lead Architect & Developer: **Martin Lourduraj**  
-Target Platforms: **Windows x64**, **WebGL 2.0**, **Linux (planned)**
+Lead Architect & Storyteller: **Martin Lourduraj**  
+Target Platform: **Windows PC x64**  
+Primary Development Branch: `develop/v0.4.0` (Stable baseline: `master`)  
+Canonical Executable: `PowerUnknown.exe`
 
 ---
 
 ## 📖 1. Overview & Vision
 
-**CSVS GOD MODE — CITY OF CHAOS** combines the god-tier superpower locomotion and physics-driven environmental destruction of superhero sandboxes with the living, grounded atmosphere of coastal South India. 
+**POWER UNKNOWN** is an original story-driven open-world superhero and urban action game created by CSVS IT Tech. The project combines deep character-driven narrative with high-octane superhuman locomotion, authentic Indian vehicle driving dynamics, and physics-driven environmental destruction.
 
-Set within a geographically faithful recreation of **Karaikal, Puducherry**, players command an armored superhuman entity capable of supersonic flight, kinetic shockwaves, telekinesis, and high-impact structural demolition. Whether flying along the Bay of Bengal coastline, weaving through bustling bazaar streets in a customized auto-rickshaw, or collapsing monolithic towers in intense police battles, the game delivers AAA-inspired visual fidelity, robust vehicle dynamics, and emergent open-world chaos.
+Set within the fictional coastal world of **Karaikadu**, players navigate a living urban ecosystem blending heritage colonial villas, crowded bazaar shopfronts, and high-tech port infrastructure. The game prioritizes believable character presentation, grounded weight and physics, responsive controls, and high-performance rendering on standard Windows PC hardware (optimized for Intel Core i3 / Intel UHD 630 baselines).
+
+*Historical Note: POWER UNKNOWN represents the official commercial evolution of the earlier prototype "CSVS GOD MODE — CITY OF CHAOS" (V0.1.0 – V0.3.0).*
 
 ---
 
-## 🗺️ 2. Setting: Karaikal, Puducherry, India
+## 🗺️ 2. Setting: Karaikadu
 
-Karaikal is a historic coastal port municipality in the Union Territory of Puducherry, surrounded by Tamil Nadu and bounded on the east by the Bay of Bengal. The game captures its unique blend of French-colonial coastal heritage and traditional Dravidian South Indian culture:
+**Karaikadu** is an original fictional coastal municipality featuring a distinctive coastal atmosphere:
 
-- **Arasalar River & Delta:** Bisects the municipality, featuring functional arch bridges, fishing boats, and mangrove riverbanks.
-- **Karaikal Beach & Promenade:** Expansive sandy coastline along the Bay of Bengal with seafront promenade pathways, lighthouse towers, and seaside cafes.
-- **Karaikal Ammiyar Temple & Bazaar Quarter:** Intricate Dravidian multi-tiered gopurams, brass lamps, and dense street-level bazaars with street vendors and textile shops.
-- **French Heritage French Quarter:** Colonial pastel-walled villas with louvered wooden windows, terracotta-tiled hip roofs, compound walls, and wrought-iron gates.
-- **Port Highway & Industrial Corridor (NH32 / ECR):** Four-lane transit corridor linking the city core to the deep-water Karaikal Port complex, tank farms, and shipping container yards.
-- **Thirunallar Arterial Road:** Bustling inland pilgrimage route flanked by commercial shophouses, shade trees, and transit stops.
+- **Arasalar River & Delta:** Bisects the municipality with working bridges, fishing craft, and mangrove backwaters.
+- **Karaikadu Beach & Promenade:** Expansive coastal sand dunes, seafront promenade, lighthouse towers, and seaside cafes.
+- **Heritage Bazaar Quarter:** Multi-tiered temple architecture, dense street-level bazaars, and traditional shophouse markets.
+- **Colonial French Quarter:** Pastel-walled villas with louvered wooden shutters, terracotta hip roofs, and compound walls.
+- **Port Industrial Zone:** Deep-water container yards, tank farms, and heavy transit corridors.
 
 ---
 

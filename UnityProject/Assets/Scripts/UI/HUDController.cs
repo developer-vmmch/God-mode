@@ -208,7 +208,7 @@ namespace CSVS.GodMode.UI
             titleStyle.alignment = TextAnchor.UpperLeft;
 
             GUILayout.BeginArea(new Rect(15, 15, 360, 240), boxStyle);
-            GUILayout.Label("CSVS GOD MODE — KARAIKAL OPEN WORLD", titleStyle);
+            GUILayout.Label("POWER UNKNOWN — KARAIKADU OPEN WORLD", titleStyle);
             GUILayout.Space(4);
 
             float speed = _playerFlight != null ? _playerFlight.CurrentSpeed : 0f;
@@ -242,7 +242,7 @@ namespace CSVS.GodMode.UI
             mmBox.fontSize = 11;
             mmBox.fontStyle = FontStyle.Bold;
 
-            GUI.Box(new Rect(mmX, mmY, mmWidth, mmHeight), "KARAIKAL GPS RADAR", mmBox);
+            GUI.Box(new Rect(mmX, mmY, mmWidth, mmHeight), "KARAIKADU GPS RADAR", mmBox);
 
             // Radar inner display rect
             Rect radarRect = new Rect(mmX + 10, mmY + 25, mmWidth - 20, mmHeight - 65);
@@ -313,7 +313,7 @@ namespace CSVS.GodMode.UI
             mapBox.fontStyle = FontStyle.Bold;
             mapBox.normal.textColor = Color.yellow;
 
-            GUI.Box(new Rect(mapX, mapY, mapW, mapH), "KARAIKAL DISTRICT MAP — PUDUCHERRY, INDIA", mapBox);
+            GUI.Box(new Rect(mapX, mapY, mapW, mapH), "KARAIKADU DISTRICT MAP — REGIONAL OVERVIEW", mapBox);
 
             Rect mapInner = new Rect(mapX + 20, mapY + 35, mapW - 40, mapH - 60);
             GUI.Box(mapInner, "");

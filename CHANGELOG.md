@@ -1,6 +1,34 @@
-# Project Changelog: CSVS God Mode — City of Chaos
+# Project Changelog: POWER UNKNOWN
 
 All notable changes to this project are documented in this file in chronological order.
+*Historical Note: Versions prior to V0.4.0 represent early technical prototypes developed under the preliminary working title "CSVS God Mode — City of Chaos".*
+
+---
+
+## [V0.4.0-Phase01] — 2026-11-30 (Official Project Rebranding, Security, Recovery & Quality Foundation)
+
+### Changed & Rebranded
+- **Official Title Ratified:** Formally rebranded project to **POWER UNKNOWN**.
+- **Official Game World:** Designated the coastal municipality as **Karaikadu**.
+- **Unity Project Settings:** Updated `companyName` to `CSVS IT Tech` and `productName` to `Power Unknown`.
+- **UI & HUD Telemetry:** Updated in-game telemetry banners, GPS radar, and district maps from Karaikal to Karaikadu.
+- **Main Menu Branding:** Updated title to `POWER UNKNOWN`, subtitle to `KARAIKADU`, and version string to `PHASE 01 · V0.4.0 DEV`.
+
+### Added & Documented
+- **20-Phase Master Development Roadmap (`Docs/POWER_UNKNOWN_MASTER_ROADMAP.md`):** Complete roadmap spanning Phase 01 through Phase 20 release candidate.
+- **Official Project Charter (`Docs/POWER_UNKNOWN_PROJECT_CHARTER.md`):** Defining IP boundaries, hardware baselines (Intel Core i3 / UHD 630), and studio governance.
+- **Phase 01 Implementation Report (`Docs/PHASE_01_IMPLEMENTATION_REPORT.md`):** Execution summary of security audits, clean clone recovery, and test verifications.
+- **Repository Security Audit (`Docs/REPOSITORY_SECURITY_AUDIT.md`):** Verified 0 exposed credentials/tokens; documented public visibility recommendation.
+- **Clean Clone Recovery Report (`Docs/CLEAN_CLONE_RECOVERY_REPORT.md`):** 100% verified isolated clone at `D:\Development\CSVS-GodMode-Recovery-Test`.
+- **Current Game System Audit (`Docs/CURRENT_GAME_SYSTEM_AUDIT.md`):** Ground-truth audit of all 21 game systems with maturity classifications.
+- **Open-Source Architectural Research (`Docs/OPEN_SOURCE_RESEARCH_REGISTER.md`):** Architectural analysis of Godot, LibGDX, Cocos2d-x, and REA.
+- **Asset Quality Standards (`Docs/ASSET_QUALITY_STANDARDS.md`):** Poly budgets, edge loop flows, bone limits, and PBR texture specifications.
+- **Gameplay Acceptance Criteria (`Docs/GAMEPLAY_ACCEPTANCE_CRITERIA.md`):** Latency, velocity, camera, and vehicle stability QA metrics.
+- **Phase 02 Story Input Template (`Docs/PHASE_02_STORY_INPUT_TEMPLATE.md`):** Questionnaire for founder narrative direction.
+- **Automated Windows Standalone Builder (`PowerUnknownWindowsBuilder.cs`):** Compiling canonical `PowerUnknown.exe`.
+
+### Fixed
+- Fixed mission test assertions in `V030FeatureTests.cs` and added public `AllMissions` accessor to `MissionSystem.cs`.
 
 ---
 

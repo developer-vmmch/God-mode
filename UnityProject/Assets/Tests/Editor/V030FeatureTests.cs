@@ -78,11 +78,8 @@ namespace CSVS.GodMode.Tests.Editor
         public void MissionSystem_SixOriginalMissions_AreDefined()
         {
             var ms = new GameObject("TestMissionSystem").AddComponent<MissionSystem>();
-            var field = typeof(MissionSystem).GetField("allMissions",
-                System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
-            field?.SetValue(ms, new System.Collections.Generic.List<MissionData>());
             ms.InitializeDefaultMissions();
-            var missions = field?.GetValue(ms) as System.Collections.Generic.List<MissionData>;
+            var missions = ms.AllMissions;
             Object.DestroyImmediate(ms.gameObject);
 
             Assert.IsNotNull(missions, "allMissions must be initialized.");
@@ -93,15 +90,16 @@ namespace CSVS.GodMode.Tests.Editor
         public void MissionData_FirstMission_IsAvailableAtStart()
         {
             var ms = new GameObject("TestMS").AddComponent<MissionSystem>();
-            var field = typeof(MissionSystem).GetField("allMissions",
-                System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
-            field?.SetValue(ms, new System.Collections.Generic.List<MissionData>());
             ms.InitializeDefaultMissions();
-            var missions = field?.GetValue(ms) as System.Collections.Generic.List<MissionData>;
+            var missions = ms.AllMissions;
             Object.DestroyImmediate(ms.gameObject);
 
             Assert.IsNotNull(missions, "Cannot access missions field.");
-            var first = missions.Find(m => m.MissionID == "M01_Welcome");
+            MissionData first = null;
+            foreach (var m in missions)
+            {
+                if (m.MissionID == "M01_Welcome") { first = m; break; }
+            }
             Assert.IsNotNull(first, "M01_Welcome must be defined.");
             Assert.AreEqual(MissionState.Available, first.State, "M01_Welcome must start as Available.");
         }

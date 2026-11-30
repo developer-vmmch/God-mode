@@ -218,7 +218,7 @@ namespace CSVS.GodMode.UI
             if (!_player || districtLabel == null) return;
             Vector3 pos = _player.transform.position;
             float nearest = float.MaxValue;
-            string nearestName = "Karaikal";
+            string nearestName = "Karaikadu";
             foreach (var lm in KaraikalOSMRoadData.Landmarks)
             {
                 float d = Vector3.Distance(pos, lm.Position);

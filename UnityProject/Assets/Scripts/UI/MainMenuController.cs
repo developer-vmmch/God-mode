@@ -59,9 +59,9 @@ namespace CSVS.GodMode.UI
         private void SetupBranding()
         {
             if (studioLabel)   studioLabel.text   = "CSVS IT TECH";
-            if (gameTitleText) gameTitleText.text  = "CSVS GOD MODE";
-            if (subtitleText)  subtitleText.text   = "CITY OF CHAOS  ·  KARAIKAL";
-            if (versionText)   versionText.text    = "V0.3.0 PLAYABLE ALPHA";
+            if (gameTitleText) gameTitleText.text  = "POWER UNKNOWN";
+            if (subtitleText)  subtitleText.text   = "KARAIKADU";
+            if (versionText)   versionText.text    = "PHASE 01 · V0.4.0 DEV";
         }
 
         // ─── Buttons ───────────────────────────────────────────────────────
