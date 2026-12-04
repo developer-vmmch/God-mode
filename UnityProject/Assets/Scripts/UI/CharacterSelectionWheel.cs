@@ -19,12 +19,26 @@ namespace CSVS.GodMode.UI
         public bool IsOpen => isOpen;
         public int HighlightedSlot => highlightedSlot;
 
+        private float _defaultFixedDeltaTime = 0.02f;
+
+        private void Awake()
+        {
+            _defaultFixedDeltaTime = Time.fixedDeltaTime > 0f ? Time.fixedDeltaTime : 0.02f;
+        }
+
         private void Update()
         {
             // Open on Left Alt press
-            if (GameInputManager.WasCharacterWheelOpened)
+            if (GameInputManager.WasCharacterWheelOpened && !GameInputManager.IsInputLocked)
             {
                 OpenWheel();
+            }
+
+            // Cancel on Pause/Escape while wheel is open
+            if (isOpen && GameInputManager.WasPauseTriggered)
+            {
+                CancelWheel();
+                return;
             }
 
             // Close on Left Alt release
@@ -44,6 +58,7 @@ namespace CSVS.GodMode.UI
             isOpen = true;
             GameInputManager.CurrentContext = InputContext.CharacterWheel;
             Time.timeScale = slowMotionTimeScale;
+            Time.fixedDeltaTime = _defaultFixedDeltaTime * slowMotionTimeScale;
 
             if (CharacterSwitchManager.Instance != null)
             {
@@ -53,15 +68,40 @@ namespace CSVS.GodMode.UI
 
         private void CloseAndConfirmSwitch()
         {
-            isOpen = false;
-            Time.timeScale = 1.0f;
-            GameInputManager.CurrentContext = InputContext.Gameplay;
+            RestoreTimeAndContext();
 
             if (CharacterSwitchManager.Instance != null)
             {
                 PlayableCharacterID targetID = (PlayableCharacterID)highlightedSlot;
                 CharacterSwitchManager.Instance.RequestSwitch(targetID);
             }
+        }
+
+        public void CancelWheel()
+        {
+            if (!isOpen) return;
+            RestoreTimeAndContext();
+        }
+
+        private void RestoreTimeAndContext()
+        {
+            isOpen = false;
+            Time.timeScale = 1.0f;
+            Time.fixedDeltaTime = _defaultFixedDeltaTime;
+            if (GameInputManager.CurrentContext == InputContext.CharacterWheel)
+            {
+                GameInputManager.CurrentContext = InputContext.Gameplay;
+            }
+        }
+
+        private void OnDisable()
+        {
+            if (isOpen) RestoreTimeAndContext();
+        }
+
+        private void OnApplicationPause(bool pauseStatus)
+        {
+            if (pauseStatus && isOpen) CancelWheel();
         }
 
         private void ProcessRadialSelection()

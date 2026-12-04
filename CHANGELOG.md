@@ -5,6 +5,28 @@ All notable changes to this project are documented in this file in chronological
 
 ---
 
+## [V0.4.0-Phase04] — 2026-12-04 (Genuine Skeletal Animations, Movement Polish & Prefab Pipeline — Pending Unity License Runtime Check)
+
+### Added
+- **25 Genuine Skeletal Animation FBX Clips (`Tools/Blender/generate_skeletal_animations.py`):**
+  - Generated real multi-bone biomechanical keyframe animations in Blender 4.5.16 LTS (`Anim_Idle`, `Anim_Raj_Idle`, `Anim_WaterGirl_Idle`, `Anim_WalkForward`, `Anim_WalkBackward`, `Anim_Jog`, `Anim_Run`, `Anim_Sprint`, `Anim_Raj_Run`, `Anim_WaterGirl_Run`, `Anim_StrafeLeft`, `Anim_StrafeRight`, `Anim_TurnLeft`, `Anim_TurnRight`, `Anim_JumpStart`, `Anim_Falling`, `Anim_SoftLanding`, `Anim_HeavyLanding`, `Anim_CombatIdle`, `Anim_BasicMelee`, `Anim_HeavyMelee`, `Anim_Block`, `Anim_Lift`, `Anim_Carry`, `Anim_Throw`).
+- **Blender Rig Audit & Skin Weight Fix (`verify_blender_rigs.py`, `fix_blender_skin_weights.py`):**
+  - Audited and fixed all unweighted island vertices across all 4 models (`PoliceArmor`: 720 fixed, `WaterGirl`: 98 fixed, `OfficerLourduraj`: 24 fixed, `StrengthHeroRaj`: 8 fixed) -> **0 unweighted vertices**.
+- **Phase 04 Automated Tests (`Phase04AnimationAndMovementTests.cs`):**
+  - Verifies all 25 animation FBXs, tests `ValidateNonPlaceholderClip` rejection of constant curves and acceptance of real curves, and verifies `CharacterSelectionWheel` timestep restoration.
+- **Phase 04 Documentation Suite (`Docs/`):**
+  - `PHASE_04_IMPLEMENTATION_REPORT.md`, `PHASE_03_RECOVERY_VERIFICATION.md`, `GENUINE_ANIMATION_INVENTORY.md`, `ANIMATION_LICENSE_REGISTER.md`, `HUMANOID_AVATAR_VALIDATION.md`, `CHARACTER_PREFAB_VERIFICATION.md`, `ANIMATION_BLEND_TREE_VERIFICATION.md`, `FOOT_IK_VERIFICATION.md`, `SMOOTH_MOVEMENT_QA.md`, `CHARACTER_SWITCHING_QA.md`, `CAMERA_RESPONSIVENESS_REPORT.md`, `PHASE_04_PERFORMANCE_REPORT.md`.
+
+### Changed & Fixed
+- **`CharacterModelImporter.cs`:** Removed `CreateProceduralClip` constant-curve placeholder; added `ValidateNonPlaceholderClip` validator, `UpperBodyMask.mask`, `AOC_PoliceArmor.overrideController`, and functional prefab generation (`PF_OfficerLourduraj`, `PF_PoliceArmor`, `PF_StrengthHeroRaj`, `PF_WaterGirl`).
+- **`CentralizedPlayerController.cs`:** Added Coyote Time (`0.15s`), Jump Buffering (`0.12s`), Air Control (`0.65f`), smooth `Slerp` turns, `SetCharacterID()`, and `ResetMotion()`.
+- **`CharacterAnimationController.cs`:** Added smooth Foot IK weight blending, pelvis height adjustment on stairs/slopes, and dynamic `UpperBodyCombat` layer weight blending.
+- **`CharacterSelectionWheel.cs`:** Added `Time.fixedDeltaTime` scaling during bullet-time plus `CancelWheel()`, `OnDisable()`, and `OnApplicationPause()` restoration.
+- **`CharacterSwitchManager.cs` & `ImprovedCameraController.cs`:** Added `ImprovedCameraController.SetTarget()` handoff, `ResetMotion()` on switch-out, and `WaitForSecondsRealtime`.
+- **`CinematicManager.cs`:** Added 1-frame guard before restoring `InputContext.Gameplay` so cutscene skipping cannot trigger jump on the same frame.
+
+---
+
 ## [V0.4.0-Phase03] — 2026-12-04 (Realistic Character Production, Skeletal Rigging & Smooth Animation Foundation)
 
 ### Added

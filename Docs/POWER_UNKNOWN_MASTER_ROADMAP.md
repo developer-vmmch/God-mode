@@ -30,7 +30,10 @@ PHASE 02: Comic-Based 3-Character Gameplay, Smooth Controls & Zero-Cost Pipeline
 PHASE 03: Realistic Character Production, Skeletal Rigging & Smooth Animation Foundation (COMPLETED)
    │
    ▼
-PHASE 04: Karaikadu Open-World Environment, Districts & Indian City Identity (UPCOMING)
+PHASE 04: Genuine Skeletal Animations, Movement, Smooth Controls & Prefabs (IN PROGRESS - RUNTIME PENDING UNITY LICENSE)
+   │
+   ▼
+PHASE 05: Mehazode PZ-01 Full Transformation & Karaikadu Vertical Slice (UPCOMING)
    │
    ▼
 PHASE 04: Art Direction, Visual Standards & Shader Foundation

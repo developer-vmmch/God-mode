@@ -26,6 +26,7 @@ namespace CSVS.GodMode.Characters
         [Header("Scene References")]
         [SerializeField] private Transform[] characterTransforms = new Transform[3];
         [SerializeField] private SuperheroCameraController cameraController;
+        [SerializeField] private ImprovedCameraController improvedCameraController;
 
         // Runtime states dictionary
         private Dictionary<PlayableCharacterID, CharacterRuntimeState> _runtimeStates = new Dictionary<PlayableCharacterID, CharacterRuntimeState>();
@@ -50,9 +51,9 @@ namespace CSVS.GodMode.Characters
         private void Start()
         {
             if (cameraController == null)
-            {
                 cameraController = FindFirstObjectByType<SuperheroCameraController>();
-            }
+            if (improvedCameraController == null)
+                improvedCameraController = FindFirstObjectByType<ImprovedCameraController>();
 
             // Ensure only active character has player control at startup
             ApplyControlToActiveCharacter(true);
@@ -160,6 +161,9 @@ namespace CSVS.GodMode.Characters
                 // Disable player flight/locomotion controllers on old character
                 var flight = characterTransforms[oldIndex].GetComponent<SuperheroFlightController>();
                 if (flight != null) flight.enabled = false;
+
+                var pc = characterTransforms[oldIndex].GetComponent<CentralizedPlayerController>();
+                if (pc != null) pc.ResetMotion();
             }
 
             // 2. Set new active ID
@@ -181,14 +185,14 @@ namespace CSVS.GodMode.Characters
                 var flight = newTrans.GetComponent<SuperheroFlightController>();
                 if (flight != null) flight.enabled = true;
 
-                // Retarget Camera with smooth damping
-                if (cameraController != null)
-                {
+                // Retarget Camera with smooth damping (supports both camera rigs without duplicating cameras)
+                if (improvedCameraController != null)
+                    improvedCameraController.SetTarget(newTrans);
+                else if (cameraController != null)
                     cameraController.SetTarget(newTrans);
-                }
             }
 
-            yield return new WaitForSeconds(0.15f);
+            yield return new WaitForSecondsRealtime(0.15f);
 
             _isSwitching = false;
             OnCharacterSwitchCompleted?.Invoke(targetID);

@@ -301,6 +301,9 @@ namespace CSVS.GodMode.Cinematics
                 cinematicCanvasGroup.alpha = 0f;
             }
 
+            // Wait one frame so skip input (Space/Enter) cannot bleed into gameplay jump/attack
+            yield return null;
+
             // Restore Input Context
             GameInputManager.CurrentContext = InputContext.Gameplay;
 

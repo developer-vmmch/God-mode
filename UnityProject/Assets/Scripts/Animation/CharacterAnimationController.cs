@@ -18,10 +18,16 @@ namespace CSVS.GodMode.Animation
         [SerializeField] private bool enableFootIK = true;
         [SerializeField] private float footRayDistance = 0.45f;
         [SerializeField] private float footSoleOffset = 0.08f;
+        [SerializeField] private float ikBlendSpeed = 10f;
+        [SerializeField] private float pelvisOffsetSpeed = 8f;
         [SerializeField] private LayerMask groundLayers = ~0;
 
         private Animator _animator;
         private CentralizedPlayerController _playerController;
+        private float _footIKWeight = 1f;
+        private float _lastPelvisOffsetY = 0f;
+        private float _combatLayerWeight = 0f;
+        private int _currentCombatState = 0;
 
         // Pre-hashed Animator Parameter IDs (Zero-Allocation)
         public static readonly int HashMoveSpeed       = Animator.StringToHash("MoveSpeed");
@@ -51,6 +57,18 @@ namespace CSVS.GodMode.Animation
             if (_animator == null || _playerController == null) return;
 
             UpdateLocomotionParameters();
+
+            // Smoothly blend Foot IK weight down when airborne
+            float targetIK = (enableFootIK && _playerController.IsGrounded) ? 1f : 0f;
+            _footIKWeight = Mathf.MoveTowards(_footIKWeight, targetIK, ikBlendSpeed * Time.deltaTime);
+
+            // Smoothly blend UpperBodyCombat layer weight only when combat state is active
+            if (_animator.layerCount > 1)
+            {
+                float targetCombatWeight = _currentCombatState > 0 ? 1f : 0f;
+                _combatLayerWeight = Mathf.MoveTowards(_combatLayerWeight, targetCombatWeight, 8f * Time.deltaTime);
+                _animator.SetLayerWeight(1, _combatLayerWeight);
+            }
         }
 
         private void UpdateLocomotionParameters()
@@ -74,6 +92,7 @@ namespace CSVS.GodMode.Animation
 
         public void SetCombatState(int combatState)
         {
+            _currentCombatState = combatState;
             if (_animator != null)
                 _animator.SetInteger(HashCombatState, combatState);
         }
@@ -92,36 +111,46 @@ namespace CSVS.GodMode.Animation
 
         private void OnAnimatorIK(int layerIndex)
         {
-            if (!enableFootIK || _animator == null || !_animator.isHuman) return;
+            if (!enableFootIK || _animator == null || !_animator.isHuman || _footIKWeight <= 0.01f)
+                return;
 
-            // Only apply Foot IK when grounded and moving slowly or idle
-            if (_playerController != null && !_playerController.IsGrounded) return;
+            float leftOffsetY = SolveFootIK(AvatarIKGoal.LeftFoot);
+            float rightOffsetY = SolveFootIK(AvatarIKGoal.RightFoot);
 
-            SolveFootIK(AvatarIKGoal.LeftFoot);
-            SolveFootIK(AvatarIKGoal.RightFoot);
+            // Pelvis height correction prevents leg over-stretching on stairs & slopes
+            float targetPelvisOffset = Mathf.Min(leftOffsetY, rightOffsetY);
+            targetPelvisOffset = Mathf.Clamp(targetPelvisOffset, -0.35f, 0.1f) * _footIKWeight;
+            _lastPelvisOffsetY = Mathf.Lerp(_lastPelvisOffsetY, targetPelvisOffset, Time.deltaTime * pelvisOffsetSpeed);
+
+            Vector3 bodyPos = _animator.bodyPosition;
+            bodyPos.y += _lastPelvisOffsetY;
+            _animator.bodyPosition = bodyPos;
         }
 
-        private void SolveFootIK(AvatarIKGoal footGoal)
+        private float SolveFootIK(AvatarIKGoal footGoal)
         {
-            _animator.SetIKPositionWeight(footGoal, 1f);
-            _animator.SetIKRotationWeight(footGoal, 1f);
-
             Vector3 footPos = _animator.GetIKPosition(footGoal);
-            Ray ray = new Ray(footPos + Vector3.up * 0.3f, Vector3.down);
+            Ray ray = new Ray(footPos + Vector3.up * 0.35f, Vector3.down);
 
-            if (Physics.Raycast(ray, out RaycastHit hit, footRayDistance + 0.3f, groundLayers))
+            if (Physics.Raycast(ray, out RaycastHit hit, footRayDistance + 0.35f, groundLayers))
             {
                 Vector3 targetPos = hit.point;
                 targetPos.y += footSoleOffset;
 
+                _animator.SetIKPositionWeight(footGoal, _footIKWeight);
+                _animator.SetIKRotationWeight(footGoal, _footIKWeight);
                 _animator.SetIKPosition(footGoal, targetPos);
+
                 Quaternion targetRot = Quaternion.FromToRotation(Vector3.up, hit.normal) * transform.rotation;
                 _animator.SetIKRotation(footGoal, targetRot);
+
+                return targetPos.y - transform.position.y;
             }
             else
             {
                 _animator.SetIKPositionWeight(footGoal, 0f);
                 _animator.SetIKRotationWeight(footGoal, 0f);
+                return 0f;
             }
         }
     }

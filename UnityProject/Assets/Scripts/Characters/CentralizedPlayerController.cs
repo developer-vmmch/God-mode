@@ -17,6 +17,9 @@ namespace CSVS.GodMode.Characters
 
         [Header("Locomotion Tuning")]
         [SerializeField] private CharacterMovementProfile movementProfile = new CharacterMovementProfile();
+        [SerializeField] private float coyoteTimeDuration = 0.15f;
+        [SerializeField] private float jumpBufferDuration = 0.12f;
+        [SerializeField] private float airControlFactor = 0.65f;
 
         [Header("State")]
         [SerializeField] private bool isGrounded = true;
@@ -30,7 +33,10 @@ namespace CSVS.GodMode.Characters
         private CharacterController _cc;
         private Transform _cameraTransform;
         private Vector3 _velocity;
+        private Vector3 _currentMoveDir;
         private float _verticalVelocity = 0f;
+        private float _coyoteTimer = 0f;
+        private float _jumpBufferTimer = 0f;
         private const float Gravity = -19.62f;
 
         private void Awake()
@@ -70,9 +76,15 @@ namespace CSVS.GodMode.Characters
         private void UpdateGroundStatus()
         {
             isGrounded = _cc.isGrounded;
-            if (isGrounded && _verticalVelocity < 0f)
+            if (isGrounded)
             {
-                _verticalVelocity = -2f; // Slight downward snap to stick to slopes
+                _coyoteTimer = coyoteTimeDuration;
+                if (_verticalVelocity < 0f)
+                    _verticalVelocity = -2f; // Slight downward snap to stick to slopes
+            }
+            else
+            {
+                _coyoteTimer = Mathf.Max(0f, _coyoteTimer - Time.deltaTime);
             }
         }
 
@@ -80,6 +92,12 @@ namespace CSVS.GodMode.Characters
         {
             Vector2 input = GameInputManager.MoveInput;
             bool isSprint = GameInputManager.IsSprintHeld();
+
+            // Track jump buffering
+            if (GameInputManager.WasJumpTriggered())
+                _jumpBufferTimer = jumpBufferDuration;
+            else
+                _jumpBufferTimer = Mathf.Max(0f, _jumpBufferTimer - Time.deltaTime);
 
             // Determine target speed based on input magnitude and sprint
             float targetSpeed = 0f;
@@ -93,12 +111,12 @@ namespace CSVS.GodMode.Characters
                     targetSpeed = movementProfile.WalkSpeed;
             }
 
-            // Smooth acceleration / deceleration
+            // Smooth acceleration / deceleration (attenuated in air for natural air control)
             float accelRate = (targetSpeed > currentSpeed) ? movementProfile.Acceleration : movementProfile.Deceleration;
+            if (!isGrounded) accelRate *= airControlFactor;
             currentSpeed = Mathf.MoveTowards(currentSpeed, targetSpeed, accelRate * Time.deltaTime);
 
             // Camera-relative direction calculation
-            Vector3 moveDir = Vector3.zero;
             if (input.sqrMagnitude > 0.01f && _cameraTransform != null)
             {
                 Vector3 camForward = _cameraTransform.forward;
@@ -108,26 +126,49 @@ namespace CSVS.GodMode.Characters
                 camForward.Normalize();
                 camRight.Normalize();
 
-                moveDir = (camForward * input.y + camRight * input.x).normalized;
+                Vector3 desiredDir = (camForward * input.y + camRight * input.x).normalized;
+                float turnRate = isGrounded ? movementProfile.RotationSpeed : movementProfile.RotationSpeed * airControlFactor;
+                _currentMoveDir = Vector3.Slerp(_currentMoveDir.sqrMagnitude > 0.001f ? _currentMoveDir : desiredDir, desiredDir, turnRate * Time.deltaTime).normalized;
 
                 // Smooth rotation towards movement direction
-                Quaternion targetRot = Quaternion.LookRotation(moveDir);
-                transform.rotation = Quaternion.Slerp(transform.rotation, targetRot, movementProfile.RotationSpeed * Time.deltaTime);
+                Quaternion targetRot = Quaternion.LookRotation(_currentMoveDir);
+                transform.rotation = Quaternion.Slerp(transform.rotation, targetRot, turnRate * Time.deltaTime);
+            }
+            else if (currentSpeed < 0.05f)
+            {
+                _currentMoveDir = transform.forward;
             }
 
-            // Jump
-            if (isGrounded && GameInputManager.WasJumpTriggered())
+            // Jump (with Coyote Time & Jump Buffering)
+            if (_jumpBufferTimer > 0f && _coyoteTimer > 0f)
             {
                 _verticalVelocity = Mathf.Sqrt(movementProfile.JumpForce * -2f * Gravity);
+                _coyoteTimer = 0f;
+                _jumpBufferTimer = 0f;
+                isGrounded = false;
             }
 
             // Apply gravity
             _verticalVelocity += Gravity * Time.deltaTime;
 
             // Combined motion vector
-            Vector3 finalMotion = (moveDir * currentSpeed) + (Vector3.up * _verticalVelocity);
+            Vector3 finalMotion = (_currentMoveDir * currentSpeed) + (Vector3.up * _verticalVelocity);
             _velocity = finalMotion;
             _cc.Move(finalMotion * Time.deltaTime);
+        }
+
+        public void SetCharacterID(PlayableCharacterID id)
+        {
+            characterID = id;
+        }
+
+        public void ResetMotion()
+        {
+            currentSpeed = 0f;
+            _velocity = Vector3.zero;
+            _verticalVelocity = -2f;
+            _coyoteTimer = 0f;
+            _jumpBufferTimer = 0f;
         }
 
         public void SetMovementProfile(CharacterMovementProfile profile)

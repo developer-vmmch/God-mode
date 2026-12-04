@@ -5,7 +5,7 @@
 [![Blender](https://img.shields.io/badge/Blender-4.5.16_LTS-orange.svg)](https://www.blender.org/)
 [![Git LFS](https://img.shields.io/badge/Git_LFS-Enabled-brightgreen.svg)](https://git-lfs.github.com/)
 [![License](https://img.shields.io/badge/License-Proprietary-red.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/Version-Phase_03_·_v0.4.0--dev-purple.svg)]()
+[![Version](https://img.shields.io/badge/Version-Phase_04_·_v0.4.0--dev-purple.svg)]()
 
 > **An original, visually grounded, story-driven, third-person open-world action-adventure game set in the coastal world of Karaikadu.**
 

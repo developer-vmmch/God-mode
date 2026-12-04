@@ -168,6 +168,11 @@ namespace CSVS.GodMode.Player
             ActiveMode = mode == PlayerMode.Superhero ? CameraMode.Flight : CameraMode.ThirdPerson;
         }
 
+        public void SetTarget(Transform newTarget)
+        {
+            target = newTarget;
+        }
+
         public void SetCameraMode(CameraMode mode)
         {
             ActiveMode = mode;
