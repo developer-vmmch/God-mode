@@ -5,6 +5,30 @@ All notable changes to this project are documented in this file in chronological
 
 ---
 
+## [V0.4.0-Phase03] — 2026-12-04 (Realistic Character Production, Skeletal Rigging & Smooth Animation Foundation)
+
+### Added
+- **Blender 4.5.16 LTS Continuous-Manifold Character Pipeline (`Tools/Blender/`):**
+  - `character_modeling_utils.py`: Manifold ring-bridging and path-extrusion builders for organic limbs, sculpted faces, and 18-bone Humanoid armatures.
+  - `generate_officer_lourduraj.py`: Comic-accurate Blue Police Uniform Officer Lourduraj (5,570 vertices).
+  - `generate_police_armor.py`: Segmented blue/silver Police Armor with glowing cyan arc core (5,328 vertices).
+  - `generate_strength_hero_raj.py`: Heavy muscular black-and-gold Strength Hero Raj (6,886 vertices).
+  - `generate_water_girl.py`: Athletic female Water Girl with flowing azure hair and blue/cyan hydro suit (6,036 vertices).
+  - `render_character_preview.py`: Bright neutral daylight studio multi-angle renderer (`Assets/Art/Screenshots/*`).
+- **Unity Humanoid Rigging, Blend Trees & Presentation (`UnityProject/Assets/`):**
+  - `CharacterAnimationController.cs`: Zero-allocation hash-cached Animator integration (`MoveSpeed`, `MoveX`, `MoveY`, `Grounded`, `VerticalVelocity`, `Sprinting`, `CombatState`, `CharacterMode`, `AbilityState`) + 2-Bone Foot IK.
+  - `CharacterModelImporter.cs`: Automated Humanoid Avatar import & `CharacterAnimatorBuilder` generating `AC_OfficerLourduraj`, `AC_StrengthHeroRaj`, and `AC_WaterGirl` controllers with 2D Freeform Blend Trees.
+  - `CharacterPresentationManager.cs`: Orbit/zoom showcase controller with Daylight/Evening coastal lighting toggle (`L`) and preset view angles (`F1–F4`).
+  - `Phase03CharacterTests.cs`: Automated verification for FBX existence, Humanoid importer setup, Animator parameter hashes, and Bullet-Time `fixedDeltaTime` restoration.
+- **Phase 03 Documentation Suite (`Docs/`):**
+  - `PHASE_03_IMPLEMENTATION_REPORT.md`, `CHARACTER_DESIGN_REGISTER.md`, `OFFICER_LOURDURAJ_MODEL_REPORT.md`, `POLICE_ARMOR_MODEL_REPORT.md`, `STRENGTH_HERO_RAJ_MODEL_REPORT.md`, `WATER_GIRL_MODEL_REPORT.md`, `MEHAZODE_DESIGN_FOUNDATION.md`, `HUMANOID_RIG_VERIFICATION.md`, `ANIMATION_ASSET_INVENTORY.md`, `ANIMATION_BLEND_TREE_REPORT.md`, `CHARACTER_GRAPHICS_REPORT.md`, `CHARACTER_PERFORMANCE_REPORT.md`.
+
+### Changed
+- `CentralizedPlayerController.cs`: Exposed `CurrentVelocity`, `MaxSprintSpeed`, and `IsSprinting` properties for zero-allocation Animator synchronization.
+- `Docs/POWER_UNKNOWN_MASTER_ROADMAP.md` & `README.md`: Updated to Phase 03 completion.
+
+---
+
 ## [V0.4.0-Phase02] — 2026-11-30 (Comic-Based Three-Character Gameplay, Smooth Controls & Zero-Cost Development)
 
 ### Added

@@ -27,7 +27,10 @@ PHASE 01: Project Security, Recovery & Rebranding (COMPLETED)
 PHASE 02: Comic-Based 3-Character Gameplay, Smooth Controls & Zero-Cost Pipeline (COMPLETED)
    │
    ▼
-PHASE 03: AAA Karaikadu Open-World Environment & Indian City Identity (UPCOMING)
+PHASE 03: Realistic Character Production, Skeletal Rigging & Smooth Animation Foundation (COMPLETED)
+   │
+   ▼
+PHASE 04: Karaikadu Open-World Environment, Districts & Indian City Identity (UPCOMING)
    │
    ▼
 PHASE 04: Art Direction, Visual Standards & Shader Foundation

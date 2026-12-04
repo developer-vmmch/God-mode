@@ -23,6 +23,9 @@ namespace CSVS.GodMode.Characters
         [SerializeField] private float currentSpeed = 0f;
         public float CurrentSpeed => currentSpeed;
         public bool IsGrounded => isGrounded;
+        public Vector3 CurrentVelocity => _velocity;
+        public float MaxSprintSpeed => movementProfile.SprintSpeed;
+        public bool IsSprinting => GameInputManager.IsSprintHeld() && currentSpeed > movementProfile.RunSpeed * 0.9f;
 
         private CharacterController _cc;
         private Transform _cameraTransform;
@@ -123,6 +126,7 @@ namespace CSVS.GodMode.Characters
 
             // Combined motion vector
             Vector3 finalMotion = (moveDir * currentSpeed) + (Vector3.up * _verticalVelocity);
+            _velocity = finalMotion;
             _cc.Move(finalMotion * Time.deltaTime);
         }
 
