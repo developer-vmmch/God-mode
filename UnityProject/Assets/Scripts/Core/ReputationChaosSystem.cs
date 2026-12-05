@@ -121,7 +121,7 @@ namespace CSVS.GodMode.Core
         private void TriggerThreatResponse()
         {
             ResetLostSightTimer();
-            var threat = FindObjectOfType<ThreatResponseManager>();
+            var threat = FindFirstObjectByType<ThreatResponseManager>();
             threat?.EscalateThreat(chaosLevel);
         }
 

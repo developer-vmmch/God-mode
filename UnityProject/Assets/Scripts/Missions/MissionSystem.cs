@@ -306,7 +306,7 @@ namespace CSVS.GodMode.Missions
             }
 
             // Apply reputation reward
-            var rep = FindObjectOfType<ReputationChaosSystem>();
+            var rep = FindFirstObjectByType<ReputationChaosSystem>();
             if (rep) rep.AddReputation(md.ReputationReward);
         }
 
@@ -344,7 +344,7 @@ namespace CSVS.GodMode.Missions
 
         private Vector3 GetPlayerPosition()
         {
-            var hcc = FindObjectOfType<HumanoidCharacterController>();
+            var hcc = FindFirstObjectByType<HumanoidCharacterController>();
             return hcc ? hcc.transform.position : Vector3.zero;
         }
 

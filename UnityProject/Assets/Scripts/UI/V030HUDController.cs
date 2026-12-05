@@ -86,9 +86,9 @@ namespace CSVS.GodMode.UI
         // ─── Lifecycle ─────────────────────────────────────────────────────
         private void Start()
         {
-            _player   = FindObjectOfType<HumanoidCharacterController>();
-            _repSys   = FindObjectOfType<ReputationChaosSystem>();
-            _dayNight = FindObjectOfType<DayNightCycleSystem>();
+            _player   = FindFirstObjectByType<HumanoidCharacterController>();
+            _repSys   = FindFirstObjectByType<ReputationChaosSystem>();
+            _dayNight = FindFirstObjectByType<DayNightCycleSystem>();
 
             if (_repSys)
             {

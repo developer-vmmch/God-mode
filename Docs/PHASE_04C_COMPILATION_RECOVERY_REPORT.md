@@ -4,11 +4,12 @@
 
 ---
 
-## 1. Root Cause of Safe Mode & 4 C# Compilation Errors
-- **Error:** `Assets/Scripts/Cinematics/CinematicManager.cs(29,41,248,254): error CS1069: VideoClip / VideoPlayer could not be found in namespace UnityEngine.Video.`
-- **Root Cause:** `UnityProject/Packages/manifest.json` was missing the built-in `"com.unity.modules.video": "1.0.0"` dependency, preventing `UnityEngine.VideoModule` from being referenced.
-- **Fix Applied:** Added `"com.unity.modules.video": "1.0.0"` to `UnityProject/Packages/manifest.json` while preserving all existing dependencies and valid JSON formatting.
-- **Assembly Check:** Verified `UnityProject/Assets/CSVS.GodMode.asmdef` has `"noEngineReferences": false`, so `UnityEngine.VideoModule` resolves automatically without adding unnecessary explicit assembly references or removing `CinematicManager.cs` / Google Flow integration.
+## 1. Root Cause of Safe Mode & Compilation Errors
+- **Video Module Errors (Resolved):** `Assets/Scripts/Cinematics/CinematicManager.cs(29,41,248,254): error CS1069: VideoClip / VideoPlayer could not be found in namespace UnityEngine.Video.`
+  - **Fix Applied:** Added `"com.unity.modules.video": "1.0.0"` to `UnityProject/Packages/manifest.json`. Verified `CSVS.GodMode.asmdef` has `"noEngineReferences": false`.
+- **Editor Test Assembly Reference Error (Fixed):** `Assets/Tests/Editor/Phase04AnimationAndMovementTests.cs(8,20): error CS0234: The type or namespace name 'Editor' does not exist in the namespace 'CSVS.GodMode'`.
+  - **Fix Applied:** Added `"CSVS.GodMode.Editor"` to `UnityProject/Assets/Tests/Editor/CSVS.GodMode.Editor.Tests.asmdef`. Audited all 4 `.asmdef` files (`CSVS.GodMode`, `CSVS.GodMode.Editor`, `CSVS.GodMode.Editor.Tests`, `CSVS.GodMode.Runtime.Tests`) — zero circular dependencies.
+- **Compiler Warnings Cleanup:** Replaced all 6 obsolete `FindObjectOfType<T>()` (`CS0618`) calls with `FindFirstObjectByType<T>()` in `V030HUDController.cs` (3), `ReputationChaosSystem.cs` (1), and `MissionSystem.cs` (2). Preserved the 7 non-blocking `CS0414` `[SerializeField]` fields for Unity serialization compatibility.
 
 ## 2. Immutable Package Warning Audit
 - **Console Warning:** `Packages/com.unity.render-pipelines.core/Runtime/GPUDriven/Components/DisallowGPUDrivenRendering.cs`

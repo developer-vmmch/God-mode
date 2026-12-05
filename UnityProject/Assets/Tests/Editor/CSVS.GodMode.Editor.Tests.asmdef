@@ -3,6 +3,7 @@
     "rootNamespace": "CSVS.GodMode.Tests.Editor",
     "references": [
         "CSVS.GodMode",
+        "CSVS.GodMode.Editor",
         "Unity.InputSystem",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
