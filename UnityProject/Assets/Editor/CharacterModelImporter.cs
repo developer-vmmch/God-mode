@@ -38,6 +38,19 @@ namespace CSVS.GodMode.Editor
                     importer.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
                     importer.materialImportMode = ModelImporterMaterialImportMode.ImportStandard;
                     importer.importAnimation = true;
+
+                    // Clear stale Phase 03 humanDescription when upgrading to MPFB mixamo_unity rig
+                    if (assetPath.EndsWith("OfficerLourduraj.fbx") && importer.humanDescription.human != null)
+                    {
+                        foreach (var hb in importer.humanDescription.human)
+                        {
+                            if (hb.boneName == "LeftUpperLeg")
+                            {
+                                importer.humanDescription = new HumanDescription();
+                                break;
+                            }
+                        }
+                    }
                 }
             }
         }

@@ -96,8 +96,8 @@ def build_officer_mpfb():
     basemesh.data.materials.append(mat_skin)       # Slot 0: Skin
     basemesh.data.materials.append(mat_beard_skin) # Slot 1: Trimmed Beard/Mustache on Jawline
 
-    # 2. Add MPFB Humanoid Rig (game_engine is Unity Humanoid compatible)
-    armature = HumanService.add_builtin_rig(basemesh, "game_engine", import_weights=True)
+    # 2. Add MPFB Humanoid Rig (mixamo_unity is specifically built for Unity Humanoid Avatar compatibility)
+    armature = HumanService.add_builtin_rig(basemesh, "mixamo_unity", import_weights=True)
     armature.name = "OfficerLourduraj_Armature"
 
     # 3. Add MakeHuman System Assets (Eyes, Eyebrows, Hair, Shirt+Trousers Suit, Boots)
@@ -129,9 +129,9 @@ def build_officer_mpfb():
     if shoes_obj:
         set_material_tint(shoes_obj, (0.025, 0.025, 0.03, 1.0), roughness=0.35, metallic=0.10)
 
-    chest_pos, chest_bone = find_bone_world_pos(armature, ["spine_03", "chest", "Spine2"])
-    hips_pos, hips_bone   = find_bone_world_pos(armature, ["pelvis", "hips", "Hips"])
-    head_pos, head_bone   = find_bone_world_pos(armature, ["head", "Head"])
+    chest_pos, chest_bone = find_bone_world_pos(armature, ["mixamorig:Spine2", "spine_03", "chest", "Spine2"])
+    hips_pos, hips_bone   = find_bone_world_pos(armature, ["mixamorig:Hips", "pelvis", "hips", "Hips"])
+    head_pos, head_bone   = find_bone_world_pos(armature, ["mixamorig:Head", "head", "Head"])
     waist_z = hips_pos.z + 0.04
 
     if suit_obj:
@@ -162,7 +162,7 @@ def build_officer_mpfb():
     bind_accessory_to_bone(badge, armature, chest_bone)
 
     # Gold Shoulder Epaulets
-    for sign, b_cands in [(1, ["clavicle_l", "LeftShoulder"]), (-1, ["clavicle_r", "RightShoulder"])]:
+    for sign, b_cands in [(1, ["mixamorig:LeftShoulder", "clavicle_l", "LeftShoulder"]), (-1, ["mixamorig:RightShoulder", "clavicle_r", "RightShoulder"])]:
         s_pos, s_bone = find_bone_world_pos(armature, b_cands)
         bpy.ops.mesh.primitive_cube_add(size=1.0, location=(sign*0.145, -0.005, s_pos.z + 0.065))
         ep = bpy.context.active_object
