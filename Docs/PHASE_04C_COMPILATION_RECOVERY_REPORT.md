@@ -9,6 +9,11 @@
   - **Fix Applied:** Added `"com.unity.modules.video": "1.0.0"` to `UnityProject/Packages/manifest.json`. Verified `CSVS.GodMode.asmdef` has `"noEngineReferences": false`.
 - **Editor Test Assembly Reference Error (Fixed):** `Assets/Tests/Editor/Phase04AnimationAndMovementTests.cs(8,20): error CS0234: The type or namespace name 'Editor' does not exist in the namespace 'CSVS.GodMode'`.
   - **Fix Applied:** Added `"CSVS.GodMode.Editor"` to `UnityProject/Assets/Tests/Editor/CSVS.GodMode.Editor.Tests.asmdef`. Audited all 4 `.asmdef` files (`CSVS.GodMode`, `CSVS.GodMode.Editor`, `CSVS.GodMode.Editor.Tests`, `CSVS.GodMode.Runtime.Tests`) — zero circular dependencies.
+- **Phase02CharacterTests API Compatibility Errors (10 Errors Fixed):**
+  - **Errors (`CS1729`, `CS1061`):** Lines 46, 47, 48, 72 used a stale 3-argument `CharacterRuntimeState(id, health, energy)` constructor; lines 53, 59 used `PoliceArmorDurability`; lines 76, 77, 79, 80 used `LastPosition` / `LastRotation`.
+  - **Fix Applied:** Updated `Phase02CharacterTests.cs` to use the authoritative `CharacterRuntimeState(PlayableCharacterID, Vector3)` constructor, `ArmorDurability`, `Position`, and `Rotation`, and verified against actual runtime defaults (Officer: 150 HP / 100 EP / 250 Armor / 1500 Mehazode; Raj: 300 HP / 100 EP; Water Girl: 125 HP / 150 EP).
+  - **Comprehensive Source Audit:** Scanned all `.cs` files across `UnityProject/Assets/` — zero remaining stale API calls.
+  - **CharacterSwitchManager State Audit:** Updated `RegisterCharacterTransform` to sync registered scene positions into `_runtimeStates[id]` (preventing initial switch teleportation), guarded `RequestSwitch` against unregistered transforms, and wired `ApplyControlToActiveCharacter` to `ImprovedCameraController`.
 - **Compiler Warnings Cleanup:** Replaced all 6 obsolete `FindObjectOfType<T>()` (`CS0618`) calls with `FindFirstObjectByType<T>()` in `V030HUDController.cs` (3), `ReputationChaosSystem.cs` (1), and `MissionSystem.cs` (2). Preserved the 7 non-blocking `CS0414` `[SerializeField]` fields for Unity serialization compatibility.
 
 ## 2. Immutable Package Warning Audit

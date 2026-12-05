@@ -43,41 +43,47 @@ namespace CSVS.GodMode.Tests.Editor
         [Test]
         public void RuntimeState_PersistsIndependentHealthAndEnergy()
         {
-            var officerState = new CharacterRuntimeState(PlayableCharacterID.OfficerLourduraj, 100f, 100f);
-            var rajState = new CharacterRuntimeState(PlayableCharacterID.StrengthHeroRaj, 350f, 200f);
-            var waterState = new CharacterRuntimeState(PlayableCharacterID.WaterGirl, 150f, 250f);
+            var officerState = new CharacterRuntimeState(PlayableCharacterID.OfficerLourduraj, Vector3.zero);
+            var rajState = new CharacterRuntimeState(PlayableCharacterID.StrengthHeroRaj, new Vector3(15f, 0f, 5f));
+            var waterState = new CharacterRuntimeState(PlayableCharacterID.WaterGirl, new Vector3(-15f, 0f, 5f));
+
+            // Verify runtime default balances
+            Assert.AreEqual(150f, officerState.MaxHealth);
+            Assert.AreEqual(100f, officerState.MaxEnergy);
+            Assert.AreEqual(250f, officerState.ArmorDurability);
+            Assert.AreEqual(1500f, officerState.MehazodeDurability);
 
             // Modify Officer state
             officerState.TakeDamage(30f);
             officerState.ConsumeEnergy(20f);
-            officerState.PoliceArmorDurability = 180f;
+            officerState.ArmorDurability = 180f;
             officerState.MehazodeDurability = 1200f;
 
             // Assert Officer state modified
-            Assert.AreEqual(70f, officerState.CurrentHealth);
+            Assert.AreEqual(120f, officerState.CurrentHealth);
             Assert.AreEqual(80f, officerState.CurrentEnergy);
-            Assert.AreEqual(180f, officerState.PoliceArmorDurability);
+            Assert.AreEqual(180f, officerState.ArmorDurability);
             Assert.AreEqual(1200f, officerState.MehazodeDurability);
 
             // Assert other characters remain pristine and independent
-            Assert.AreEqual(350f, rajState.CurrentHealth);
-            Assert.AreEqual(200f, rajState.CurrentEnergy);
-            Assert.AreEqual(150f, waterState.CurrentHealth);
-            Assert.AreEqual(250f, waterState.CurrentEnergy);
+            Assert.AreEqual(300f, rajState.CurrentHealth);
+            Assert.AreEqual(100f, rajState.CurrentEnergy);
+            Assert.AreEqual(125f, waterState.CurrentHealth);
+            Assert.AreEqual(150f, waterState.CurrentEnergy);
         }
 
         [Test]
         public void RuntimeState_PositionAndRotationPersistence()
         {
-            var state = new CharacterRuntimeState(PlayableCharacterID.StrengthHeroRaj, 350f, 200f);
+            var state = new CharacterRuntimeState(PlayableCharacterID.StrengthHeroRaj, Vector3.zero);
             Vector3 testPos = new Vector3(45.5f, 12.0f, -88.3f);
             Quaternion testRot = Quaternion.Euler(0, 145f, 0);
 
-            state.LastPosition = testPos;
-            state.LastRotation = testRot;
+            state.Position = testPos;
+            state.Rotation = testRot;
 
-            Assert.AreEqual(testPos, state.LastPosition);
-            Assert.AreEqual(testRot, state.LastRotation);
+            Assert.AreEqual(testPos, state.Position);
+            Assert.AreEqual(testRot, state.Rotation);
         }
 
         // ─── TEST SUITE 3: INPUT ARCHITECTURE & CONTEXT SWITCHING ────────

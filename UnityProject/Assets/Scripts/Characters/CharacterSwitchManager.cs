@@ -136,6 +136,13 @@ namespace CSVS.GodMode.Characters
                 return false;
             }
 
+            int targetIdx = (int)targetID;
+            if (targetIdx < 0 || targetIdx >= characterTransforms.Length || characterTransforms[targetIdx] == null)
+            {
+                OnCharacterSwitchFailed?.Invoke($"Character {targetID} has no registered scene transform.");
+                return false;
+            }
+
             StartCoroutine(ExecuteSwitchRoutine(targetID));
             return true;
         }
@@ -205,6 +212,10 @@ namespace CSVS.GodMode.Characters
             if (idx >= 0 && idx < characterTransforms.Length)
             {
                 characterTransforms[idx] = t;
+                if (t != null && _runtimeStates.TryGetValue(id, out var st))
+                {
+                    st.SaveFromTransform(t, Vector3.zero);
+                }
             }
         }
 
@@ -221,9 +232,12 @@ namespace CSVS.GodMode.Characters
                 var flight = characterTransforms[i].GetComponent<SuperheroFlightController>();
                 if (flight != null) flight.enabled = isActive;
 
-                if (isActive && cameraController != null)
+                if (isActive)
                 {
-                    cameraController.SetTarget(characterTransforms[i]);
+                    if (improvedCameraController != null)
+                        improvedCameraController.SetTarget(characterTransforms[i]);
+                    else if (cameraController != null)
+                        cameraController.SetTarget(characterTransforms[i]);
                 }
             }
         }
