@@ -102,9 +102,9 @@ namespace CSVS.GodMode.Editor
             ("Anim_CombatIdle", AnimationClipCategory.Combat),
             ("Anim_BasicMelee", AnimationClipCategory.Combat),
             ("Anim_HeavyMelee", AnimationClipCategory.Combat),
-            ("Anim_Block", AnimationClipCategory.Combat),
+            ("Anim_Block", AnimationClipCategory.StaticPose),
             ("Anim_Lift", AnimationClipCategory.Combat),
-            ("Anim_Carry", AnimationClipCategory.Combat),
+            ("Anim_Carry", AnimationClipCategory.StaticPose),
             ("Anim_Throw", AnimationClipCategory.Combat),
         };
 
@@ -258,7 +258,21 @@ namespace CSVS.GodMode.Editor
             }
 
             if (category == AnimationClipCategory.StaticPose)
-                return true;
+            {
+                // Intentional holding poses must still have non-zero skeletal/muscle pose values (reject all-zero empty clips)
+                foreach (var b in bindings)
+                {
+                    if (string.IsNullOrEmpty(b.path) && b.type == typeof(Transform)) continue;
+                    AnimationCurve curve = AnimationUtility.GetEditorCurve(clip, b);
+                    if (curve == null) continue;
+                    foreach (var k in curve.keys)
+                    {
+                        if (Mathf.Abs(k.value) > 0.05f) return true;
+                    }
+                }
+                reason = "StaticPose clip has no non-zero skeletal/muscle pose values.";
+                return false;
+            }
 
             float maxSkeletalRange = 0f;
             float maxLowerBodyRange = 0f;
@@ -392,9 +406,9 @@ namespace CSVS.GodMode.Editor
             AnimationClip combatIdle  = LoadAndValidateClip("Anim_CombatIdle", AnimationClipCategory.Combat, out _);
             AnimationClip basicMelee  = LoadAndValidateClip("Anim_BasicMelee", AnimationClipCategory.Combat, out _);
             AnimationClip heavyMelee  = LoadAndValidateClip("Anim_HeavyMelee", AnimationClipCategory.Combat, out _);
-            AnimationClip blockClip   = LoadAndValidateClip("Anim_Block", AnimationClipCategory.Combat, out _);
+            AnimationClip blockClip   = LoadAndValidateClip("Anim_Block", AnimationClipCategory.StaticPose, out _);
             AnimationClip liftClip    = LoadAndValidateClip("Anim_Lift", AnimationClipCategory.Combat, out _);
-            AnimationClip carryClip   = LoadAndValidateClip("Anim_Carry", AnimationClipCategory.Combat, out _);
+            AnimationClip carryClip   = LoadAndValidateClip("Anim_Carry", AnimationClipCategory.StaticPose, out _);
             AnimationClip throwClip   = LoadAndValidateClip("Anim_Throw", AnimationClipCategory.Combat, out _);
 
             AnimatorStateMachine rootSM = controller.layers[0].stateMachine;

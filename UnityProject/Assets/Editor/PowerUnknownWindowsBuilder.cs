@@ -24,6 +24,7 @@ namespace CSVS.GodMode.Editor
 
             string[] scenes = new string[]
             {
+                "Assets/Scenes/Phase04_PlayableTest.unity",
                 "Assets/Scenes/MainCityScene.unity"
             };
 
