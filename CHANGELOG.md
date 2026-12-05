@@ -5,6 +5,25 @@ All notable changes to this project are documented in this file in chronological
 
 ---
 
+## [V0.4.0-Phase04B] — 2026-12-05 (Source Audit Corrections A–F, 8-Phase Gait Upgrade & Playable Test Scene Builder)
+
+### Added & Fixed
+- **Independent Source Audit Corrections (`CharacterModelImporter.cs`, `CharacterAnimationController.cs`, `StrengthHeroRajController.cs`):**
+  - **Issue A:** Upgraded `ValidateAnimationClip` to reject root-only `Transform` curves and require lower-body motion for `Locomotion`, upper-body motion for `Combat`, and subtle skeletal motion for `Idle`.
+  - **Issue B:** Wired `AOC_PoliceArmor.overrideController` with meaningful overrides (`Anim_CombatIdle`, `Anim_HeavyLanding`, `Anim_HeavyMelee`) and assigned it to `PF_PoliceArmor`.
+  - **Issue C:** Added `Sprint` → `JumpStart`, `Sprint` → `Falling`, `Sprint` → `Locomotion` (`MoveSpeed < 0.35`), and `Landing` → `Sprint` transitions.
+  - **Issue D:** Integrated `TurnLeft`/`TurnRight` (driven by `TurnAngle`), plus `Lift` → `Carry` → `Throw` on `UpperBodyCombat` wired to `StrengthHeroRajController`.
+  - **Issue E:** Added `PreFlightValidateAllDependencies` pre-flight check before asset generation.
+  - **Issue F:** Made `BuildOrUpdateCharacterAnimator` idempotent in-place to preserve `.meta` GUIDs.
+- **8-Phase Biomechanical Gait Upgrade (`Tools/Blender/generate_skeletal_animations.py`):**
+  - Upgraded cyclic locomotion clips to 8-phase gait cycles (heel strike, loading response, mid-stance, toe-off, knee drive, pelvis roll, shoulder counter-rotation) and regenerated all 25 FBXs.
+- **Playable QA Test Scene Builder (`Assets/Editor/PlayableTestSceneBuilder.cs`):**
+  - Added menu item `Power Unknown/Phase 04/Create Playable Test Scene` generating `Phase04_PlayableTest.unity` with stairs, 15°/25° slopes, narrow passage, heavy crates, and single `ImprovedCameraController`.
+- **Phase 04B Documentation (`Docs/`):**
+  - Added `PHASE_04B_RUNTIME_RECOVERY_REPORT.md`, `INDEPENDENT_SOURCE_AUDIT_CORRECTIONS.md`, `ACTUAL_ANIMATION_PLAYBACK_REPORT.md`, `CHARACTER_PREFAB_RUNTIME_VERIFICATION.md`, `FINAL_MOVEMENT_QA.md`, `FINAL_CHARACTER_SWITCHING_QA.md`, `ACTUAL_WINDOWS_BUILD_REPORT.md`, `ACTUAL_PERFORMANCE_REPORT.md`.
+
+---
+
 ## [V0.4.0-Phase04] — 2026-12-04 (Genuine Skeletal Animations, Movement Polish & Prefab Pipeline — Pending Unity License Runtime Check)
 
 ### Added

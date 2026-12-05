@@ -5,6 +5,7 @@
 using System;
 using UnityEngine;
 using CSVS.GodMode.Core;
+using CSVS.GodMode.Animation;
 
 namespace CSVS.GodMode.Characters
 {
@@ -25,10 +26,12 @@ namespace CSVS.GodMode.Characters
 
         private Rigidbody _rb;
         private CharacterRuntimeState _runtimeState;
+        private CharacterAnimationController _animController;
 
         private void Awake()
         {
             _rb = GetComponent<Rigidbody>();
+            _animController = GetComponent<CharacterAnimationController>();
         }
 
         private void Start()
@@ -71,6 +74,7 @@ namespace CSVS.GodMode.Characters
                 return;
 
             Debug.Log("[StrengthHeroRaj] Ground impact executed! Radiating seismic shockwave.");
+            if (_animController != null) _animController.SetCombatState(2); // HeavyMelee animation
             Collider[] colliders = Physics.OverlapSphere(transform.position, shockwaveRadius);
             foreach (var col in colliders)
             {
@@ -96,6 +100,7 @@ namespace CSVS.GodMode.Characters
                     carriedObject.isKinematic = true;
                     carriedObject.transform.SetParent(transform);
                     carriedObject.transform.localPosition = new Vector3(0f, 2.2f, 1.0f);
+                    if (_animController != null) _animController.SetCombatState(4); // Lift -> Carry
                     OnHeavyObjectLifted?.Invoke(carriedObject);
                     Debug.Log($"[StrengthHeroRaj] Lifted heavy object: {carriedObject.name} ({carriedObject.mass}kg)");
                 }
@@ -110,6 +115,7 @@ namespace CSVS.GodMode.Characters
             carriedObject.linearVelocity = transform.forward * 28f + Vector3.up * 4f;
             Debug.Log($"[StrengthHeroRaj] Hurled heavy object: {carriedObject.name}");
             carriedObject = null;
+            if (_animController != null) _animController.SetCombatState(6); // Throw animation
             OnHeavyObjectThrown?.Invoke();
         }
 

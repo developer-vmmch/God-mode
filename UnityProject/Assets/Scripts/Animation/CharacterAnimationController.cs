@@ -28,11 +28,13 @@ namespace CSVS.GodMode.Animation
         private float _lastPelvisOffsetY = 0f;
         private float _combatLayerWeight = 0f;
         private int _currentCombatState = 0;
+        private float _lastYaw = 0f;
 
         // Pre-hashed Animator Parameter IDs (Zero-Allocation)
         public static readonly int HashMoveSpeed       = Animator.StringToHash("MoveSpeed");
         public static readonly int HashMoveX           = Animator.StringToHash("MoveX");
         public static readonly int HashMoveY           = Animator.StringToHash("MoveY");
+        public static readonly int HashTurnAngle       = Animator.StringToHash("TurnAngle");
         public static readonly int HashGrounded        = Animator.StringToHash("Grounded");
         public static readonly int HashVerticalVel     = Animator.StringToHash("VerticalVelocity");
         public static readonly int HashSprinting       = Animator.StringToHash("Sprinting");
@@ -44,6 +46,7 @@ namespace CSVS.GodMode.Animation
         {
             _animator = GetComponent<Animator>();
             _playerController = GetComponent<CentralizedPlayerController>();
+            _lastYaw = transform.eulerAngles.y;
 
             if (_animator != null)
             {
@@ -84,6 +87,12 @@ namespace CSVS.GodMode.Animation
             _animator.SetFloat(HashMoveSpeed, speed / maxSpeed, locomotionDampTime, Time.deltaTime);
             _animator.SetFloat(HashMoveX, Mathf.Clamp(localVel.x / maxSpeed, -1f, 1f), locomotionDampTime, Time.deltaTime);
             _animator.SetFloat(HashMoveY, Mathf.Clamp(localVel.z / maxSpeed, -1f, 1f), locomotionDampTime, Time.deltaTime);
+
+            float currentYaw = transform.eulerAngles.y;
+            float deltaYaw = Mathf.DeltaAngle(_lastYaw, currentYaw);
+            _lastYaw = currentYaw;
+            float turnRate = Time.deltaTime > 0.0001f ? Mathf.Clamp(deltaYaw / (180f * Time.deltaTime), -1f, 1f) : 0f;
+            _animator.SetFloat(HashTurnAngle, turnRate, locomotionDampTime, Time.deltaTime);
 
             _animator.SetBool(HashGrounded, _playerController.IsGrounded);
             _animator.SetFloat(HashVerticalVel, velocity.y);

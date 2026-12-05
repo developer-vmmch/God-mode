@@ -47,25 +47,52 @@ namespace CSVS.GodMode.Tests.Editor
             AnimationCurve constantCurve = AnimationCurve.EaseInOut(0f, 0f, 1.0f, 0f);
             fakeClip.SetCurve("", typeof(Transform), "localPosition.y", constantCurve);
 
-            bool isValid = CharacterAnimatorBuilder.ValidateNonPlaceholderClip(fakeClip);
+            bool isValid = CharacterAnimatorBuilder.ValidateAnimationClip(fakeClip, AnimationClipCategory.Locomotion, out _);
             Assert.IsFalse(isValid, "Validator MUST reject constant-only placeholder animation curves.");
             Object.DestroyImmediate(fakeClip);
         }
 
         [Test]
-        public void AnimationValidator_AcceptsRealSkeletalCurveVariation()
+        public void AnimationValidator_RejectsRootOnlyTransformCurve()
         {
-            AnimationClip realClip = new AnimationClip { name = "RealMotion", frameRate = 30f };
-            AnimationCurve realCurve = new AnimationCurve(
-                new Keyframe(0f, 0f),
-                new Keyframe(0.5f, 0.45f),
-                new Keyframe(1.0f, 0f)
-            );
-            realClip.SetCurve("Hips/Spine", typeof(Transform), "localEulerAngles.x", realCurve);
+            AnimationClip rootOnlyClip = new AnimationClip { name = "RootOnly", frameRate = 30f };
+            AnimationCurve rootCurve = new AnimationCurve(new Keyframe(0f, 0f), new Keyframe(1.0f, 2.0f));
+            rootOnlyClip.SetCurve("", typeof(Transform), "localPosition.z", rootCurve);
 
-            bool isValid = CharacterAnimatorBuilder.ValidateNonPlaceholderClip(realClip);
-            Assert.IsTrue(isValid, "Validator must accept clips with real non-constant bone curve variation.");
-            Object.DestroyImmediate(realClip);
+            bool isValid = CharacterAnimatorBuilder.ValidateAnimationClip(rootOnlyClip, AnimationClipCategory.Locomotion, out _);
+            Assert.IsFalse(isValid, "Validator MUST reject root-only Transform curves without skeletal/muscle motion.");
+            Object.DestroyImmediate(rootOnlyClip);
+        }
+
+        [Test]
+        public void AnimationValidator_RequiresLowerBodyForLocomotionAndUpperBodyForCombat()
+        {
+            // Upper-body only curve must fail Locomotion validation
+            AnimationClip armOnly = new AnimationClip { name = "ArmOnly", frameRate = 30f };
+            AnimationCurve armCurve = new AnimationCurve(new Keyframe(0f, 0f), new Keyframe(0.5f, 1.0f), new Keyframe(1.0f, 0f));
+            armOnly.SetCurve("Hips/Spine/Chest/LeftUpperArm", typeof(Transform), "localEulerAngles.x", armCurve);
+
+            Assert.IsFalse(CharacterAnimatorBuilder.ValidateAnimationClip(armOnly, AnimationClipCategory.Locomotion, out _));
+            Assert.IsTrue(CharacterAnimatorBuilder.ValidateAnimationClip(armOnly, AnimationClipCategory.Combat, out _));
+            Object.DestroyImmediate(armOnly);
+
+            // Lower-body curve passes Locomotion validation
+            AnimationClip legClip = new AnimationClip { name = "LegMotion", frameRate = 30f };
+            AnimationCurve legCurve = new AnimationCurve(new Keyframe(0f, 0f), new Keyframe(0.5f, 0.8f), new Keyframe(1.0f, 0f));
+            legClip.SetCurve("Hips/LeftUpperLeg", typeof(Transform), "localEulerAngles.x", legCurve);
+
+            Assert.IsTrue(CharacterAnimatorBuilder.ValidateAnimationClip(legClip, AnimationClipCategory.Locomotion, out _));
+            Object.DestroyImmediate(legClip);
+        }
+
+        [Test]
+        public void CharacterAnimationController_TurnAngleHashIsValid()
+        {
+            Assert.AreNotEqual(0, CSVS.GodMode.Animation.CharacterAnimationController.HashTurnAngle);
+            Assert.AreNotEqual(
+                CSVS.GodMode.Animation.CharacterAnimationController.HashMoveSpeed,
+                CSVS.GodMode.Animation.CharacterAnimationController.HashTurnAngle
+            );
         }
 
         [Test]

@@ -88,82 +88,44 @@ def export_anim_fbx(arm, clip_name, start_frame, end_frame):
 def build_cycle_gait(arm, clip_name, frames, stride_deg, knee_deg, lean_deg, arm_deg, elbow_deg, bob_z, hip_yaw=5.0, reverse=False):
     clear_animation(arm)
     sign = -1.0 if reverse else 1.0
-    # 5 keyframes for smooth symmetric loop: 0%, 25%, 50%, 75%, 100%
-    f0 = 1
-    f1 = 1 + frames // 4
-    f2 = 1 + frames // 2
-    f3 = 1 + (3 * frames) // 4
-    f4 = 1 + frames
+    # 8-phase biomechanical gait cycle (0%, 12.5%, 25%, 37.5%, 50%, 62.5%, 75%, 87.5%, 100%)
+    # Includes heel strike, foot flat loading response, mid-stance, toe-off push, and swing knee drive.
+    phases = [
+        # (t, R_hip, R_knee, R_foot, L_hip, L_knee, L_foot, hip_bob, hip_roll, spine_yaw, arm_mult)
+        (0.000, -stride_deg*1.00, knee_deg*0.12, -18.0,  stride_deg*0.75, knee_deg*0.40,  22.0, -bob_z*0.9,  3.0, -hip_yaw,       1.00), # R Heel Strike / L Toe-Off
+        (0.125, -stride_deg*0.65, knee_deg*0.32,   2.0,  stride_deg*0.95, knee_deg*0.65,  28.0, -bob_z*1.1,  4.0, -hip_yaw*0.7,  0.75), # R Loading Response
+        (0.250, -stride_deg*0.10, knee_deg*0.18,   0.0,  stride_deg*0.25, knee_deg*1.15,  10.0,  bob_z*1.0,  1.5,  0.0,           0.00), # R Mid-Stance / L Mid-Swing
+        (0.375,  stride_deg*0.45, knee_deg*0.15,  12.0, -stride_deg*0.65, knee_deg*0.75,  -8.0,  bob_z*0.3, -1.5,  hip_yaw*0.7,  -0.75), # R Terminal Stance / L Terminal Swing
+        (0.500,  stride_deg*0.75, knee_deg*0.40,  22.0, -stride_deg*1.00, knee_deg*0.12, -18.0, -bob_z*0.9, -3.0,  hip_yaw,      -1.00), # L Heel Strike / R Toe-Off
+        (0.625,  stride_deg*0.95, knee_deg*0.65,  28.0, -stride_deg*0.65, knee_deg*0.32,   2.0, -bob_z*1.1, -4.0,  hip_yaw*0.7,  -0.75), # L Loading Response
+        (0.750,  stride_deg*0.25, knee_deg*1.15,  10.0, -stride_deg*0.10, knee_deg*0.18,   0.0,  bob_z*1.0, -1.5,  0.0,           0.00), # L Mid-Stance / R Mid-Swing
+        (0.875, -stride_deg*0.65, knee_deg*0.75,  -8.0,  stride_deg*0.45, knee_deg*0.15,  12.0,  bob_z*0.3,  1.5, -hip_yaw*0.7,   0.75), # L Terminal Stance / R Terminal Swing
+        (1.000, -stride_deg*1.00, knee_deg*0.12, -18.0,  stride_deg*0.75, knee_deg*0.40,  22.0, -bob_z*0.9,  3.0, -hip_yaw,       1.00), # Loop Close
+    ]
 
-    # Frame 0 & 4: Right leg forward, Left leg back (Contact)
-    p_contact_r = {
-        "Spine": (lean_deg * 0.5, 0, -hip_yaw),
-        "Chest": (lean_deg * 0.5, 0, -hip_yaw),
-        "Head": (-lean_deg * 0.3, 0, hip_yaw),
-        "RightUpperLeg": (-stride_deg * sign, 0, 0),
-        "RightLowerLeg": (knee_deg * 0.25, 0, 0),
-        "RightFoot": (-10, 0, 0),
-        "LeftUpperLeg": (stride_deg * 0.85 * sign, 0, 0),
-        "LeftLowerLeg": (knee_deg * 0.55, 0, 0),
-        "LeftFoot": (15, 0, 0),
-        "LeftUpperArm": (-arm_deg * sign, 0, 8),
-        "LeftLowerArm": (-elbow_deg, 0, 0),
-        "RightUpperArm": (arm_deg * 0.85 * sign, 0, -8),
-        "RightLowerArm": (-elbow_deg * 0.6, 0, 0),
-    }
+    for t, r_hip, r_knee, r_foot, l_hip, l_knee, l_foot, h_bob, h_roll, s_yaw, a_mult in phases:
+        f = int(round(1 + t * frames))
+        pose = {
+            "Hips": (0, h_roll, -s_yaw * 0.4),
+            "Spine": (lean_deg * 0.5, -h_roll * 0.5, s_yaw * 0.6),
+            "Chest": (lean_deg * 0.5, 0, s_yaw * 0.8),
+            "Head": (-lean_deg * 0.3, 0, -s_yaw * 0.7),
+            "LeftShoulder": (0, 0, s_yaw * 0.4),
+            "RightShoulder": (0, 0, s_yaw * 0.4),
+            "RightUpperLeg": (r_hip * sign, 0, 0),
+            "RightLowerLeg": (r_knee, 0, 0),
+            "RightFoot": (r_foot * sign, 0, 0),
+            "LeftUpperLeg": (l_hip * sign, 0, 0),
+            "LeftLowerLeg": (l_knee, 0, 0),
+            "LeftFoot": (l_foot * sign, 0, 0),
+            "LeftUpperArm": (-arm_deg * a_mult * sign, 0, 8),
+            "LeftLowerArm": (-elbow_deg * (0.7 + 0.3 * max(0.0, a_mult)), 0, 0),
+            "RightUpperArm": (arm_deg * a_mult * sign, 0, -8),
+            "RightLowerArm": (-elbow_deg * (0.7 + 0.3 * max(0.0, -a_mult)), 0, 0),
+        }
+        key_pose(arm, f, pose, (0, 0, h_bob))
 
-    # Frame 1: Passing (Right leg planted, Left leg swinging through with high knee)
-    p_pass_r = {
-        "Spine": (lean_deg * 0.5, 2, 0),
-        "Chest": (lean_deg * 0.5, 2, 0),
-        "RightUpperLeg": (0, 0, 0),
-        "RightLowerLeg": (12, 0, 0),
-        "LeftUpperLeg": (-stride_deg * 0.45 * sign, 0, 0),
-        "LeftLowerLeg": (knee_deg * 1.15, 0, 0),
-        "LeftUpperArm": (0, 0, 10),
-        "LeftLowerArm": (-elbow_deg * 0.8, 0, 0),
-        "RightUpperArm": (0, 0, -10),
-        "RightLowerArm": (-elbow_deg * 0.8, 0, 0),
-    }
-
-    # Frame 2: Left leg forward, Right leg back (Opposite Contact)
-    p_contact_l = {
-        "Spine": (lean_deg * 0.5, 0, hip_yaw),
-        "Chest": (lean_deg * 0.5, 0, hip_yaw),
-        "Head": (-lean_deg * 0.3, 0, -hip_yaw),
-        "LeftUpperLeg": (-stride_deg * sign, 0, 0),
-        "LeftLowerLeg": (knee_deg * 0.25, 0, 0),
-        "LeftFoot": (-10, 0, 0),
-        "RightUpperLeg": (stride_deg * 0.85 * sign, 0, 0),
-        "RightLowerLeg": (knee_deg * 0.55, 0, 0),
-        "RightFoot": (15, 0, 0),
-        "RightUpperArm": (-arm_deg * sign, 0, -8),
-        "RightLowerArm": (-elbow_deg, 0, 0),
-        "LeftUpperArm": (arm_deg * 0.85 * sign, 0, 8),
-        "LeftLowerArm": (-elbow_deg * 0.6, 0, 0),
-    }
-
-    # Frame 3: Passing (Left leg planted, Right leg swinging through)
-    p_pass_l = {
-        "Spine": (lean_deg * 0.5, -2, 0),
-        "Chest": (lean_deg * 0.5, -2, 0),
-        "LeftUpperLeg": (0, 0, 0),
-        "LeftLowerLeg": (12, 0, 0),
-        "RightUpperLeg": (-stride_deg * 0.45 * sign, 0, 0),
-        "RightLowerLeg": (knee_deg * 1.15, 0, 0),
-        "LeftUpperArm": (0, 0, 10),
-        "LeftLowerArm": (-elbow_deg * 0.8, 0, 0),
-        "RightUpperArm": (0, 0, -10),
-        "RightLowerArm": (-elbow_deg * 0.8, 0, 0),
-    }
-
-    key_pose(arm, f0, p_contact_r, (0, 0, -bob_z))
-    key_pose(arm, f1, p_pass_r,    (0, 0,  bob_z))
-    key_pose(arm, f2, p_contact_l, (0, 0, -bob_z))
-    key_pose(arm, f3, p_pass_l,    (0, 0,  bob_z))
-    key_pose(arm, f4, p_contact_r, (0, 0, -bob_z))
-
-    export_anim_fbx(arm, clip_name, f0, f4)
+    export_anim_fbx(arm, clip_name, 1, 1 + frames)
 
 def build_all_animations():
     arm = setup_armature_scene()
