@@ -1,17 +1,6 @@
-# CHARACTER PERFORMANCE REPORT
-**Target Baseline:** Intel Core i3-10105T, Intel UHD Graphics 630, 8 GB RAM (720p @ 30 FPS)  
+# CHARACTER PERFORMANCE REPORT (PHASE 05A)
+**Target Hardware:** Intel Core i3-10105T, Intel UHD Graphics 630, 8 GB RAM (720p LOW @ 30 FPS)  
 
-## 1. Mesh & Bone Budgets
-| Asset | Vertex Count | Bone Count | Target Budget | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| `OfficerLourduraj.fbx` | 5,570 | 18 | < 15,000 verts | **Optimal** |
-| `PoliceArmor.fbx` | 5,328 | 18 | < 15,000 verts | **Optimal** |
-| `StrengthHeroRaj.fbx` | 6,886 | 18 | < 15,000 verts | **Optimal** |
-| `WaterGirl.fbx` | 6,036 | 18 | < 15,000 verts | **Optimal** |
-
-## 2. Runtime Script Optimization
-- `CharacterAnimationController.cs` caches all 9 Animator parameter IDs via `Animator.StringToHash` in static readonly fields (`0 bytes` GC allocation per frame).
-- Foot IK raycasts are skipped when airborne (`!_playerController.IsGrounded`).
-
-## 3. Runtime Benchmark Status
-- Full Unity Profiler frame-time capture and Windows Standalone (`PowerUnknown.exe`) benchmark are pending Unity Hub license activation on the local machine (CLI returned Exit Code 198).
+- **Officer Lourduraj MPFB Mesh:** 19,158 body vertices + `Male casualsuit01` (8,426 verts) + `Short02` + `Shoes01` + 53-bone `game_engine` rig.
+- **Optimization:** Using `Low-poly` MPFB eyes (`subdiv_levels=0`), shared PBR materials, and zero-allocation `Animator.StringToHash` parameter updates in `CharacterAnimationController.cs`.
+- **Runtime Benchmark:** Pending closing of open Unity Editor (`PID 5548`) to execute `Windows_Phase05A\PowerUnknown.exe` and capture live FPS/memory telemetry.
