@@ -89,9 +89,9 @@ def build_officer_mpfb():
     )
     basemesh.name = "OfficerLourduraj_Body"
 
-    # Realistic Warm South Indian Skin PBR + Trimmed Stubble/Beard Material on Jaw Polygons
-    mat_skin = make_pbr_mat("M_Officer_MPFB_Skin", (0.34, 0.18, 0.10, 1.0), roughness=0.50, metallic=0.0, sss=0.04)
-    mat_beard_skin = make_pbr_mat("M_Officer_MPFB_Beard", (0.045, 0.030, 0.022, 1.0), roughness=0.82, metallic=0.0)
+    # Realistic Warm South Indian Skin PBR (well-balanced brightness for Unity daylight) + Trimmed Stubble/Beard
+    mat_skin = make_pbr_mat("M_Officer_MPFB_Skin", (0.43, 0.25, 0.15, 1.0), roughness=0.46, metallic=0.0, sss=0.05)
+    mat_beard_skin = make_pbr_mat("M_Officer_MPFB_Beard", (0.045, 0.030, 0.022, 1.0), roughness=0.80, metallic=0.0)
     basemesh.data.materials.clear()
     basemesh.data.materials.append(mat_skin)       # Slot 0: Skin
     basemesh.data.materials.append(mat_beard_skin) # Slot 1: Trimmed Beard/Mustache on Jawline

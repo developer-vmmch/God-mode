@@ -83,9 +83,9 @@ CharacterController:
   m_Radius: 0.35
   m_SlopeLimit: 45
   m_StepOffset: 0.4
-  m_SkinWidth: 0.08
+  m_SkinWidth: 0.02
   m_MinMoveDistance: 0.001
-  m_Center: {x: 0, y: 0.98, z: 0}
+  m_Center: {x: 0, y: 1, z: 0}
 --- !u!114 &2322872103085710258
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -131,7 +131,7 @@ MonoBehaviour:
   locomotionDampTime: 0.08
   enableFootIK: 1
   footRayDistance: 0.45
-  footSoleOffset: 0.08
+  footSoleOffset: 0.075
   ikBlendSpeed: 10
   pelvisOffsetSpeed: 8
   groundLayers:
@@ -149,7 +149,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d2be99c0dec397f4b91c82f0cbe63224, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  characterID: 0
+  characterID: 1
   isStandby: 1
 --- !u!114 &4253368272394745853
 MonoBehaviour:
@@ -213,7 +213,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: e88f52a446e0de34dbafac7d33b643b8, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: -0.10899332
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: e88f52a446e0de34dbafac7d33b643b8, type: 3}
       propertyPath: m_LocalPosition.z

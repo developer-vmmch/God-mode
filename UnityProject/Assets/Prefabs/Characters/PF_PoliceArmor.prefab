@@ -114,9 +114,9 @@ CharacterController:
   m_Radius: 0.35
   m_SlopeLimit: 45
   m_StepOffset: 0.4
-  m_SkinWidth: 0.08
+  m_SkinWidth: 0.02
   m_MinMoveDistance: 0.001
-  m_Center: {x: 0, y: 0.92, z: 0}
+  m_Center: {x: 0, y: 0.94, z: 0}
 --- !u!114 &6993612746114014647
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -162,7 +162,7 @@ MonoBehaviour:
   locomotionDampTime: 0.08
   enableFootIK: 1
   footRayDistance: 0.45
-  footSoleOffset: 0.08
+  footSoleOffset: 0.075
   ikBlendSpeed: 10
   pelvisOffsetSpeed: 8
   groundLayers:
@@ -217,7 +217,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: e4292f419a6d3594a8e203e48baeb272, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: -0.09744519
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: e4292f419a6d3594a8e203e48baeb272, type: 3}
       propertyPath: m_LocalPosition.z

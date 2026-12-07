@@ -61,10 +61,25 @@ namespace CSVS.GodMode.Characters
 
         private void Update()
         {
-            // Only update when this character is the active character
-            if (CharacterSwitchManager.Instance != null && 
-                CharacterSwitchManager.Instance.ActiveCharacterID != characterID)
+            bool isActive = CharacterSwitchManager.Instance == null ||
+                            CharacterSwitchManager.Instance.ActiveCharacterID == characterID;
+
+            if (!isActive)
+            {
+                // Keep inactive characters grounded so they never float on spawn or after switching
+                UpdateGroundStatus();
+                if (!isGrounded)
+                {
+                    _verticalVelocity += Gravity * Time.deltaTime;
+                    _cc.Move(Vector3.up * _verticalVelocity * Time.deltaTime);
+                }
+                else
+                {
+                    currentSpeed = 0f;
+                    _velocity = Vector3.zero;
+                }
                 return;
+            }
 
             if (_cameraTransform == null && Camera.main != null)
                 _cameraTransform = Camera.main.transform;

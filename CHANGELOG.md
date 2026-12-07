@@ -5,6 +5,21 @@ All notable changes to this project are documented in this file in chronological
 
 ---
 
+## [V0.5.0-Phase05B] — 2026-12-07 (MPFB Raj, Water Girl & Police Armor, Grounding Fix, Camera, HUD & Presentation Area)
+
+### Added & Fixed
+- **Character Grounding & Switching (`CharacterModelImporter.cs`, `CharacterAnimationController.cs`, `CentralizedPlayerController.cs`, `CharacterSwitchManager.cs`, `CharacterRuntimeState.cs`, `CharacterAIController.cs`):**
+  - Compensated `CharacterController.skinWidth` (`0.02f`) in `center.y`, fixed Foot IK pelvis lift (`hit.point.y - transform.position.y`), applied gravity to inactive characters, and synced runtime spawn states to scene transforms so switching never teleports characters onto curbs.
+- **MPFB 2.0.18 Character Production (`Tools/Blender/`):**
+  - Generated `StrengthHeroRaj.fbx`, `WaterGirl.fbx`, `PoliceArmor.fbx`, and polished `OfficerLourduraj.fbx` with 64-bone `mixamo_unity` rigs, valid Humanoid Avatars, and studio renders.
+- **Camera, HUD & Presentation Scene (`ImprovedCameraController.cs`, `Phase05GameplayHUD.cs`, `PlayableTestSceneBuilder.cs`):**
+  - Upgraded over-the-shoulder camera framing, scroll zoom preservation, collision + ground clearance clamp, self-contained `1280x720+` HUD, balanced daylight + bounce fill + baked reflection probe, textured asphalt road, streetlights, and compact Karaikadu presentation structures.
+- **Verification & Build:**
+  - `94 / 94` automated tests passing (`77 / 77` EditMode, `17 / 17` PlayMode).
+  - Built `Builds/Windows_Phase05B/PowerUnknown.exe`; verified `43.7` Avg FPS / `29.7` 1% Low FPS at `1280x720` on Intel UHD Graphics 630.
+
+---
+
 ## [V0.4.0-Phase04B] — 2026-12-05 (Source Audit Corrections A–F, 8-Phase Gait Upgrade & Playable Test Scene Builder)
 
 ### Added & Fixed

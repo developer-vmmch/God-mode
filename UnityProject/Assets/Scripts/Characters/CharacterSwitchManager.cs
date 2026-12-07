@@ -55,6 +55,15 @@ namespace CSVS.GodMode.Characters
             if (improvedCameraController == null)
                 improvedCameraController = FindFirstObjectByType<ImprovedCameraController>();
 
+            // Sync runtime states to actual scene spawn transforms so switching never teleports to stale offsets
+            for (int i = 0; i < characterTransforms.Length; i++)
+            {
+                if (characterTransforms[i] != null && _runtimeStates.TryGetValue((PlayableCharacterID)i, out var st))
+                {
+                    st.SaveFromTransform(characterTransforms[i], Vector3.zero);
+                }
+            }
+
             // Ensure only active character has player control at startup
             ApplyControlToActiveCharacter(true);
         }

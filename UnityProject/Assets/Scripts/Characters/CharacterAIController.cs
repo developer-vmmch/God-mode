@@ -34,6 +34,11 @@ namespace CSVS.GodMode.Characters
             }
         }
 
+        public void SetCharacterID(PlayableCharacterID id)
+        {
+            characterID = id;
+        }
+
         public void SetStandby(bool standby)
         {
             isStandby = standby;

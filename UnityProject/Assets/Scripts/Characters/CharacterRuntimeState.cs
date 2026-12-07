@@ -84,8 +84,12 @@ namespace CSVS.GodMode.Characters
         public void ApplyToTransform(Transform t)
         {
             if (t == null) return;
+            var cc = t.GetComponent<CharacterController>();
+            bool wasEnabled = cc != null && cc.enabled;
+            if (wasEnabled) cc.enabled = false;
             t.position = Position;
             t.rotation = Rotation;
+            if (wasEnabled) cc.enabled = true;
         }
 
         public void TakeDamage(float amount)

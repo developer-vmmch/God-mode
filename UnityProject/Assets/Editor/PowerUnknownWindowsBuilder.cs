@@ -23,6 +23,12 @@ namespace CSVS.GodMode.Editor
             BuildToDirectory(@"D:\Development\CSVS-GodMode\Builds\Windows_Phase05A");
         }
 
+        [MenuItem("Power Unknown/Phase 05/Build Phase 05B Windows")]
+        public static void BuildPhase05BWindows()
+        {
+            BuildToDirectory(@"D:\Development\CSVS-GodMode\Builds\Windows_Phase05B");
+        }
+
         private static void BuildToDirectory(string outputDirectory)
         {
             string executablePath = Path.Combine(outputDirectory, "PowerUnknown.exe");

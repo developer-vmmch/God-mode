@@ -17,7 +17,7 @@ namespace CSVS.GodMode.Animation
         [Header("Foot IK Grounding")]
         [SerializeField] private bool enableFootIK = true;
         [SerializeField] private float footRayDistance = 0.45f;
-        [SerializeField] private float footSoleOffset = 0.08f;
+        [SerializeField] private float footSoleOffset = 0.075f;
         [SerializeField] private float ikBlendSpeed = 10f;
         [SerializeField] private float pelvisOffsetSpeed = 8f;
         [SerializeField] private LayerMask groundLayers = ~0;
@@ -127,8 +127,9 @@ namespace CSVS.GodMode.Animation
             float rightOffsetY = SolveFootIK(AvatarIKGoal.RightFoot);
 
             // Pelvis height correction prevents leg over-stretching on stairs & slopes
+            // Only drop pelvis when ground is below root, never lift pelvis above ground
             float targetPelvisOffset = Mathf.Min(leftOffsetY, rightOffsetY);
-            targetPelvisOffset = Mathf.Clamp(targetPelvisOffset, -0.35f, 0.1f) * _footIKWeight;
+            targetPelvisOffset = Mathf.Clamp(targetPelvisOffset, -0.35f, 0.02f) * _footIKWeight;
             _lastPelvisOffsetY = Mathf.Lerp(_lastPelvisOffsetY, targetPelvisOffset, Time.deltaTime * pelvisOffsetSpeed);
 
             Vector3 bodyPos = _animator.bodyPosition;
@@ -143,8 +144,11 @@ namespace CSVS.GodMode.Animation
 
             if (Physics.Raycast(ray, out RaycastHit hit, footRayDistance + 0.35f, groundLayers))
             {
+                // Preserve animated foot lift (e.g. during walk/run swing) above the ground surface
+                float animHeightAboveRoot = Mathf.Max(0f, footPos.y - transform.position.y);
+                float ankleRestHeight = Mathf.Min(animHeightAboveRoot, footSoleOffset);
                 Vector3 targetPos = hit.point;
-                targetPos.y += footSoleOffset;
+                targetPos.y += Mathf.Max(ankleRestHeight, animHeightAboveRoot > footSoleOffset ? animHeightAboveRoot : footSoleOffset);
 
                 _animator.SetIKPositionWeight(footGoal, _footIKWeight);
                 _animator.SetIKRotationWeight(footGoal, _footIKWeight);
@@ -153,7 +157,8 @@ namespace CSVS.GodMode.Animation
                 Quaternion targetRot = Quaternion.FromToRotation(Vector3.up, hit.normal) * transform.rotation;
                 _animator.SetIKRotation(footGoal, targetRot);
 
-                return targetPos.y - transform.position.y;
+                // Return ground delta relative to character root (without adding footSoleOffset)
+                return hit.point.y - transform.position.y;
             }
             else
             {

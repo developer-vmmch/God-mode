@@ -39,12 +39,12 @@ namespace CSVS.GodMode.Editor
                     importer.materialImportMode = ModelImporterMaterialImportMode.ImportStandard;
                     importer.importAnimation = true;
 
-                    // Clear stale Phase 03 humanDescription when upgrading to MPFB mixamo_unity rig
-                    if (assetPath.EndsWith("OfficerLourduraj.fbx") && importer.humanDescription.human != null)
+                    // Clear stale Phase 03 humanDescription when upgrading any character to MPFB mixamo_unity rig
+                    if (assetPath.Contains("Art/Models/Characters/") && importer.humanDescription.human != null)
                     {
                         foreach (var hb in importer.humanDescription.human)
                         {
-                            if (hb.boneName == "LeftUpperLeg")
+                            if (hb.boneName == "LeftUpperLeg" || hb.boneName == "Hips")
                             {
                                 importer.humanDescription = new HumanDescription();
                                 break;
@@ -660,6 +660,21 @@ namespace CSVS.GodMode.Editor
             modelInstance.transform.localPosition = Vector3.zero;
             modelInstance.transform.localRotation = Quaternion.identity;
 
+            // Grounding Alignment: compute actual lowest mesh bound so soles rest cleanly at root y = 0
+            float minY = float.MaxValue;
+            foreach (var smr in modelInstance.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+            {
+                if (smr.sharedMesh == null) continue;
+                Bounds b = smr.sharedMesh.bounds;
+                Vector3 worldMin = smr.transform.TransformPoint(b.center - new Vector3(0f, b.extents.y, 0f));
+                if (worldMin.y < minY) minY = worldMin.y;
+            }
+            if (minY < float.MaxValue && Mathf.Abs(minY) > 0.002f && Mathf.Abs(minY) < 0.5f)
+            {
+                modelInstance.transform.localPosition = new Vector3(0f, -minY, 0f);
+                Debug.Log($"[PrefabBuilder] {prefabName} visual grounding offset applied: y = {-minY:F4}m (raw minY={minY:F4}m)");
+            }
+
             // Configure Animator
             Animator anim = root.AddComponent<Animator>();
             Animator modelAnim = modelInstance.GetComponent<Animator>();
@@ -671,11 +686,12 @@ namespace CSVS.GodMode.Editor
             anim.runtimeAnimatorController = controller;
             anim.applyRootMotion = false;
 
-            // CharacterController
+            // CharacterController (skinWidth compensated in center.y so root.y == 0 on ground)
             CharacterController cc = root.AddComponent<CharacterController>();
             cc.radius = 0.35f;
             cc.height = height;
-            cc.center = new Vector3(0f, height * 0.5f, 0f);
+            cc.skinWidth = 0.02f;
+            cc.center = new Vector3(0f, height * 0.5f + cc.skinWidth, 0f);
             cc.stepOffset = 0.40f;
             cc.slopeLimit = 45f;
 
@@ -683,7 +699,8 @@ namespace CSVS.GodMode.Editor
             var pc = root.AddComponent<CentralizedPlayerController>();
             pc.SetCharacterID(charID);
             root.AddComponent<CharacterAnimationController>();
-            root.AddComponent<CharacterAIController>();
+            var ai = root.AddComponent<CharacterAIController>();
+            ai.SetCharacterID(charID);
 
             if (isOfficerOrArmor)
                 root.AddComponent<OfficerMehazodeController>();
