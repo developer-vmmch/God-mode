@@ -5,6 +5,20 @@ All notable changes to this project are documented in this file in chronological
 
 ---
 
+## [V0.5.0-Phase05B.1] — 2026-12-07 (Critical Gameplay Recovery, Reference Audit & Karaikadu Visual Slice)
+
+### Added & Fixed
+- **Blank Screen & Control Recovery (`GameInputManager.cs`, `ImprovedCameraController.cs`):**
+  - Normalized Windows mouse scroll (`±120` per notch → `±1`), fixed frame-rate-independent mouse look, added `OnApplicationFocus` / `Escape` cursor release & click recapture, excluded all playable character colliders in `SphereCastAll`, clamped camera above ground (`minPitch = -10°`), and snapped camera cleanly on distant character switches.
+- **Karaikadu 2040 Visual Vertical Slice (`Tools/Blender/generate_karaikadu_environment_modules.py`, `KaraikaduVisualSliceBuilder.cs`):**
+  - Created 5 modular Blender FBXs (`ShopBuilding`, `ResidentialBuilding`, `PoliceCheckpoint`, `Streetlight`, `PalmTree`) with `bake_space_transform=True`, `LODGroup`s, procedural 512px asphalt/concrete textures, Indian left-hand traffic markings, and `Assets/Scenes/Karaikadu_VisualSlice.unity` (150x150m).
+- **Graphics Profiles & Regression Tests (`Phase05BGraphicsProfiles.cs`, `Phase05B1VisualAndControlTests.cs`):**
+  - Added `LOW` / `MEDIUM` / `HIGH` profiles and PlayMode frustum/visibility + movement/look/scroll/jump/focus-loss tests (`96 / 96` total tests passing).
+- **Windows Build & Sustained Benchmark:**
+  - Built `Builds/Windows_Phase05B1/PowerUnknown.exe`; 60s benchmark (`1280x720`, Intel UHD 630) measured **`59.8 Avg FPS`**, **`43.6 Slowest 1% FPS`**, **`16.83 ms P99`**, `0` errors.
+
+---
+
 ## [V0.5.0-Phase05B] — 2026-12-07 (MPFB Raj, Water Girl & Police Armor, Grounding Fix, Camera, HUD & Presentation Area)
 
 ### Added & Fixed

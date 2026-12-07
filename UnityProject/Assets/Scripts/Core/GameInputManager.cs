@@ -37,19 +37,53 @@ namespace CSVS.GodMode.Core
         // ─── Input Context State ───────────────────────────────────────────
         public static InputContext CurrentContext { get; set; } = InputContext.Gameplay;
         public static bool IsInputLocked => CurrentContext == InputContext.Cutscene || CurrentContext == InputContext.Menu;
+        public static bool HasWindowFocus { get; private set; } = true;
+
+        // Optional deterministic test override for PlayMode control regression tests
+        private static bool _hasTestOverride = false;
+        private static Vector2 _testMove = Vector2.zero;
+        private static Vector2 _testLook = Vector2.zero;
+        private static float _testScroll = 0f;
+        private static bool _testSprint = false;
+        private static bool _testJump = false;
+
+        public static void SetWindowFocus(bool hasFocus)
+        {
+            HasWindowFocus = hasFocus;
+        }
+
+        public static void SetTestOverride(Vector2 move, Vector2 look, float scroll = 0f, bool sprint = false, bool jump = false)
+        {
+            _hasTestOverride = true;
+            _testMove = move;
+            _testLook = look;
+            _testScroll = scroll;
+            _testSprint = sprint;
+            _testJump = jump;
+        }
+
+        public static void ClearTestOverride()
+        {
+            _hasTestOverride = false;
+            _testMove = Vector2.zero;
+            _testLook = Vector2.zero;
+            _testScroll = 0f;
+            _testSprint = false;
+            _testJump = false;
+        }
 
         // ─── Movement Input (Normalized, Normalized Diagonals) ─────────────
         public static Vector2 MoveInput
         {
             get
             {
-                if (IsInputLocked || CurrentContext == InputContext.CharacterWheel)
+                if (!HasWindowFocus || IsInputLocked || CurrentContext == InputContext.CharacterWheel)
                     return Vector2.zero;
 
-                Vector2 input = Vector2.zero;
+                Vector2 input = _hasTestOverride ? _testMove : Vector2.zero;
 
                 // Keyboard
-                if (K != null)
+                if (!_hasTestOverride && K != null)
                 {
                     if (K.wKey.isPressed) input.y += 1f;
                     if (K.sKey.isPressed) input.y -= 1f;
@@ -58,7 +92,7 @@ namespace CSVS.GodMode.Core
                 }
 
                 // Gamepad Left Stick
-                if (G != null && input.sqrMagnitude < 0.01f)
+                if (!_hasTestOverride && G != null && input.sqrMagnitude < 0.01f)
                 {
                     Vector2 stick = G.leftStick.ReadValue();
                     if (stick.magnitude > 0.15f) // Deadzone
@@ -76,13 +110,15 @@ namespace CSVS.GodMode.Core
         // ─── Locomotion Modifiers ──────────────────────────────────────────
         public static bool IsSprintHeld()
         {
-            if (IsInputLocked || CurrentContext == InputContext.CharacterWheel) return false;
+            if (!HasWindowFocus || IsInputLocked || CurrentContext == InputContext.CharacterWheel) return false;
+            if (_hasTestOverride) return _testSprint;
             return (K != null && K.leftShiftKey.isPressed) || (G != null && G.leftStickButton.isPressed);
         }
 
         public static bool WasJumpTriggered()
         {
-            if (IsInputLocked || CurrentContext == InputContext.CharacterWheel) return false;
+            if (!HasWindowFocus || IsInputLocked || CurrentContext == InputContext.CharacterWheel) return false;
+            if (_hasTestOverride) return _testJump;
             return (K != null && K.spaceKey.wasPressedThisFrame) || (G != null && G.buttonSouth.wasPressedThisFrame);
         }
 
@@ -158,29 +194,56 @@ namespace CSVS.GodMode.Core
         public static bool WasCameraToggleTriggered => !IsInputLocked && ((K != null && K.vKey.wasPressedThisFrame) || (G != null && G.rightStickButton.wasPressedThisFrame));
         public static bool WasCameraToggleTriggeredMethod() => WasCameraToggleTriggered;
 
-        public static Vector2 LookDelta
+        /// <summary>
+        /// Frame-rate-independent mouse pixel delta (NOT multiplied by Time.deltaTime).
+        /// </summary>
+        public static Vector2 MouseLookDelta
         {
             get
             {
-                if (IsInputLocked || CurrentContext == InputContext.CharacterWheel)
+                if (!HasWindowFocus || IsInputLocked || CurrentContext == InputContext.CharacterWheel)
                     return Vector2.zero;
-
-                Vector2 delta = Vector2.zero;
-                if (M != null)
-                    delta += M.delta.ReadValue();
-
-                if (G != null)
-                {
-                    Vector2 stick = G.rightStick.ReadValue();
-                    if (stick.magnitude > 0.15f)
-                        delta += stick * 120f * Time.deltaTime;
-                }
-                return delta;
+                if (_hasTestOverride)
+                    return _testLook;
+                return M != null ? M.delta.ReadValue() : Vector2.zero;
             }
         }
 
-        public static Vector2 MouseDelta => LookDelta;
-        public static float ScrollDelta => (M != null && !IsInputLocked && CurrentContext != InputContext.CharacterWheel) ? M.scroll.ReadValue().y : 0f;
+        /// <summary>
+        /// Continuous gamepad right-stick look velocity (caller multiplies by Time.deltaTime).
+        /// </summary>
+        public static Vector2 GamepadLookDelta
+        {
+            get
+            {
+                if (!HasWindowFocus || IsInputLocked || CurrentContext == InputContext.CharacterWheel || G == null)
+                    return Vector2.zero;
+                Vector2 stick = G.rightStick.ReadValue();
+                return stick.magnitude > 0.15f ? stick * 140f : Vector2.zero;
+            }
+        }
+
+        public static Vector2 LookDelta => MouseLookDelta + GamepadLookDelta * Time.deltaTime;
+        public static Vector2 MouseDelta => MouseLookDelta;
+
+        /// <summary>
+        /// Device-normalized scroll wheel delta (Windows Mouse.scroll returns +/-120 per notch -> normalized to +/-1).
+        /// </summary>
+        public static float ScrollDelta
+        {
+            get
+            {
+                if (!HasWindowFocus || IsInputLocked || CurrentContext == InputContext.CharacterWheel)
+                    return 0f;
+                if (_hasTestOverride)
+                    return Mathf.Clamp(_testScroll, -3f, 3f);
+                if (M == null) return 0f;
+                float raw = M.scroll.ReadValue().y;
+                if (Mathf.Abs(raw) < 0.001f) return 0f;
+                float normalized = Mathf.Abs(raw) > 5f ? raw / 120f : raw;
+                return Mathf.Clamp(normalized, -3f, 3f);
+            }
+        }
 
         // ─── UI & Menus ───────────────────────────────────────────────────
         public static bool WasMapToggleTriggered => (K != null && K.mKey.wasPressedThisFrame) || (G != null && G.selectButton.wasPressedThisFrame);

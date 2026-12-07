@@ -34,6 +34,8 @@ namespace CSVS.GodMode.Characters
         private Transform _cameraTransform;
         private Vector3 _velocity;
         private Vector3 _currentMoveDir;
+        private Vector3 _lastSafeGroundedPos;
+        private bool _hasSafeGroundedPos = false;
         private float _verticalVelocity = 0f;
         private float _coyoteTimer = 0f;
         private float _jumpBufferTimer = 0f;
@@ -44,6 +46,8 @@ namespace CSVS.GodMode.Characters
             _cc = GetComponent<CharacterController>();
             if (Camera.main != null)
                 _cameraTransform = Camera.main.transform;
+            _lastSafeGroundedPos = transform.position;
+            _hasSafeGroundedPos = true;
         }
 
         private void Start()
@@ -96,10 +100,20 @@ namespace CSVS.GodMode.Characters
                 _coyoteTimer = coyoteTimeDuration;
                 if (_verticalVelocity < 0f)
                     _verticalVelocity = -2f; // Slight downward snap to stick to slopes
+                _lastSafeGroundedPos = transform.position;
+                _hasSafeGroundedPos = true;
             }
             else
             {
                 _coyoteTimer = Mathf.Max(0f, _coyoteTimer - Time.deltaTime);
+                // Safe recovery if character ever falls below playable world bounds
+                if (transform.position.y < -25f && _hasSafeGroundedPos)
+                {
+                    _cc.enabled = false;
+                    transform.position = _lastSafeGroundedPos + Vector3.up * 0.25f;
+                    _cc.enabled = true;
+                    _verticalVelocity = 0f;
+                }
             }
         }
 

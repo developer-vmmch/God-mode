@@ -29,7 +29,17 @@ namespace CSVS.GodMode.Editor
             BuildToDirectory(@"D:\Development\CSVS-GodMode\Builds\Windows_Phase05B");
         }
 
-        private static void BuildToDirectory(string outputDirectory)
+        [MenuItem("Power Unknown/Phase 05/Build Phase 05B.1 Windows")]
+        public static void BuildPhase05B1Windows()
+        {
+            BuildToDirectory(@"D:\Development\CSVS-GodMode\Builds\Windows_Phase05B1", new[]
+            {
+                "Assets/Scenes/Karaikadu_VisualSlice.unity",
+                "Assets/Scenes/Phase04_PlayableTest.unity"
+            });
+        }
+
+        private static void BuildToDirectory(string outputDirectory, string[] customScenes = null)
         {
             string executablePath = Path.Combine(outputDirectory, "PowerUnknown.exe");
 
@@ -38,7 +48,7 @@ namespace CSVS.GodMode.Editor
                 Directory.CreateDirectory(outputDirectory);
             }
 
-            string[] scenes = new string[]
+            string[] scenes = customScenes ?? new string[]
             {
                 "Assets/Scenes/Phase04_PlayableTest.unity",
                 "Assets/Scenes/MainCityScene.unity"

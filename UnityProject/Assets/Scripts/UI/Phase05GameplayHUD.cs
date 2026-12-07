@@ -74,7 +74,89 @@ namespace CSVS.GodMode.UI
                     StartCoroutine(RunQATelemetryRoutine());
                     break;
                 }
+                if (arg == "-phase05b1-bench")
+                {
+                    StartCoroutine(RunSustainedBenchmarkRoutine());
+                    break;
+                }
             }
+        }
+
+        private IEnumerator RunSustainedBenchmarkRoutine()
+        {
+            string outDir = @"D:\Development\CSVS-GodMode\UnityProject\Assets\Art\Screenshots";
+            Directory.CreateDirectory(outDir);
+            var frameTimes = new List<float>(4000);
+
+            yield return new WaitForSecondsRealtime(1.0f);
+            yield return StartCoroutine(CaptureFrameTGA(Path.Combine(outDir, "Phase05B1_Karaikadu_Officer.tga")));
+
+            float elapsed = 0f;
+            float switchMsSum = 0f;
+            int switchCount = 0;
+            PlayableCharacterID[] order = {
+                PlayableCharacterID.OfficerLourduraj,
+                PlayableCharacterID.StrengthHeroRaj,
+                PlayableCharacterID.WaterGirl
+            };
+            int nextHero = 1;
+            float nextSwitchAt = 12f;
+            bool capturedRaj = false, capturedWater = false;
+
+            // 60-second sustained interactive gameplay & traversal benchmark
+            while (elapsed < 60f)
+            {
+                float dt = Time.unscaledDeltaTime;
+                frameTimes.Add(dt);
+                elapsed += dt;
+
+                // Simulate natural walking, camera orbit, and periodic jumps
+                float yawDelta = (elapsed % 8f < 4f) ? 2.0f : -2.0f;
+                bool doJump = (Mathf.FloorToInt(elapsed) % 10 == 5) && (elapsed - Mathf.Floor(elapsed) < 0.05f);
+                GameInputManager.SetTestOverride(new Vector2(0f, 1f), new Vector2(yawDelta, 0f), 0f, elapsed > 20f && elapsed < 35f, doJump);
+
+                if (elapsed >= nextSwitchAt)
+                {
+                    var sw = Stopwatch.StartNew();
+                    CharacterSwitchManager.Instance?.SwitchImmediate(order[nextHero]);
+                    sw.Stop();
+                    switchMsSum += (float)sw.Elapsed.TotalMilliseconds;
+                    switchCount++;
+
+                    if (order[nextHero] == PlayableCharacterID.StrengthHeroRaj && !capturedRaj)
+                    {
+                        capturedRaj = true;
+                        yield return StartCoroutine(CaptureFrameTGA(Path.Combine(outDir, "Phase05B1_Karaikadu_Raj.tga")));
+                    }
+                    else if (order[nextHero] == PlayableCharacterID.WaterGirl && !capturedWater)
+                    {
+                        capturedWater = true;
+                        yield return StartCoroutine(CaptureFrameTGA(Path.Combine(outDir, "Phase05B1_Karaikadu_WaterGirl.tga")));
+                    }
+
+                    nextHero = (nextHero + 1) % 3;
+                    nextSwitchAt += 14f;
+                }
+                yield return null;
+            }
+
+            GameInputManager.ClearTestOverride();
+            frameTimes.Sort();
+            float sum = 0f;
+            foreach (float f in frameTimes) sum += f;
+            float avgDt = sum / Mathf.Max(1, frameTimes.Count);
+            float avgFps = 1f / avgDt;
+
+            int top1Count = Mathf.Max(1, frameTimes.Count / 100);
+            float slowSum = 0f;
+            for (int i = frameTimes.Count - top1Count; i < frameTimes.Count; i++) slowSum += frameTimes[i];
+            float onePercentLowAvgFps = 1f / (slowSum / top1Count);
+            float p99Ms = frameTimes[Mathf.Clamp(Mathf.FloorToInt(frameTimes.Count * 0.99f), 0, frameTimes.Count - 1)] * 1000f;
+            long gcMB = System.GC.GetTotalMemory(false) / (1024 * 1024);
+            float avgSwitchMs = switchCount > 0 ? switchMsSum / switchCount : 0f;
+
+            UnityEngine.Debug.Log($"[Phase05B.1 Sustained Benchmark 60s] Frames={frameTimes.Count} AvgFPS={avgFps:F1} Slowest1PctFPS={onePercentLowAvgFps:F1} P99FrameMs={p99Ms:F2} AvgFrameMs={avgDt * 1000f:F2} GCMemMB={gcMB} AvgSwitchMs={avgSwitchMs:F2}");
+            Application.Quit();
         }
 
         private IEnumerator CaptureFrameTGA(string fullPath)

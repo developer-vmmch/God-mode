@@ -152,7 +152,33 @@ namespace CSVS.GodMode.Characters
                 return false;
             }
 
+            Transform targetTransform = characterTransforms[targetIdx];
+            if (!float.IsFinite(targetTransform.position.x) || !float.IsFinite(targetTransform.position.y) || !float.IsFinite(targetTransform.position.z))
+            {
+                OnCharacterSwitchFailed?.Invoke($"Character {targetID} has non-finite world position.");
+                return false;
+            }
+
+            if (targetTransform.GetComponent<CentralizedPlayerController>() == null)
+            {
+                OnCharacterSwitchFailed?.Invoke($"Character {targetID} missing CentralizedPlayerController.");
+                return false;
+            }
+
             StartCoroutine(ExecuteSwitchRoutine(targetID));
+            return true;
+        }
+
+        public bool SwitchImmediate(PlayableCharacterID targetID)
+        {
+            if (targetID == activeCharacterID) return true;
+            int idx = (int)targetID;
+            if (idx < 0 || idx >= characterTransforms.Length || characterTransforms[idx] == null)
+                return false;
+            activeCharacterID = targetID;
+            ApplyControlToActiveCharacter(false);
+            GameInputManager.CurrentContext = InputContext.Gameplay;
+            OnCharacterSwitchCompleted?.Invoke(targetID);
             return true;
         }
 
