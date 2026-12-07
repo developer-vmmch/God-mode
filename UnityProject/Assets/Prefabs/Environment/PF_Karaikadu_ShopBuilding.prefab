@@ -47,7 +47,7 @@ LODGroup:
   m_AnimateCrossFading: 0
   m_LastLODIsBillboard: 0
   m_LODs:
-  - screenRelativeHeight: 0.11764706
+  - screenRelativeHeight: 0.10526316
     fadeTransitionWidth: 0
     renderers:
     - renderer: {fileID: 2248781454338424213}
@@ -156,6 +156,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Env_Karaikadu_ShopBuilding
       objectReference: {fileID: 0}
+    - target: {fileID: 5843387644116436060, guid: 489cfc9118624c948851afbab555d3c2, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: d8b6e11f7753cde4baaf4124e4935f4d, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

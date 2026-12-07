@@ -5,6 +5,16 @@ All notable changes to this project are documented in this file in chronological
 
 ---
 
+## [V0.5.0-Phase05B.3] — 2026-12-07 (CC0 PBR Textures, Varied Architecture, Living Street & URP Polish)
+
+### Added & Fixed
+- **Poly Haven CC0 1K PBR Materials:** Integrated `asphalt_02`, `concrete_floor_worn_001`, `plaster_grey_04`, `bark_brown_02`, and `brown_mud_dry` (Diffuse + NormalGL), replacing bright green placeholder terrain and flat surfaces.
+- **Varied Architecture, Feather-Leaflet Palms & Living Street Props:** Added `CornerPlaza` & `HeritageShopRow`, feather-leaflet coconut palms (`A/B/C`), bushes, auto-rickshaws, hatchback cars, motorcycles, bus stop, benches, utility poles, and black/white painted curbstones.
+- **URP Graphics & Personal Space:** Enabled URP FXAA + ACES Tonemapping (`Karaikadu_VolumeProfile`) and added `CharacterPersonalSpace.cs`.
+- **Verification & Build:** `99 / 99` tests passing; `Builds/Windows_Phase05B3/PowerUnknown.exe` measured **`58.3 Avg FPS`**, **`16.80 ms P99`**, `0` errors over 60s at `1280x720` on Intel UHD Graphics 630.
+
+---
+
 ## [V0.5.0-Phase05B.2] — 2026-12-07 (Hybrid Architecture, 3D Gravity System, Detailed Buildings/Vegetation & HLSL Shaders)
 
 ### Added & Fixed

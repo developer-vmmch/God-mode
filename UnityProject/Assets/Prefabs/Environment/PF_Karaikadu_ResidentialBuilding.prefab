@@ -47,7 +47,7 @@ LODGroup:
   m_AnimateCrossFading: 0
   m_LastLODIsBillboard: 0
   m_LODs:
-  - screenRelativeHeight: 0.10526316
+  - screenRelativeHeight: 0.0952381
     fadeTransitionWidth: 0
     renderers:
     - renderer: {fileID: 1515855410071566713}
@@ -177,6 +177,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Env_Karaikadu_ResidentialBuilding
       objectReference: {fileID: 0}
+    - target: {fileID: 8632872299572030777, guid: 1dc96b5f63a6d24409ab2bc155d01041, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: d8b6e11f7753cde4baaf4124e4935f4d, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

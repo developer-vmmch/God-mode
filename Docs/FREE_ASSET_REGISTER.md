@@ -52,3 +52,13 @@ In strict adherence to the project charter established by studio founder **Marti
 - [x] All audio files sourced from CC0 repositories with license verification.
 - [x] Source comic artwork isolated in local private storage (`D:\Development\PowerUnknown-Private\StorySource`).
 - [x] Total expenditure to date: **INR 0.00**.
+
+## Phase 05B.3 CC0 PBR Texture Additions (Poly Haven)
+
+| Asset Name | Source URL | License | Local Unity Path |
+| :--- | :--- | :--- | :--- |
+| `asphalt_02` (1K Diffuse + Normal) | https://polyhaven.com/a/asphalt_02 | CC0 1.0 | `UnityProject/Assets/Art/Textures/Environment/CC0/asphalt_02_*` |
+| `concrete_floor_worn_001` (1K Diffuse + Normal) | https://polyhaven.com/a/concrete_floor_worn_001 | CC0 1.0 | `UnityProject/Assets/Art/Textures/Environment/CC0/concrete_floor_worn_001_*` |
+| `plaster_grey_04` (1K Diffuse + Normal) | https://polyhaven.com/a/plaster_grey_04 | CC0 1.0 | `UnityProject/Assets/Art/Textures/Environment/CC0/plaster_grey_04_*` |
+| `bark_brown_02` (1K Diffuse + Normal) | https://polyhaven.com/a/bark_brown_02 | CC0 1.0 | `UnityProject/Assets/Art/Textures/Environment/CC0/bark_brown_02_*` |
+| `brown_mud_dry` (1K Diffuse + Normal) | https://polyhaven.com/a/brown_mud_dry | CC0 1.0 | `UnityProject/Assets/Art/Textures/Environment/CC0/brown_mud_dry_*` |

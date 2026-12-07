@@ -700,6 +700,7 @@ namespace CSVS.GodMode.Editor
             var pc = root.AddComponent<CentralizedPlayerController>();
             pc.SetCharacterID(charID);
             root.AddComponent<GravityReceiver>();
+            root.AddComponent<CharacterPersonalSpace>();
             root.AddComponent<CharacterAnimationController>();
             var ai = root.AddComponent<CharacterAIController>();
             ai.SetCharacterID(charID);

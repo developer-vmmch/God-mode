@@ -44,6 +44,7 @@ GameObject:
   - component: {fileID: 5732168835181013157}
   - component: {fileID: 6993612746114014647}
   - component: {fileID: 2409257264803015088}
+  - component: {fileID: 4812407196880530794}
   - component: {fileID: 1002373872248272609}
   - component: {fileID: 5191924240708403077}
   - component: {fileID: 11767335137688078}
@@ -166,6 +167,20 @@ MonoBehaviour:
     LinearDamping: 0
     AllowOrientationAlign: 0
   useCustomBaseline: 0
+--- !u!114 &4812407196880530794
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8477154646615036515}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7faba8ba25af53442afa75673059e5b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  minSeparation: 1.85
+  separationSpeed: 2.4
 --- !u!114 &1002373872248272609
 MonoBehaviour:
   m_ObjectHideFlags: 0
