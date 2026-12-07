@@ -42,7 +42,7 @@ PHASE 04: Art Direction, Visual Standards & Shader Foundation
 PHASE 05: Main Character High-Fidelity 3D Model & Topology
    │
    ▼
-PHASE 06 / 06.1: Facial Recovery, Scientific Biomechanics, Controls, Combat, Physics & Labs (06.1A–06.1J IMPLEMENTED — PENDING FOUNDER VISUAL REVIEW)
+PHASE 06 / 06.2: Integrated Karaikadu Gameplay, Main Menu, Tutorial, Opponents, Physics & Graphics (06.2A–06.2H IMPLEMENTED — PENDING FOUNDER VISUAL REVIEW)
    │
    ▼
 PHASE 07: Professional Third-Person Camera & Targeting System

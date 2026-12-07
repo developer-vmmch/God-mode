@@ -62,9 +62,16 @@ namespace CSVS.GodMode.Editor
             Shader urpLit = Shader.Find("Universal Render Pipeline/Lit");
             if (urpLit != null)
             {
-                Material floorMat = new Material(urpLit);
+                string floorMatPath = "Assets/Art/Materials/M_Studio_Floor.mat";
+                Material floorMat = AssetDatabase.LoadAssetAtPath<Material>(floorMatPath);
+                if (floorMat == null)
+                {
+                    floorMat = new Material(urpLit);
+                    AssetDatabase.CreateAsset(floorMat, floorMatPath);
+                }
                 floorMat.SetColor("_BaseColor", new Color(0.24f, 0.26f, 0.29f));
                 floorMat.SetFloat("_Smoothness", 0.15f);
+                EditorUtility.SetDirty(floorMat);
                 floor.GetComponent<MeshRenderer>().sharedMaterial = floorMat;
             }
 

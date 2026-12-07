@@ -12,6 +12,7 @@ using UnityEditor.SceneManagement;
 using System.IO;
 using System.Collections.Generic;
 using CSVS.GodMode.Characters;
+using CSVS.GodMode.Core;
 using CSVS.GodMode.Player;
 using CSVS.GodMode.UI;
 
@@ -244,6 +245,10 @@ namespace CSVS.GodMode.Editor
             switchMgr.InitializeRegistry();
             managers.AddComponent<CharacterSelectionWheel>();
             managers.AddComponent<Phase05GameplayHUD>();
+            managers.AddComponent<KaraikaduTutorialManager>();
+            managers.AddComponent<CSVS.GodMode.Audio.ProceduralGameAudio>();
+
+            IntegratePhase062GameplayAndSkyline(worldRoot);
 
             Vector3[] spawns = {
                 new Vector3( 0.0f, 0f, -1.5f),
@@ -263,9 +268,12 @@ namespace CSVS.GodMode.Editor
             EditorSceneManager.SaveScene(scene, ScenePath);
             EditorBuildSettings.scenes = new[]
             {
+                new EditorBuildSettingsScene("Assets/Scenes/MainMenu.unity", true),
                 new EditorBuildSettingsScene("Assets/Scenes/Karaikadu_VisualSlice.unity", true),
+                new EditorBuildSettingsScene("Assets/Scenes/CharacterFaceLab.unity", true),
                 new EditorBuildSettingsScene("Assets/Scenes/HumanSimulationLab.unity", true),
                 new EditorBuildSettingsScene("Assets/Scenes/PhysicsInteractionLab.unity", true),
+                new EditorBuildSettingsScene("Assets/Scenes/CombatControlsLab.unity", true),
                 new EditorBuildSettingsScene("Assets/Scenes/Phase04_PlayableTest.unity", true),
             };
             Debug.Log($"[Phase 05B.3] Created Realistic Karaikadu Commercial Street -> {ScenePath}");
@@ -402,6 +410,108 @@ namespace CSVS.GodMode.Editor
             }
             EditorUtility.SetDirty(mat);
             return mat;
+        }
+
+        private static void IntegratePhase062GameplayAndSkyline(GameObject worldRoot)
+        {
+            Transform parent = worldRoot != null ? worldRoot.transform : null;
+            Material skylineMat = GetOrCreateMat("M_Slice_Skyline", new Color(0.46f, 0.52f, 0.60f), 0.15f);
+            Material seaMat     = GetOrCreateMat("M_Slice_SeaHorizon", new Color(0.14f, 0.40f, 0.62f), 0.78f);
+            Material benchMat   = GetOrCreateMat("M_Slice_BenchWood", new Color(0.42f, 0.25f, 0.14f), 0.25f);
+            Material crateMat   = GetOrCreateMat("M_Slice_Crate", new Color(0.58f, 0.42f, 0.22f), 0.20f);
+            Material oppMat     = GetOrCreateMat("M_Slice_Opponent", new Color(0.75f, 0.26f, 0.22f), 0.35f);
+            Material cruiserMat = GetOrCreateMat("M_Slice_PoliceCruiser", new Color(0.12f, 0.22f, 0.45f), 0.65f, 0.25f);
+
+            // 1. Distant Karaikadu Skyline & Arasalar Sea Horizon (eliminates empty flat horizon)
+            for (int i = 0; i < 12; i++)
+            {
+                float x = -95f + i * 17.5f;
+                float h = 14f + ((i * 7) % 18);
+                var blk = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                blk.name = $"Karaikadu_Skyline_{i + 1}";
+                blk.transform.SetParent(parent);
+                blk.transform.position = new Vector3(x, h * 0.5f, 115f + (i % 3) * 12f);
+                blk.transform.localScale = new Vector3(13f, h, 10f);
+                blk.GetComponent<Renderer>().sharedMaterial = skylineMat;
+                Object.DestroyImmediate(blk.GetComponent<Collider>());
+            }
+            var sea = GameObject.CreatePrimitive(PrimitiveType.Plane);
+            sea.name = "Arasalar_Coastal_Horizon";
+            sea.transform.SetParent(parent);
+            sea.transform.position = new Vector3(0f, -0.35f, 160f);
+            sea.transform.localScale = new Vector3(45f, 1f, 12f);
+            sea.GetComponent<Renderer>().sharedMaterial = seaMat;
+            Object.DestroyImmediate(sea.GetComponent<Collider>());
+
+            // 2. Interactive Roadside Benches (Z to sit/stand)
+            Vector3[] benchPos = { new Vector3(-6.2f, 0.25f, 3.0f), new Vector3(6.2f, 0.25f, 4.5f) };
+            for (int i = 0; i < benchPos.Length; i++)
+            {
+                var bench = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                bench.name = $"Karaikadu_Bench_{i + 1}";
+                bench.transform.SetParent(parent);
+                bench.transform.position = benchPos[i];
+                bench.transform.localScale = new Vector3(0.8f, 0.5f, 2.0f);
+                bench.GetComponent<Renderer>().sharedMaterial = benchMat;
+                bench.AddComponent<CSVS.GodMode.Physics3D.InteractiveSeatAnchor>();
+            }
+
+            // 3. Interactive Shop Door (E to open/close)
+            var door = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            door.name = "Karaikadu_Checkpoint_Door";
+            door.transform.SetParent(parent);
+            door.transform.position = new Vector3(-7.4f, 1.1f, -2.5f);
+            door.transform.localScale = new Vector3(0.15f, 2.2f, 1.1f);
+            door.GetComponent<Renderer>().sharedMaterial = benchMat;
+            door.AddComponent<CSVS.GodMode.Physics3D.InteractiveDoor>();
+
+            // 4. Liftable/Throwable Crates (20kg light + 250kg heavy for Raj) & Breakable Barrier
+            var lightCrate = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            lightCrate.name = "Karaikadu_Crate_Light";
+            lightCrate.transform.SetParent(parent);
+            lightCrate.transform.position = new Vector3(5.2f, 0.5f, -1.2f);
+            lightCrate.GetComponent<Renderer>().sharedMaterial = crateMat;
+            lightCrate.AddComponent<Rigidbody>().mass = 20f;
+            lightCrate.AddComponent<CSVS.GodMode.Physics3D.InteractivePhysicsProp>();
+
+            var heavyCrate = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            heavyCrate.name = "Karaikadu_Crate_Heavy_250kg";
+            heavyCrate.transform.SetParent(parent);
+            heavyCrate.transform.position = new Vector3(5.2f, 0.6f, 1.8f);
+            heavyCrate.transform.localScale = new Vector3(1.2f, 1.2f, 1.2f);
+            heavyCrate.GetComponent<Renderer>().sharedMaterial = crateMat;
+            heavyCrate.AddComponent<Rigidbody>().mass = 250f;
+            heavyCrate.AddComponent<CSVS.GodMode.Physics3D.InteractivePhysicsProp>();
+
+            var barrier = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            barrier.name = "Karaikadu_Breakable_Barrier";
+            barrier.transform.SetParent(parent);
+            barrier.transform.position = new Vector3(-2.8f, 0.45f, 8.0f);
+            barrier.transform.localScale = new Vector3(1.8f, 0.9f, 0.35f);
+            barrier.GetComponent<Renderer>().sharedMaterial = crateMat;
+            barrier.AddComponent<CSVS.GodMode.Physics3D.BreakablePhysicsProp>();
+
+            // 5. Fictional Patrol Training Opponents
+            Vector3[] oppPos = { new Vector3(2.2f, 0f, 12.5f), new Vector3(-3.0f, 0f, 16.0f) };
+            for (int i = 0; i < oppPos.Length; i++)
+            {
+                var opp = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+                opp.name = $"Karaikadu_PatrolOpponent_{i + 1}";
+                opp.transform.SetParent(parent);
+                opp.transform.position = oppPos[i] + Vector3.up * 1.0f;
+                opp.GetComponent<Renderer>().sharedMaterial = oppMat;
+                opp.AddComponent<CSVS.GodMode.Combat.PatrolTrainingOpponent>();
+            }
+
+            // 6. Playable Police Cruiser (G to enter/exit, H for siren)
+            var cruiser = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            cruiser.name = "Karaikadu_PoliceCruiser";
+            cruiser.transform.SetParent(parent);
+            cruiser.transform.position = new Vector3(-3.6f, 0.65f, 5.5f);
+            cruiser.transform.localScale = new Vector3(2.0f, 1.2f, 4.2f);
+            cruiser.GetComponent<Renderer>().sharedMaterial = cruiserMat;
+            cruiser.AddComponent<Rigidbody>();
+            cruiser.AddComponent<CSVS.GodMode.Vehicles.SimplePlayableVehicle>();
         }
     }
 }

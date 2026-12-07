@@ -156,6 +156,10 @@ namespace CSVS.GodMode.Combat
                 {
                     target.TakeDamage(dmg, (transform.forward + Vector3.up * 0.25f) * (dmg * 0.18f), eventId);
                 }
+                else if (col.GetComponentInParent<PatrolTrainingOpponent>() is PatrolTrainingOpponent opp && opp != null)
+                {
+                    opp.TakeDamage(dmg, (transform.forward + Vector3.up * 0.25f) * (dmg * 0.18f), eventId);
+                }
                 else
                 {
                     var prop = col.GetComponentInParent<InteractivePhysicsProp>();
@@ -192,6 +196,8 @@ namespace CSVS.GodMode.Combat
                     var target = hit.collider.GetComponentInParent<CombatTrainingTarget>();
                     if (target != null)
                         target.TakeDamage(25f, rayDir * 6f, eventId);
+                    else if (hit.collider.GetComponentInParent<PatrolTrainingOpponent>() is PatrolTrainingOpponent opp && opp != null)
+                        opp.TakeDamage(25f, rayDir * 6f, eventId);
                     else
                     {
                         var prop = hit.collider.GetComponentInParent<InteractivePhysicsProp>();

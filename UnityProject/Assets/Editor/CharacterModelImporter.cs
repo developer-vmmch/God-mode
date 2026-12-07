@@ -817,7 +817,7 @@ namespace CSVS.GodMode.Editor
                             AssetDatabase.CreateAsset(beardMat, outBeardPath);
                         }
                         if (skinDiffuse != null) beardMat.SetTexture("_BaseMap", skinDiffuse);
-                        beardMat.SetColor("_BaseColor", new Color(0.45f, 0.38f, 0.34f, 1f));
+                        beardMat.SetColor("_BaseColor", new Color(0.28f, 0.22f, 0.19f, 1f));
                         if (skinNormal != null)
                         {
                             beardMat.SetTexture("_BumpMap", skinNormal);
@@ -830,7 +830,7 @@ namespace CSVS.GodMode.Editor
                         mats[i] = beardMat;
                         changed = true;
                     }
-                    else if (mn.Contains("low-poly") || mn.Contains("Eye"))
+                    else if (mn.Contains("low-poly"))
                     {
                         string outEyePath = $"{matDir}/M_{charID}_Eye.mat";
                         Material eyeMat = AssetDatabase.LoadAssetAtPath<Material>(outEyePath);

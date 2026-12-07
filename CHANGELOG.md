@@ -5,6 +5,16 @@ All notable changes to this project are documented in this file in chronological
 
 ---
 
+## [V0.6.2-Phase06.2A-H] — 2026-12-07 (Main Menu, 10-Step Free-Roam Tutorial, Patrol Opponents, Cruiser, Skyline & Cold-Start Profiling)
+
+### Added & Fixed
+- **Character Visual Recovery (`CharacterFaceLabBuilder.cs`, `CharacterModelImporter.cs`):** Saved `M_Studio_Floor.mat` asset (eliminating EditMode texture leak), narrowed eye material match to `low-poly`, and tuned `M_*_Beard.mat` stubble shading.
+- **Karaikadu World Gameplay, Opponents, Vehicle & Skyline (`KaraikaduVisualSliceBuilder.cs`, `PatrolTrainingOpponent.cs`, `SimplePlayableVehicle.cs`):** Added distant skyline (`Karaikadu_Skyline_1..12`) & `Arasalar_Coastal_Horizon`, interactive benches (`Z`), doors (`E`), light/heavy crates, breakable barrier, `PatrolTrainingOpponent` AI units, and playable Police Cruiser (`G` enter/exit, `H` siren).
+- **Main Menu, Pause Menu & 10-Step Tutorial (`MainMenuUI.cs`, `MainMenuBuilder.cs`, `KaraikaduTutorialManager.cs`, `Phase05GameplayHUD.cs`):** Built `MainMenu.unity` at index 0 (`Play`/`Settings`/`Controls`/`Exit`), expanded Pause Menu (`Resume`, `Restart Checkpoint`, `Graphics`, `Audio`, `Controls`, `Return to Menu`), `M` sector map, `Tab` loadout info, and 10-step free-roam tutorial.
+- **Verification & Build (`Phase062ComprehensiveTests.cs`, `PowerUnknownWindowsBuilder.cs`):** **`107 / 107`** tests passing (`77/77` EditMode, `30/30` PlayMode); `Builds/Windows_Phase06_2/PowerUnknown.exe` (`SHA256_MANIFEST.txt`) measured **`59.7 / 59.9 / 59.9 Avg FPS`** (`Slowest1PctFPS = 39.5 / 59.0 / 56.8`, `ColdMaxMs = 1748.92 / 612.80 / 609.82`, `0` errors) over 3x 120s runs @ `1280x720` on Intel UHD 630. Visual acceptance **PENDING FOUNDER REVIEW**.
+
+---
+
 ## [V0.6.1-Phase06.1A-J] — 2026-12-07 (Facial/Arm Recovery, Biomechanics, Complete Controls, Combat, Labs & Windows_Phase06_1)
 
 ### Added & Fixed
