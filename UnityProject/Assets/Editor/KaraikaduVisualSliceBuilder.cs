@@ -48,12 +48,14 @@ namespace CSVS.GodMode.Editor
             Directory.CreateDirectory(EnvMats);
             Directory.CreateDirectory(EnvTex);
 
-            // 1. Procedural 512px Textures
-            Texture2D asphaltTex  = GetOrCreateNoiseTexture("T_Asphalt_512.png", 44, 66, 2040);
-            Texture2D concreteTex = GetOrCreateNoiseTexture("T_Concrete_512.png", 140, 162, 2041);
+            // 1. Procedural 512px Base Color + Normal Maps
+            Texture2D asphaltTex   = GetOrCreateNoiseTexture("T_Asphalt_512.png", 44, 66, 2040);
+            Texture2D asphaltNorm  = GetOrCreateNormalTexture("T_Asphalt_Normal_512.png", 2040, 2.2f);
+            Texture2D concreteTex  = GetOrCreateNoiseTexture("T_Concrete_512.png", 148, 172, 2041);
+            Texture2D concreteNorm = GetOrCreateNormalTexture("T_Concrete_Normal_512.png", 2041, 1.8f);
 
-            Material matAsphalt  = GetOrCreateMat("M_Slice_Asphalt",  new Color(0.24f, 0.25f, 0.28f), 0.18f, 0f, asphaltTex, 28f);
-            Material matSidewalk = GetOrCreateMat("M_Slice_Sidewalk", new Color(0.68f, 0.67f, 0.64f), 0.22f, 0f, concreteTex, 20f);
+            Material matAsphalt  = GetOrCreateMat("M_Slice_Asphalt",  new Color(0.24f, 0.25f, 0.28f), 0.18f, 0f, asphaltTex, 28f, asphaltNorm);
+            Material matSidewalk = GetOrCreateMat("M_Slice_Sidewalk", new Color(0.70f, 0.69f, 0.66f), 0.22f, 0f, concreteTex, 20f, concreteNorm);
             Material matLineW    = GetOrCreateMat("M_Slice_LineWhite",new Color(0.94f, 0.94f, 0.92f), 0.25f);
             Material matLineY    = GetOrCreateMat("M_Slice_LineYellow",new Color(0.94f, 0.76f, 0.16f), 0.25f);
             Material matGrass    = GetOrCreateMat("M_Slice_Grass",    new Color(0.20f, 0.44f, 0.22f), 0.15f);
@@ -63,7 +65,10 @@ namespace CSVS.GodMode.Editor
             GameObject pfRes        = CreateEnvPrefab("PF_Karaikadu_ResidentialBuilding", "Env_Karaikadu_ResidentialBuilding.fbx", 95f);
             GameObject pfCheckpoint = CreateEnvPrefab("PF_Karaikadu_PoliceCheckpoint",    "Env_Karaikadu_PoliceCheckpoint.fbx", 90f);
             GameObject pfLight      = CreateEnvPrefab("PF_Karaikadu_Streetlight",         "Env_Karaikadu_Streetlight.fbx", 65f);
-            GameObject pfPalm       = CreateEnvPrefab("PF_Karaikadu_PalmTree",            "Env_Karaikadu_PalmTree.fbx", 75f);
+            GameObject pfPalmA      = CreateEnvPrefab("PF_Karaikadu_PalmTree_A",          "Env_Karaikadu_PalmTree_A.fbx", 75f);
+            GameObject pfPalmB      = CreateEnvPrefab("PF_Karaikadu_PalmTree_B",          "Env_Karaikadu_PalmTree_B.fbx", 75f);
+            GameObject pfPalmC      = CreateEnvPrefab("PF_Karaikadu_PalmTree_C",          "Env_Karaikadu_PalmTree_C.fbx", 75f);
+            GameObject[] palmVariants = { pfPalmA, pfPalmB, pfPalmC };
 
             var scene = EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects, NewSceneMode.Single);
 
@@ -140,20 +145,23 @@ namespace CSVS.GodMode.Editor
             for (float x = -6.5f; x <= 6.5f; x += 1.3f)
                 CreateDecalBox(marks.transform, $"Crosswalk_{x:F1}", new Vector3(x, 0.005f, 14f), new Vector3(0.65f, 0.008f, 3.2f), matLineW);
 
-            // 5. Place Modular Buildings, Police Checkpoint, Streetlights & Palm Trees
+            // 5. Place Modular Buildings, Police Checkpoint, Streetlights & 3 Palm Variations
             PlaceModule(pfCheckpoint, worldRoot.transform, new Vector3(-13.5f, 0.16f, 22f), Quaternion.Euler(0f, 90f, 0f));
 
+            // Plaza Water Feature using HLSL URP_Karaikadu_Water shader (Water Girl graphical foundation)
+            CreatePlazaWaterPool(worldRoot.transform, new Vector3(13.2f, 0.17f, 10f), matSidewalk);
+
+            int palmIdx = 0;
             for (int z = -36; z <= 24; z += 15)
             {
-                // West & East Shopfronts / Residential blocks facing the main avenue
                 PlaceModule(z % 30 == 0 ? pfRes : pfShop, worldRoot.transform, new Vector3(-20f, 0.16f, z), Quaternion.Euler(0f, 90f, 0f));
                 PlaceModule(z % 30 == 0 ? pfShop : pfRes, worldRoot.transform, new Vector3( 20f, 0.16f, z), Quaternion.Euler(0f, -90f, 0f));
 
-                // Streetlights & Palm Trees along curbs
                 PlaceModule(pfLight, worldRoot.transform, new Vector3(-8.6f, 0.16f, z), Quaternion.Euler(0f, 90f, 0f));
                 PlaceModule(pfLight, worldRoot.transform, new Vector3( 8.6f, 0.16f, z), Quaternion.Euler(0f, -90f, 0f));
-                PlaceModule(pfPalm,  worldRoot.transform, new Vector3(-11.2f, 0.16f, z + 6f), Quaternion.identity);
-                PlaceModule(pfPalm,  worldRoot.transform, new Vector3( 11.2f, 0.16f, z + 6f), Quaternion.identity);
+                PlaceModule(palmVariants[palmIdx % 3], worldRoot.transform, new Vector3(-11.2f, 0.16f, z + 6f), Quaternion.Euler(0f, palmIdx * 47f, 0f));
+                PlaceModule(palmVariants[(palmIdx + 1) % 3], worldRoot.transform, new Vector3(11.2f, 0.16f, z + 6f), Quaternion.Euler(0f, palmIdx * 73f, 0f));
+                palmIdx++;
             }
 
             // 6. Main Camera & Managers
@@ -252,6 +260,72 @@ namespace CSVS.GodMode.Editor
             Object.DestroyImmediate(obj.GetComponent<Collider>());
         }
 
+        private static void CreatePlazaWaterPool(Transform parent, Vector3 pos, Material rimMat)
+        {
+            var rim = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            rim.name = "Karaikadu_WaterFountainRim";
+            rim.transform.SetParent(parent);
+            rim.transform.position = pos + new Vector3(0f, 0.15f, 0f);
+            rim.transform.localScale = new Vector3(4.4f, 0.30f, 4.4f);
+            rim.GetComponent<Renderer>().sharedMaterial = rimMat;
+
+            var water = GameObject.CreatePrimitive(PrimitiveType.Plane);
+            water.name = "Karaikadu_WaterSurface";
+            water.transform.SetParent(parent);
+            water.transform.position = pos + new Vector3(0f, 0.31f, 0f);
+            water.transform.localScale = new Vector3(0.40f, 1f, 0.40f);
+            Object.DestroyImmediate(water.GetComponent<Collider>());
+
+            string waterMatPath = Path.Combine(EnvMats, "M_Slice_Water.mat");
+            Material wMat = AssetDatabase.LoadAssetAtPath<Material>(waterMatPath);
+            if (wMat == null)
+            {
+                Shader sh = Shader.Find("PowerUnknown/URP_Karaikadu_Water") ?? Shader.Find("Universal Render Pipeline/Lit");
+                wMat = new Material(sh);
+                wMat.name = "M_Slice_Water";
+                AssetDatabase.CreateAsset(wMat, waterMatPath);
+            }
+            water.GetComponent<Renderer>().sharedMaterial = wMat;
+        }
+
+        private static Texture2D GetOrCreateNormalTexture(string fileName, int seed, float strength)
+        {
+            string path = Path.Combine(EnvTex, fileName);
+            if (!File.Exists(path))
+            {
+                int sz = 512;
+                var tex = new Texture2D(sz, sz, TextureFormat.RGB24, true, true);
+                var rng = new System.Random(seed);
+                float[] h = new float[sz * sz];
+                for (int i = 0; i < h.Length; i++) h[i] = (float)rng.NextDouble();
+                Color[] cols = new Color[sz * sz];
+                for (int y = 0; y < sz; y++)
+                {
+                    for (int x = 0; x < sz; x++)
+                    {
+                        float hL = h[y * sz + ((x - 1 + sz) % sz)];
+                        float hR = h[y * sz + ((x + 1) % sz)];
+                        float hD = h[((y - 1 + sz) % sz) * sz + x];
+                        float hU = h[((y + 1) % sz) * sz + x];
+                        Vector3 n = new Vector3((hL - hR) * strength, (hD - hU) * strength, 1f).normalized;
+                        cols[y * sz + x] = new Color(n.x * 0.5f + 0.5f, n.y * 0.5f + 0.5f, n.z * 0.5f + 0.5f, 1f);
+                    }
+                }
+                tex.SetPixels(cols);
+                tex.Apply();
+                File.WriteAllBytes(path, tex.EncodeToPNG());
+                Object.DestroyImmediate(tex);
+                AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceUpdate);
+                var imp = AssetImporter.GetAtPath(path) as TextureImporter;
+                if (imp != null)
+                {
+                    imp.textureType = TextureImporterType.NormalMap;
+                    imp.SaveAndReimport();
+                }
+            }
+            return AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+        }
+
         private static Texture2D GetOrCreateNoiseTexture(string fileName, int minV, int maxV, int seed)
         {
             string path = Path.Combine(EnvTex, fileName);
@@ -275,7 +349,7 @@ namespace CSVS.GodMode.Editor
             return AssetDatabase.LoadAssetAtPath<Texture2D>(path);
         }
 
-        private static Material GetOrCreateMat(string name, Color color, float smoothness, float metallic = 0f, Texture2D tex = null, float tiling = 1f)
+        private static Material GetOrCreateMat(string name, Color color, float smoothness, float metallic = 0f, Texture2D tex = null, float tiling = 1f, Texture2D normalMap = null)
         {
             string path = Path.Combine(EnvMats, $"{name}.mat");
             Material mat = AssetDatabase.LoadAssetAtPath<Material>(path);
@@ -294,6 +368,12 @@ namespace CSVS.GodMode.Editor
             {
                 mat.SetTexture("_BaseMap", tex);
                 mat.SetTextureScale("_BaseMap", new Vector2(tiling, tiling));
+            }
+            if (normalMap != null)
+            {
+                mat.SetTexture("_BumpMap", normalMap);
+                mat.SetTextureScale("_BumpMap", new Vector2(tiling, tiling));
+                mat.EnableKeyword("_NORMALMAP");
             }
             EditorUtility.SetDirty(mat);
             return mat;

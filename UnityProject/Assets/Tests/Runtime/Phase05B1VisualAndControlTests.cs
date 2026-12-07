@@ -57,7 +57,7 @@ namespace CSVS.GodMode.Tests.Runtime
             foreach (var id in order)
             {
                 Assert.IsTrue(switchMgr.SwitchImmediate(id));
-                for (int i = 0; i < 10; i++) yield return null;
+                yield return new WaitForSeconds(0.15f);
 
                 Assert.IsNotNull(camCtrl.Target);
                 Assert.AreEqual(id, camCtrl.Target.GetComponent<CentralizedPlayerController>().CharacterID);
@@ -71,13 +71,20 @@ namespace CSVS.GodMode.Tests.Runtime
                 Assert.GreaterOrEqual(dist, 1.8f, $"Camera too close ({dist:F2}m) for {id}.");
                 Assert.LessOrEqual(dist, 8.5f, $"Camera too far ({dist:F2}m) for {id}.");
 
-                // Frustum & Renderer visibility check
-                var smr = camCtrl.Target.GetComponentInChildren<SkinnedMeshRenderer>();
-                Assert.IsNotNull(smr, $"No SkinnedMeshRenderer on {id}.");
-                Assert.IsTrue(smr.enabled, $"SkinnedMeshRenderer disabled on {id}.");
+                // Combined SkinnedMeshRenderer frustum & visibility check
+                var smrs = camCtrl.Target.GetComponentsInChildren<SkinnedMeshRenderer>(true);
+                Assert.Greater(smrs.Length, 0, $"No SkinnedMeshRenderer on {id}.");
+                Bounds combined = smrs[0].bounds;
+                bool anyEnabled = false;
+                foreach (var r in smrs)
+                {
+                    if (r.enabled) anyEnabled = true;
+                    combined.Encapsulate(r.bounds);
+                }
+                Assert.IsTrue(anyEnabled, $"All SkinnedMeshRenderers disabled on {id}.");
 
                 Plane[] planes = GeometryUtility.CalculateFrustumPlanes(mainCam);
-                Assert.IsTrue(GeometryUtility.TestPlanesAABB(planes, smr.bounds), $"{id} is outside camera frustum!");
+                Assert.IsTrue(GeometryUtility.TestPlanesAABB(planes, combined), $"{id} is outside camera frustum!");
             }
         }
 

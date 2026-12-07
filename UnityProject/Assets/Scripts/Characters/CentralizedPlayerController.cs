@@ -5,6 +5,7 @@
 using System;
 using UnityEngine;
 using CSVS.GodMode.Core;
+using CSVS.GodMode.Physics3D;
 
 namespace CSVS.GodMode.Characters
 {
@@ -31,11 +32,13 @@ namespace CSVS.GodMode.Characters
         public bool IsSprinting => GameInputManager.IsSprintHeld() && currentSpeed > movementProfile.RunSpeed * 0.9f;
 
         private CharacterController _cc;
+        private GravityReceiver _gravityReceiver;
         private Transform _cameraTransform;
         private Vector3 _velocity;
         private Vector3 _currentMoveDir;
         private Vector3 _lastSafeGroundedPos;
         private bool _hasSafeGroundedPos = false;
+        private bool _wasGrounded = true;
         private float _verticalVelocity = 0f;
         private float _coyoteTimer = 0f;
         private float _jumpBufferTimer = 0f;
@@ -44,6 +47,7 @@ namespace CSVS.GodMode.Characters
         private void Awake()
         {
             _cc = GetComponent<CharacterController>();
+            _gravityReceiver = GetComponent<GravityReceiver>();
             if (Camera.main != null)
                 _cameraTransform = Camera.main.transform;
             _lastSafeGroundedPos = transform.position;
@@ -94,7 +98,9 @@ namespace CSVS.GodMode.Characters
 
         private void UpdateGroundStatus()
         {
+            bool prevGrounded = _wasGrounded;
             isGrounded = _cc.isGrounded;
+            _wasGrounded = isGrounded;
             if (isGrounded)
             {
                 _coyoteTimer = coyoteTimeDuration;
@@ -102,10 +108,21 @@ namespace CSVS.GodMode.Characters
                     _verticalVelocity = -2f; // Slight downward snap to stick to slopes
                 _lastSafeGroundedPos = transform.position;
                 _hasSafeGroundedPos = true;
+
+                if (_gravityReceiver != null)
+                    _gravityReceiver.SetMovementState(prevGrounded ? GravityMovementState.Grounded : GravityMovementState.Landing);
             }
             else
             {
                 _coyoteTimer = Mathf.Max(0f, _coyoteTimer - Time.deltaTime);
+                if (_gravityReceiver != null)
+                {
+                    if (_gravityReceiver.IsInGravityVolume)
+                        _gravityReceiver.SetMovementState(GravityMovementState.GravityAffected);
+                    else
+                        _gravityReceiver.SetMovementState(_verticalVelocity > 0.1f ? GravityMovementState.Jumping : GravityMovementState.Falling);
+                }
+
                 // Safe recovery if character ever falls below playable world bounds
                 if (transform.position.y < -25f && _hasSafeGroundedPos)
                 {
@@ -177,8 +194,17 @@ namespace CSVS.GodMode.Characters
                 isGrounded = false;
             }
 
-            // Apply gravity
-            _verticalVelocity += Gravity * Time.deltaTime;
+            // Apply gravity (respecting per-entity GravityReceiver profile without altering global Physics.gravity)
+            float gravMult = _gravityReceiver != null ? _gravityReceiver.ActiveProfile.GravityMultiplier : 1.0f;
+            float effGravity = Gravity * gravMult;
+            if (gravMult <= 0.001f && _gravityReceiver != null && _gravityReceiver.ActiveProfile.Mode == GravityMode.Zero)
+            {
+                _verticalVelocity = Mathf.MoveTowards(_verticalVelocity, 0f, _gravityReceiver.ActiveProfile.LinearDamping * 5f * Time.deltaTime);
+            }
+            else
+            {
+                _verticalVelocity += effGravity * Time.deltaTime;
+            }
 
             // Combined motion vector
             Vector3 finalMotion = (_currentMoveDir * currentSpeed) + (Vector3.up * _verticalVelocity);

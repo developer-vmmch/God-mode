@@ -104,14 +104,14 @@ def render_studio_views(prefix):
 def build_water_girl_mpfb():
     bpy.ops.wm.read_factory_settings(use_empty=True)
 
-    # 1. Athletic Female Superhero (~1.71m)
+    # 1. Athletic Adult Female Superhero (~1.71m)
     macro = {
         "gender": 0.0,
-        "age": 0.30,
-        "muscle": 0.48,
-        "weight": 0.36,
+        "age": 0.50,
+        "muscle": 0.52,
+        "weight": 0.40,
         "proportions": 0.62,
-        "height": 0.45,
+        "height": 0.64,
         "cupsize": 0.55,
         "firmness": 0.65,
         "race": {"asian": 0.55, "caucasian": 0.35, "african": 0.10}

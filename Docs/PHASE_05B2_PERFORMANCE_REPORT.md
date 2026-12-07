@@ -1,0 +1,13 @@
+# POWER UNKNOWN — PHASE 05B.2 PERFORMANCE REPORT
+- **Target Hardware:** Intel Core i3-10105T @ 3.00 GHz | Intel(R) UHD Graphics 630 (4032 MB VRAM, D3D11) | 8 GB RAM
+- **Tested Build:** `D:\Development\CSVS-GodMode\Builds\Windows_Phase05B2\PowerUnknown.exe` (`1280x720` windowed)
+- **Normal Launch:** `Responding=True`, `WorkingSetMB=83.9`, `0` errors.
+- **60-Second Sustained Interactive Benchmark (`-phase05b1-bench`):**
+  - **Total Frames:** `3,497`
+  - **Average FPS:** `58.3 FPS` (exceeds 30 FPS target by +94.3%)
+  - **Slowest 1% Frame Average:** `15.1 FPS` (includes synchronous disk PNG/TGA screenshot capture frames)
+  - **P99 Frame Time:** `16.79 ms`
+  - **Average Frame Time:** `17.16 ms`
+  - **Managed GC Memory:** `9 MB`
+  - **Character Switch Duration:** `0.55 ms`
+  - **Runtime Errors / Exceptions:** `0`

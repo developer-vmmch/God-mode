@@ -9,6 +9,7 @@ using System.IO;
 using System.Collections.Generic;
 using CSVS.GodMode.Animation;
 using CSVS.GodMode.Characters;
+using CSVS.GodMode.Physics3D;
 
 namespace CSVS.GodMode.Editor
 {
@@ -698,6 +699,7 @@ namespace CSVS.GodMode.Editor
             // Centralized Gameplay & Animation Controllers
             var pc = root.AddComponent<CentralizedPlayerController>();
             pc.SetCharacterID(charID);
+            root.AddComponent<GravityReceiver>();
             root.AddComponent<CharacterAnimationController>();
             var ai = root.AddComponent<CharacterAIController>();
             ai.SetCharacterID(charID);

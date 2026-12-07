@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 4194988392085588466}
   - component: {fileID: 8760809610969927312}
   - component: {fileID: 2322872103085710258}
+  - component: {fileID: 257900519539870499}
   - component: {fileID: 4607738744287880409}
   - component: {fileID: 6671021177316106561}
   - component: {fileID: 4253368272394745853}
@@ -115,6 +116,25 @@ MonoBehaviour:
   airControlFactor: 0.65
   isGrounded: 1
   currentSpeed: 0
+--- !u!114 &257900519539870499
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8238202056537719122}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: de98ca7f3ba09324fa8a0985cc3e60f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  baselineProfile:
+    Mode: 0
+    GravityMultiplier: 0
+    GravityDirection: {x: 0, y: 0, z: 0}
+    LinearDamping: 0
+    AllowOrientationAlign: 0
+  useCustomBaseline: 0
 --- !u!114 &4607738744287880409
 MonoBehaviour:
   m_ObjectHideFlags: 0

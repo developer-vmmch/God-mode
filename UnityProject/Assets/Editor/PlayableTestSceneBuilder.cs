@@ -8,6 +8,7 @@ using UnityEditor.SceneManagement;
 using System.IO;
 using System.Collections.Generic;
 using CSVS.GodMode.Characters;
+using CSVS.GodMode.Physics3D;
 using CSVS.GodMode.Player;
 using CSVS.GodMode.UI;
 
@@ -199,7 +200,27 @@ namespace CSVS.GodMode.Editor
                 crate.GetComponent<Renderer>().sharedMaterial = matCrate;
                 var rb = crate.AddComponent<Rigidbody>();
                 rb.mass = 250f;
+                crate.AddComponent<GravityReceiver>();
             }
+
+            // 5b. Isolated Experimental 3D Gravity QA Zones (never alters main Karaikadu street)
+            GameObject gravReduced = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            gravReduced.name = "QA_GravityChamber_Reduced";
+            gravReduced.transform.position = new Vector3(-16f, 2.5f, -18f);
+            gravReduced.transform.localScale = new Vector3(8f, 5f, 8f);
+            gravReduced.GetComponent<Collider>().isTrigger = true;
+            Object.DestroyImmediate(gravReduced.GetComponent<MeshRenderer>());
+            var gvRed = gravReduced.AddComponent<GravityVolume>();
+            gvRed.Configure(GravityProfile.CreateReduced(0.35f), 10);
+
+            GameObject gravZero = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            gravZero.name = "QA_GravityChamber_Zero";
+            gravZero.transform.position = new Vector3(-16f, 2.5f, -28f);
+            gravZero.transform.localScale = new Vector3(8f, 5f, 8f);
+            gravZero.GetComponent<Collider>().isTrigger = true;
+            Object.DestroyImmediate(gravZero.GetComponent<MeshRenderer>());
+            var gvZero = gravZero.AddComponent<GravityVolume>();
+            gvZero.Configure(GravityProfile.CreateZero(), 20);
 
             // 6. Single Main Camera with ImprovedCameraController
             Camera mainCam = Camera.main;

@@ -5,6 +5,22 @@ All notable changes to this project are documented in this file in chronological
 
 ---
 
+## [V0.5.0-Phase05B.2] — 2026-12-07 (Hybrid Architecture, 3D Gravity System, Detailed Buildings/Vegetation & HLSL Shaders)
+
+### Added & Fixed
+- **Centralized 3D Gravity Architecture (`Assets/Scripts/Physics/`):**
+  - Added `GravityProfile`, `GravityService`, `GravityReceiver`, and `GravityVolume` with multi-collider ref-counting, priority resolution, `Rigidbody` `FixedUpdate` integration, and `CentralizedPlayerController` integration (preserving normal street gravity; isolated Gravity QA zones in `Phase04_PlayableTest.unity`).
+- **Character Scale & Grounding (`generate_water_girl_mpfb.py`):**
+  - Corrected Water Girl's MPFB height from `1.350m` to `1.753m` (alongside `1.857m` Officer Lourduraj and `2.068m` Strength Hero Raj).
+- **Detailed Modular Environment, Normal Maps & HLSL Shaders:**
+  - Upgraded Blender modules with balconies/balusters, framed windows with mullions/sills, corrugated shop shutters, AC units, drainage pipes, and 3 curved palm tree variations (`A/B/C`).
+  - Added 512px procedural normal maps (`T_Asphalt_Normal_512`, `T_Concrete_Normal_512`) and custom URP HLSL shaders (`URP_Karaikadu_Water.shader`, `URP_Karaikadu_FoliageWind.shader`).
+- **Verification & Build:**
+  - `99 / 99` automated tests passing (`77 / 77` EditMode, `22 / 22` PlayMode).
+  - Built `Builds/Windows_Phase05B2/PowerUnknown.exe`; 60s benchmark (`1280x720`, Intel UHD 630) measured **`58.3 Avg FPS`**, **`16.79 ms P99`**, `0` errors.
+
+---
+
 ## [V0.5.0-Phase05B.1] — 2026-12-07 (Critical Gameplay Recovery, Reference Audit & Karaikadu Visual Slice)
 
 ### Added & Fixed
