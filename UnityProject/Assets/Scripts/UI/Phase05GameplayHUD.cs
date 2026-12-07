@@ -41,6 +41,7 @@ namespace CSVS.GodMode.UI
         private int _fpsFrames = 0;
         private float _fpsTimer = 0f;
         private Font _uiFont;
+        private bool _isPaused = false;
 
         private static readonly Color PanelBG      = new Color(0.06f, 0.09f, 0.14f, 0.80f);
         private static readonly Color AccentCyan   = new Color(0.10f, 0.82f, 1.00f, 1.00f);
@@ -79,7 +80,89 @@ namespace CSVS.GodMode.UI
                     StartCoroutine(RunSustainedBenchmarkRoutine());
                     break;
                 }
+                if (arg == "-phase061-bench")
+                {
+                    StartCoroutine(RunPhase061BenchmarkRoutine());
+                    break;
+                }
             }
+        }
+
+        private IEnumerator RunPhase061BenchmarkRoutine()
+        {
+            var frameTimes = new List<float>(8000);
+            yield return new WaitForSecondsRealtime(1.0f);
+
+            float elapsed = 0f;
+            float switchMsSum = 0f;
+            int switchCount = 0;
+            PlayableCharacterID[] order = {
+                PlayableCharacterID.OfficerLourduraj,
+                PlayableCharacterID.StrengthHeroRaj,
+                PlayableCharacterID.WaterGirl
+            };
+            int nextHero = 1;
+            float nextSwitchAt = 18f;
+            float nextActionAt = 8f;
+
+            while (elapsed < 120f)
+            {
+                float dt = Time.unscaledDeltaTime;
+                frameTimes.Add(dt);
+                elapsed += dt;
+
+                float yawDelta = (elapsed % 8f < 4f) ? 2.0f : -2.0f;
+                bool sprint = (elapsed % 30f) > 10f && (elapsed % 30f) < 22f;
+                bool jump = (Mathf.FloorToInt(elapsed) % 15 == 6) && (elapsed - Mathf.Floor(elapsed) < 0.05f);
+                GameInputManager.SetTestOverride(new Vector2(0f, 1f), new Vector2(yawDelta, 0f), 0f, sprint, jump);
+
+                if (elapsed >= nextActionAt)
+                {
+                    var activePc = FindFirstObjectByType<CentralizedPlayerController>();
+                    if (activePc != null)
+                    {
+                        var combat = activePc.GetComponent<CSVS.GodMode.Combat.PlayerCombatController>();
+                        if (combat != null)
+                        {
+                            combat.TryMeleeAttack();
+                            combat.TryPrimaryAction();
+                        }
+                    }
+                    nextActionAt += 9f;
+                }
+
+                if (elapsed >= nextSwitchAt)
+                {
+                    var sw = Stopwatch.StartNew();
+                    CharacterSwitchManager.Instance?.SwitchImmediate(order[nextHero]);
+                    sw.Stop();
+                    switchMsSum += (float)sw.Elapsed.TotalMilliseconds;
+                    switchCount++;
+                    nextHero = (nextHero + 1) % 3;
+                    nextSwitchAt += 20f;
+                }
+                yield return null;
+            }
+
+            GameInputManager.ClearTestOverride();
+            frameTimes.Sort();
+            int n = frameTimes.Count;
+            float sum = 0f;
+            for (int i = 0; i < n; i++) sum += frameTimes[i];
+            float avgDt = sum / Mathf.Max(1, n);
+            float avgFps = 1f / Mathf.Max(0.0001f, avgDt);
+            int p95Idx = Mathf.Clamp(Mathf.FloorToInt(n * 0.95f), 0, n - 1);
+            int p99Idx = Mathf.Clamp(Mathf.FloorToInt(n * 0.99f), 0, n - 1);
+            int lowStart = Mathf.Clamp(Mathf.FloorToInt(n * 0.99f), 0, n - 1);
+            float lowSum = 0f; int lowCnt = 0;
+            for (int i = lowStart; i < n; i++) { lowSum += frameTimes[i]; lowCnt++; }
+            float slowest1PctFps = lowCnt > 0 ? (lowCnt / Mathf.Max(0.0001f, lowSum)) : avgFps;
+            long gcMemMB = System.GC.GetTotalMemory(false) / (1024 * 1024);
+            float wsMB = Process.GetCurrentProcess().WorkingSet64 / (1024f * 1024f);
+            float avgSwitchMs = switchCount > 0 ? switchMsSum / switchCount : 0f;
+
+            UnityEngine.Debug.Log($"[Phase061 Benchmark] Frames={n} AvgFPS={avgFps:F1} Slowest1PctFPS={slowest1PctFps:F1} P95FrameMs={frameTimes[p95Idx]*1000f:F2} P99FrameMs={frameTimes[p99Idx]*1000f:F2} AvgFrameMs={avgDt*1000f:F2} WorkingSetMB={wsMB:F1} GCMemMB={gcMemMB} AvgSwitchMs={avgSwitchMs:F2}");
+            Application.Quit();
         }
 
         private IEnumerator RunSustainedBenchmarkRoutine()
@@ -264,15 +347,62 @@ namespace CSVS.GodMode.UI
                 showFPS = !showFPS;
                 if (_fpsText != null) _fpsText.gameObject.SetActive(showFPS);
             }
-            if (Input.GetKeyDown(KeyCode.F5))
+            if (Input.GetKeyDown(KeyCode.Escape))
+            {
+                _isPaused = !_isPaused;
+                Time.timeScale = _isPaused ? 0f : 1f;
+                GameInputManager.CurrentContext = _isPaused ? InputContext.Menu : InputContext.Gameplay;
+                Cursor.lockState = _isPaused ? CursorLockMode.None : CursorLockMode.Locked;
+                Cursor.visible = _isPaused;
+            }
+            if (Input.GetKeyDown(KeyCode.F4))
+                UnityEngine.SceneManagement.SceneManager.LoadScene("CharacterFaceLab");
+            else if (Input.GetKeyDown(KeyCode.F5))
                 UnityEngine.SceneManagement.SceneManager.LoadScene("Karaikadu_VisualSlice");
             else if (Input.GetKeyDown(KeyCode.F6))
                 UnityEngine.SceneManagement.SceneManager.LoadScene("HumanSimulationLab");
             else if (Input.GetKeyDown(KeyCode.F7))
                 UnityEngine.SceneManagement.SceneManager.LoadScene("PhysicsInteractionLab");
+            else if (Input.GetKeyDown(KeyCode.F8))
+                UnityEngine.SceneManagement.SceneManager.LoadScene("CombatControlsLab");
 
             UpdateFPS();
             RefreshHUD();
+        }
+
+        private void OnGUI()
+        {
+            if (!_isPaused) return;
+            GUI.Box(new Rect(Screen.width * 0.5f - 170f, Screen.height * 0.5f - 175f, 340f, 350f), "POWER UNKNOWN — PAUSE MENU");
+            GUILayout.BeginArea(new Rect(Screen.width * 0.5f - 150f, Screen.height * 0.5f - 140f, 300f, 300f));
+            if (GUILayout.Button("Resume Gameplay (Esc)"))
+            {
+                _isPaused = false;
+                Time.timeScale = 1f;
+                GameInputManager.CurrentContext = InputContext.Gameplay;
+                Cursor.lockState = CursorLockMode.Locked;
+                Cursor.visible = false;
+            }
+            GUILayout.Space(8);
+            GUILayout.Label($"Graphics Profile: {GraphicsProfileManager.CurrentProfile}");
+            GUILayout.BeginHorizontal();
+            if (GUILayout.Button("Low")) GraphicsProfileManager.ApplyProfile(GraphicsQualityProfile.Low);
+            if (GUILayout.Button("Medium")) GraphicsProfileManager.ApplyProfile(GraphicsQualityProfile.Medium);
+            if (GUILayout.Button("High")) GraphicsProfileManager.ApplyProfile(GraphicsQualityProfile.High);
+            GUILayout.EndHorizontal();
+
+            GUILayout.Space(6);
+            GUILayout.Label($"Mouse Sensitivity: {GameInputManager.MouseSensitivity:F2}");
+            GameInputManager.MouseSensitivity = GUILayout.HorizontalSlider(GameInputManager.MouseSensitivity, 0.2f, 2.5f);
+            GameInputManager.InvertY = GUILayout.Toggle(GameInputManager.InvertY, "Invert Y Axis");
+
+            GUILayout.Space(6);
+            GUILayout.Label($"Audio Volume: {CSVS.GodMode.Audio.ProceduralGameAudio.MasterVolume:P0}");
+            CSVS.GodMode.Audio.ProceduralGameAudio.MasterVolume = GUILayout.HorizontalSlider(CSVS.GodMode.Audio.ProceduralGameAudio.MasterVolume, 0f, 1f);
+
+            GUILayout.Space(12);
+            if (GUILayout.Button("Exit Game")) Application.Quit();
+            GUILayout.EndArea();
         }
 
         private void UpdateFPS()

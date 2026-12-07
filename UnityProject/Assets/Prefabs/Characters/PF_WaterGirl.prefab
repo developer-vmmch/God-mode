@@ -46,10 +46,12 @@ GameObject:
   - component: {fileID: 9184517501789943065}
   - component: {fileID: 4115835835968455795}
   - component: {fileID: 8380935566783545937}
+  - component: {fileID: 1424116355530963408}
   - component: {fileID: 719265718721971183}
   - component: {fileID: 5962925655669386589}
   - component: {fileID: 3122722691730950208}
   - component: {fileID: 1310630358931950080}
+  - component: {fileID: 2950850657491106704}
   - component: {fileID: 3556395711431849148}
   - component: {fileID: 1791881460951614321}
   m_Layer: 0
@@ -208,6 +210,24 @@ MonoBehaviour:
   groundLayers:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!114 &1424116355530963408
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6745657499287322265}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e4a62feb8545d24db55780f93469c87, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  idleBreathRateHz: 0.28
+  exertionBreathRateHz: 0.72
+  chestBreathDegrees: 1.6
+  maxTurnLeanDegrees: 10
+  maxAccelLeanDegrees: 8
+  landingCompressionDepth: 0.1
 --- !u!114 &719265718721971183
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -268,6 +288,25 @@ MonoBehaviour:
   damping: 6
   maxAngleDeg: 14
   maxCullDistance: 28
+--- !u!114 &2950850657491106704
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6745657499287322265}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 19e6e95bd448a3a42824091e8fd16fd0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  magazineSize: 12
+  currentAmmo: 12
+  reserveAmmo: 60
+  fireRate: 0.18
+  reloadDuration: 1.1
+  meleeCooldown: 0.38
+  abilityCooldown: 1.5
 --- !u!114 &3556395711431849148
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -346,10 +385,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7113620375718287990, guid: 315bdd0f2369a4b4086a2397be092709, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 494d782739ae17140a9f0a5256ae446d, type: 2}
     - target: {fileID: 919132149155446097, guid: 315bdd0f2369a4b4086a2397be092709, type: 3}
       propertyPath: m_Name
       value: Model
       objectReference: {fileID: 0}
+    - target: {fileID: 6396071842099430760, guid: 315bdd0f2369a4b4086a2397be092709, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: f043cf4c317f9ce4eac1d1c43df8d83e, type: 2}
     m_RemovedComponents:
     - {fileID: 5866666021909216657, guid: 315bdd0f2369a4b4086a2397be092709, type: 3}
     m_RemovedGameObjects: []

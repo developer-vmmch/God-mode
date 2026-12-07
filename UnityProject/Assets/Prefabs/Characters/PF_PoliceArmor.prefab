@@ -46,10 +46,12 @@ GameObject:
   - component: {fileID: 2409257264803015088}
   - component: {fileID: 4812407196880530794}
   - component: {fileID: 1002373872248272609}
+  - component: {fileID: 8552166858404169729}
   - component: {fileID: 6932020406349083031}
   - component: {fileID: 8619037016832166522}
   - component: {fileID: 3868448849941515280}
   - component: {fileID: 4341744891725745809}
+  - component: {fileID: 3418094458200125176}
   - component: {fileID: 5191924240708403077}
   - component: {fileID: 11767335137688078}
   m_Layer: 0
@@ -208,6 +210,24 @@ MonoBehaviour:
   groundLayers:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!114 &8552166858404169729
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8477154646615036515}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e4a62feb8545d24db55780f93469c87, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  idleBreathRateHz: 0.28
+  exertionBreathRateHz: 0.72
+  chestBreathDegrees: 1.6
+  maxTurnLeanDegrees: 10
+  maxAccelLeanDegrees: 8
+  landingCompressionDepth: 0.1
 --- !u!114 &6932020406349083031
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -268,6 +288,25 @@ MonoBehaviour:
   damping: 6
   maxAngleDeg: 14
   maxCullDistance: 28
+--- !u!114 &3418094458200125176
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8477154646615036515}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 19e6e95bd448a3a42824091e8fd16fd0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  magazineSize: 12
+  currentAmmo: 12
+  reserveAmmo: 60
+  fireRate: 0.18
+  reloadDuration: 1.1
+  meleeCooldown: 0.38
+  abilityCooldown: 1.5
 --- !u!114 &5191924240708403077
 MonoBehaviour:
   m_ObjectHideFlags: 0

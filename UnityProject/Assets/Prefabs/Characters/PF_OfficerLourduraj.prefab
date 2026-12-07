@@ -46,10 +46,12 @@ GameObject:
   - component: {fileID: 6401376354413726844}
   - component: {fileID: 1971266918783570804}
   - component: {fileID: 5781362390600199011}
+  - component: {fileID: 9175027481046724710}
   - component: {fileID: 679751921318306307}
   - component: {fileID: 8999962605535557051}
   - component: {fileID: 3465795306099918669}
   - component: {fileID: 3078163822542716528}
+  - component: {fileID: 703559873995123822}
   - component: {fileID: 7620473643027764110}
   - component: {fileID: 5503862542799033102}
   m_Layer: 0
@@ -208,6 +210,24 @@ MonoBehaviour:
   groundLayers:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!114 &9175027481046724710
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3601196223482133578}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e4a62feb8545d24db55780f93469c87, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  idleBreathRateHz: 0.28
+  exertionBreathRateHz: 0.72
+  chestBreathDegrees: 1.6
+  maxTurnLeanDegrees: 10
+  maxAccelLeanDegrees: 8
+  landingCompressionDepth: 0.1
 --- !u!114 &679751921318306307
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -268,6 +288,25 @@ MonoBehaviour:
   damping: 6
   maxAngleDeg: 14
   maxCullDistance: 28
+--- !u!114 &703559873995123822
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3601196223482133578}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 19e6e95bd448a3a42824091e8fd16fd0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  magazineSize: 12
+  currentAmmo: 12
+  reserveAmmo: 60
+  fireRate: 0.18
+  reloadDuration: 1.1
+  meleeCooldown: 0.38
+  abilityCooldown: 1.5
 --- !u!114 &7620473643027764110
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -355,6 +394,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: Model
       objectReference: {fileID: 0}
+    - target: {fileID: 1795365644725163938, guid: 995e9eda15cb72e49852bf1fe5131a7e, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: b29d9d9e5b06d6742ad44dceebd22e08, type: 2}
+    - target: {fileID: 1795365644725163938, guid: 995e9eda15cb72e49852bf1fe5131a7e, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 31ee0ec72958915428ceddfa4c9d4367, type: 2}
+    - target: {fileID: 8290952619267236260, guid: 995e9eda15cb72e49852bf1fe5131a7e, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: c6a590980f421c74ba5b9ae5d47341b7, type: 2}
     m_RemovedComponents:
     - {fileID: 5866666021909216657, guid: 995e9eda15cb72e49852bf1fe5131a7e, type: 3}
     m_RemovedGameObjects: []

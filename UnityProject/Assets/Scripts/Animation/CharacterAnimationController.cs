@@ -128,9 +128,16 @@ namespace CSVS.GodMode.Animation
             float rightOffsetY = SolveFootIK(AvatarIKGoal.RightFoot);
 
             // Pelvis height correction prevents leg over-stretching on stairs & slopes
-            // Only drop pelvis when ground is below root, never lift pelvis above ground
+            // Also reflects genuine Crouch, Prone, and Sitting postures via IK pelvis drop
             float targetPelvisOffset = Mathf.Min(leftOffsetY, rightOffsetY);
-            targetPelvisOffset = Mathf.Clamp(targetPelvisOffset, -0.35f, 0.02f) * _footIKWeight;
+            float postureLean = 0f;
+            if (_playerController != null)
+            {
+                if (_playerController.IsSitting) { targetPelvisOffset = -0.38f; postureLean = -4f; }
+                else if (_playerController.IsProne) { targetPelvisOffset = -0.72f; postureLean = 65f; }
+                else if (_playerController.IsCrouching) { targetPelvisOffset = Mathf.Min(targetPelvisOffset, -0.34f); postureLean = 12f; }
+            }
+            targetPelvisOffset = Mathf.Clamp(targetPelvisOffset, -0.80f, 0.02f) * _footIKWeight;
             _lastPelvisOffsetY = Mathf.Lerp(_lastPelvisOffsetY, targetPelvisOffset, Time.deltaTime * pelvisOffsetSpeed);
 
             Vector3 bodyPos = _animator.bodyPosition;
@@ -142,7 +149,7 @@ namespace CSVS.GodMode.Animation
             {
                 float speedRatio = Mathf.Clamp01(_playerController.CurrentSpeed / Mathf.Max(0.1f, _playerController.MaxSprintSpeed));
                 float turnInput = _animator.GetFloat(HashTurnAngle);
-                Quaternion balanceTilt = Quaternion.Euler(speedRatio * balanceLeanDegrees, 0f, -turnInput * balanceLeanDegrees * 0.7f);
+                Quaternion balanceTilt = Quaternion.Euler(speedRatio * balanceLeanDegrees + postureLean, 0f, -turnInput * balanceLeanDegrees * 0.7f);
                 _animator.bodyRotation = _animator.bodyRotation * balanceTilt;
             }
         }

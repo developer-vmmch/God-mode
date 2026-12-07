@@ -129,13 +129,27 @@ namespace CSVS.GodMode.Physics3D
                     hipsPos.y = Mathf.Max(0f, hipsPos.y);
                 }
 
+                // Clearance check: prevent standing up inside low ceilings or walls
+                if (UnityEngine.Physics.SphereCast(hipsPos + Vector3.up * 0.4f, 0.28f, Vector3.up, out _, 1.4f, ~0, QueryTriggerInteraction.Ignore))
+                    hipsPos -= transform.forward * 0.35f;
+
                 if (_cc != null) _cc.enabled = false;
                 transform.position = hipsPos;
                 if (_cc != null) _cc.enabled = true;
             }
 
             SetRagdollActive(false);
+            if (_pc != null) _pc.ResetMotion();
             CurrentState = RagdollState.Animated;
+        }
+
+        public bool IsFacingUp => _hipsTransform != null && _hipsTransform.forward.y > 0f;
+
+        public void ApplyDirectionalImpact(Vector3 impulse, bool forceRagdoll = false)
+        {
+            float resist = (_pc != null && _pc.CharacterID == PlayableCharacterID.StrengthHeroRaj) ? 18f : 8f;
+            if (forceRagdoll || impulse.magnitude >= resist)
+                ActivateRagdoll(impulse);
         }
 
         private void SetRagdollActive(bool active)

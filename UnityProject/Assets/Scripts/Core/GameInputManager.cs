@@ -11,11 +11,15 @@ namespace CSVS.GodMode.Core
     public enum InputContext
     {
         Gameplay,
+        Combat,
+        Aiming,
+        Sitting,
         Vehicle,
         CharacterWheel,
         Mehazode,
         Cutscene,
-        Menu
+        Menu,
+        DeveloperLab
     }
 
     public static class GameInputManager
@@ -34,10 +38,15 @@ namespace CSVS.GodMode.Core
         private static Mouse    M => Mouse.current;
         private static Gamepad  G => Gamepad.current;
 
-        // ─── Input Context State ───────────────────────────────────────────
+        // ─── Input Context State & User Settings ───────────────────────────
         public static InputContext CurrentContext { get; set; } = InputContext.Gameplay;
         public static bool IsInputLocked => CurrentContext == InputContext.Cutscene || CurrentContext == InputContext.Menu;
         public static bool HasWindowFocus { get; private set; } = true;
+        public static float MouseSensitivity { get; set; } = 1.0f;
+        public static float GamepadSensitivity { get; set; } = 1.0f;
+        public static bool InvertY { get; set; } = false;
+        public static float GamepadDeadzone { get; set; } = 0.15f;
+        public static string ActiveInputDeviceName => (G != null && G.wasUpdatedThisFrame && G.leftStick.ReadValue().sqrMagnitude > 0.04f) ? "Gamepad" : "KeyboardMouse";
 
         // Optional deterministic test override for PlayMode control regression tests
         private static bool _hasTestOverride = false;
@@ -95,7 +104,7 @@ namespace CSVS.GodMode.Core
                 if (!_hasTestOverride && G != null && input.sqrMagnitude < 0.01f)
                 {
                     Vector2 stick = G.leftStick.ReadValue();
-                    if (stick.magnitude > 0.15f) // Deadzone
+                    if (stick.magnitude > GamepadDeadzone)
                         input = stick;
                 }
 
@@ -127,6 +136,45 @@ namespace CSVS.GodMode.Core
             if (IsInputLocked || CurrentContext == InputContext.CharacterWheel) return false;
             return (K != null && (K.leftCtrlKey.wasPressedThisFrame || K.cKey.wasPressedThisFrame)) || (G != null && G.buttonEast.wasPressedThisFrame);
         }
+
+        public static bool WasWalkToggleTriggered()
+        {
+            if (!HasWindowFocus || IsInputLocked || CurrentContext == InputContext.CharacterWheel) return false;
+            return K != null && K.capsLockKey.wasPressedThisFrame;
+        }
+
+        public static bool WasSitTriggered()
+        {
+            if (!HasWindowFocus || IsInputLocked || CurrentContext == InputContext.CharacterWheel) return false;
+            return K != null && K.zKey.wasPressedThisFrame;
+        }
+
+        public static bool WasProneTriggered()
+        {
+            if (!HasWindowFocus || IsInputLocked || CurrentContext == InputContext.CharacterWheel) return false;
+            return K != null && K.xKey.wasPressedThisFrame;
+        }
+
+        public static bool WasDodgeTriggered()
+        {
+            if (!HasWindowFocus || IsInputLocked || CurrentContext == InputContext.CharacterWheel) return false;
+            return (K != null && K.bKey.wasPressedThisFrame) || (G != null && G.buttonEast.wasPressedThisFrame);
+        }
+
+        public static bool WasReloadTriggered()
+        {
+            if (!HasWindowFocus || IsInputLocked || CurrentContext == InputContext.CharacterWheel) return false;
+            return (K != null && K.rKey.wasPressedThisFrame) || (G != null && G.buttonNorth.wasPressedThisFrame);
+        }
+
+        public static bool IsAimOrBlockHeld()
+        {
+            if (!HasWindowFocus || IsInputLocked || CurrentContext == InputContext.CharacterWheel || CurrentContext == InputContext.Sitting) return false;
+            return (M != null && M.rightButton.isPressed) || (G != null && G.leftTrigger.isPressed);
+        }
+
+        public static bool IsWeaponWheelHeld => !IsInputLocked && K != null && K.tabKey.isPressed;
+        public static bool WasHoverOrSirenTriggered => !IsInputLocked && K != null && K.hKey.wasPressedThisFrame;
 
         // Flight controller aliases
         public static bool IsSprintOrBoostPressed => IsSprintHeld();
@@ -205,7 +253,10 @@ namespace CSVS.GodMode.Core
                     return Vector2.zero;
                 if (_hasTestOverride)
                     return _testLook;
-                return M != null ? M.delta.ReadValue() : Vector2.zero;
+                Vector2 raw = M != null ? M.delta.ReadValue() : Vector2.zero;
+                raw *= MouseSensitivity;
+                if (InvertY) raw.y = -raw.y;
+                return raw;
             }
         }
 
@@ -219,7 +270,10 @@ namespace CSVS.GodMode.Core
                 if (!HasWindowFocus || IsInputLocked || CurrentContext == InputContext.CharacterWheel || G == null)
                     return Vector2.zero;
                 Vector2 stick = G.rightStick.ReadValue();
-                return stick.magnitude > 0.15f ? stick * 140f : Vector2.zero;
+                if (stick.magnitude <= GamepadDeadzone) return Vector2.zero;
+                Vector2 res = stick * (140f * GamepadSensitivity);
+                if (InvertY) res.y = -res.y;
+                return res;
             }
         }
 

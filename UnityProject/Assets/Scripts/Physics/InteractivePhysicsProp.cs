@@ -45,6 +45,12 @@ namespace CSVS.GodMode.Physics3D
             _rb.linearVelocity = velocity;
         }
 
+        public void ApplyImpulse(Vector3 impulse)
+        {
+            if (_rb != null && !_rb.isKinematic)
+                _rb.AddForce(impulse, ForceMode.Impulse);
+        }
+
         public void ResetProp()
         {
             IsCarried = false;

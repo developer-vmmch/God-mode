@@ -9,6 +9,7 @@ using System.IO;
 using System.Collections.Generic;
 using CSVS.GodMode.Animation;
 using CSVS.GodMode.Characters;
+using CSVS.GodMode.Combat;
 using CSVS.GodMode.Physics3D;
 
 namespace CSVS.GodMode.Editor
@@ -52,6 +53,19 @@ namespace CSVS.GodMode.Editor
                             }
                         }
                     }
+                }
+            }
+        }
+
+        private void OnPreprocessTexture()
+        {
+            if (assetPath.EndsWith("T_Human_Skin_Normal.png"))
+            {
+                TextureImporter ti = assetImporter as TextureImporter;
+                if (ti != null)
+                {
+                    ti.textureType = TextureImporterType.NormalMap;
+                    ti.sRGBTexture = false;
                 }
             }
         }
@@ -683,6 +697,8 @@ namespace CSVS.GodMode.Editor
                 Debug.Log($"[PrefabBuilder] {prefabName} 8-corner visual grounding offset applied: y = {-minY + 0.005f:F4}m (raw minY={minY:F4}m)");
             }
 
+            ApplyCharacterSkinAndEyeMaterials(modelInstance, charID);
+
             // Configure Animator
             Animator anim = root.AddComponent<Animator>();
             Animator modelAnim = modelInstance.GetComponent<Animator>();
@@ -709,10 +725,12 @@ namespace CSVS.GodMode.Editor
             root.AddComponent<GravityReceiver>();
             root.AddComponent<CharacterPersonalSpace>();
             root.AddComponent<CharacterAnimationController>();
+            root.AddComponent<HumanBiomechanicsController>();
             root.AddComponent<FacialExpressionController>();
             root.AddComponent<PoseDrivenMuscleController>();
             root.AddComponent<HumanoidRagdollController>();
             root.AddComponent<SecondarySpringBone>();
+            root.AddComponent<PlayerCombatController>();
             var ai = root.AddComponent<CharacterAIController>();
             ai.SetCharacterID(charID);
 
@@ -732,6 +750,106 @@ namespace CSVS.GodMode.Editor
             PrefabUtility.SaveAsPrefabAsset(root, prefabPath);
             Object.DestroyImmediate(root);
             Debug.Log($"[PrefabBuilder] Generated/updated functional prefab -> {prefabPath}");
+        }
+
+        private static void ApplyCharacterSkinAndEyeMaterials(GameObject modelInstance, PlayableCharacterID charID)
+        {
+            string matDir = "Assets/Art/Materials/Characters";
+            if (!AssetDatabase.IsValidFolder(matDir))
+            {
+                if (!AssetDatabase.IsValidFolder("Assets/Art/Materials"))
+                    AssetDatabase.CreateFolder("Assets/Art", "Materials");
+                AssetDatabase.CreateFolder("Assets/Art/Materials", "Characters");
+            }
+
+            string skinTexName = charID == PlayableCharacterID.StrengthHeroRaj
+                ? "T_Raj_Skin_Diffuse.png"
+                : charID == PlayableCharacterID.WaterGirl
+                    ? "T_WaterGirl_Skin_Diffuse.png"
+                    : "T_Officer_Skin_Diffuse.png";
+
+            Texture2D skinDiffuse = AssetDatabase.LoadAssetAtPath<Texture2D>($"Assets/Art/Textures/Characters/{skinTexName}");
+            Texture2D skinNormal  = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Art/Textures/Characters/T_Human_Skin_Normal.png");
+            string eyeTexName = charID == PlayableCharacterID.WaterGirl ? "T_Eye_Azure.png" : "T_Eye_Brown.png";
+            Texture2D eyeDiffuse  = AssetDatabase.LoadAssetAtPath<Texture2D>($"Assets/Art/Textures/Characters/{eyeTexName}");
+            Shader urpLit = Shader.Find("Universal Render Pipeline/Lit");
+            if (urpLit == null) return;
+
+            foreach (var smr in modelInstance.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+            {
+                var mats = smr.sharedMaterials;
+                bool changed = false;
+                for (int i = 0; i < mats.Length; i++)
+                {
+                    Material src = mats[i];
+                    if (src == null) continue;
+                    string mn = src.name;
+                    if (mn.Contains("Skin") && skinDiffuse != null)
+                    {
+                        string outMatPath = $"{matDir}/M_{charID}_PBR_Skin.mat";
+                        Material pbr = AssetDatabase.LoadAssetAtPath<Material>(outMatPath);
+                        if (pbr == null)
+                        {
+                            pbr = new Material(urpLit);
+                            AssetDatabase.CreateAsset(pbr, outMatPath);
+                        }
+                        pbr.SetTexture("_BaseMap", skinDiffuse);
+                        pbr.SetColor("_BaseColor", Color.white);
+                        if (skinNormal != null)
+                        {
+                            pbr.SetTexture("_BumpMap", skinNormal);
+                            pbr.SetFloat("_BumpScale", 0.28f);
+                            pbr.EnableKeyword("_NORMALMAP");
+                        }
+                        pbr.SetFloat("_Metallic", 0f);
+                        pbr.SetFloat("_Smoothness", 0.36f);
+                        EditorUtility.SetDirty(pbr);
+                        mats[i] = pbr;
+                        changed = true;
+                    }
+                    else if (mn.Contains("Beard"))
+                    {
+                        string outBeardPath = $"{matDir}/M_{charID}_Beard.mat";
+                        Material beardMat = AssetDatabase.LoadAssetAtPath<Material>(outBeardPath);
+                        if (beardMat == null)
+                        {
+                            beardMat = new Material(urpLit);
+                            AssetDatabase.CreateAsset(beardMat, outBeardPath);
+                        }
+                        if (skinDiffuse != null) beardMat.SetTexture("_BaseMap", skinDiffuse);
+                        beardMat.SetColor("_BaseColor", new Color(0.45f, 0.38f, 0.34f, 1f));
+                        if (skinNormal != null)
+                        {
+                            beardMat.SetTexture("_BumpMap", skinNormal);
+                            beardMat.SetFloat("_BumpScale", 0.35f);
+                            beardMat.EnableKeyword("_NORMALMAP");
+                        }
+                        beardMat.SetFloat("_Metallic", 0f);
+                        beardMat.SetFloat("_Smoothness", 0.22f);
+                        EditorUtility.SetDirty(beardMat);
+                        mats[i] = beardMat;
+                        changed = true;
+                    }
+                    else if (mn.Contains("low-poly") || mn.Contains("Eye"))
+                    {
+                        string outEyePath = $"{matDir}/M_{charID}_Eye.mat";
+                        Material eyeMat = AssetDatabase.LoadAssetAtPath<Material>(outEyePath);
+                        if (eyeMat == null)
+                        {
+                            eyeMat = new Material(urpLit);
+                            AssetDatabase.CreateAsset(eyeMat, outEyePath);
+                        }
+                        if (eyeDiffuse != null) eyeMat.SetTexture("_BaseMap", eyeDiffuse);
+                        eyeMat.SetColor("_BaseColor", Color.white);
+                        eyeMat.SetFloat("_Smoothness", 0.85f);
+                        eyeMat.SetFloat("_Metallic", 0f);
+                        EditorUtility.SetDirty(eyeMat);
+                        mats[i] = eyeMat;
+                        changed = true;
+                    }
+                }
+                if (changed) smr.sharedMaterials = mats;
+            }
         }
     }
 }

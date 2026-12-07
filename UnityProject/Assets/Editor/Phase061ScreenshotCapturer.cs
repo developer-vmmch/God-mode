@@ -1,0 +1,105 @@
+// Phase061ScreenshotCapturer.cs — POWER UNKNOWN V0.6.1 (Phase 06.1A & 06.1J)
+// CSVS IT Tech — Deterministic offscreen camera screenshot capture in Unity 6 URP.
+
+using UnityEngine;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using System.IO;
+using CSVS.GodMode.Animation;
+using CSVS.GodMode.Characters;
+
+namespace CSVS.GodMode.Editor
+{
+    public static class Phase061ScreenshotCapturer
+    {
+        private const string OutDir = "Assets/Art/Screenshots";
+
+        [MenuItem("POWER UNKNOWN/Capture Phase 06.1A Face Check")]
+        public static void CaptureFaceLabCheck()
+        {
+            Directory.CreateDirectory(OutDir);
+            EditorSceneManager.OpenScene("Assets/Scenes/CharacterFaceLab.unity", OpenSceneMode.Single);
+
+            Camera cam = Camera.main;
+            if (cam == null)
+            {
+                Debug.LogError("[FaceCheck] MainCamera not found");
+                return;
+            }
+
+            var pcs = Object.FindObjectsByType<CentralizedPlayerController>(FindObjectsSortMode.None);
+            foreach (var pc in pcs)
+            {
+                string shortName = pc.name.Contains("Raj") ? "Raj" : (pc.name.Contains("Water") ? "WaterGirl" : "Officer");
+                float headY = shortName == "Raj" ? 1.82f : (shortName == "WaterGirl" ? 1.54f : 1.66f);
+
+                // 1. Face Close-Up
+                Vector3 focus = pc.transform.position + Vector3.up * headY;
+                cam.transform.position = focus + pc.transform.forward * 0.62f + Vector3.up * 0.02f;
+                cam.transform.LookAt(focus);
+                RenderToPng(cam, Path.Combine(OutDir, $"Phase061_Face_{shortName}.png"), 1280, 720);
+
+                // 2. Full-Body Front
+                Vector3 bodyFocus = pc.transform.position + Vector3.up * 1.0f;
+                cam.transform.position = bodyFocus + pc.transform.forward * 3.0f + Vector3.up * 0.15f;
+                cam.transform.LookAt(bodyFocus);
+                RenderToPng(cam, Path.Combine(OutDir, $"Phase061_Front_{shortName}.png"), 1280, 720);
+
+                // 3. Full-Body Rear
+                cam.transform.position = bodyFocus - pc.transform.forward * 3.0f + Vector3.up * 0.15f;
+                cam.transform.LookAt(bodyFocus);
+                RenderToPng(cam, Path.Combine(OutDir, $"Phase061_Rear_{shortName}.png"), 1280, 720);
+            }
+
+            AssetDatabase.Refresh();
+            Debug.Log("[FaceCheck] Captured Phase 06.1A Face, Front, and Rear screenshots.");
+        }
+
+        [MenuItem("POWER UNKNOWN/Capture All Phase 06.1 Visual Evidence")]
+        public static void CaptureAllPhase061Screenshots()
+        {
+            CaptureFaceLabCheck();
+
+            // Capture CombatControlsLab
+            EditorSceneManager.OpenScene("Assets/Scenes/CombatControlsLab.unity", OpenSceneMode.Single);
+            Camera cam = Camera.main;
+            if (cam != null)
+            {
+                cam.transform.position = new Vector3(0f, 3.8f, -6.5f);
+                cam.transform.LookAt(new Vector3(0f, 1.0f, 5.0f));
+                RenderToPng(cam, Path.Combine(OutDir, "Phase061_CombatControlsLab.png"), 1280, 720);
+            }
+
+            // Capture Karaikadu Street + Raj in world
+            EditorSceneManager.OpenScene("Assets/Scenes/Karaikadu_VisualSlice.unity", OpenSceneMode.Single);
+            cam = Camera.main;
+            if (cam != null)
+            {
+                cam.transform.position = new Vector3(0f, 2.6f, -6.5f);
+                cam.transform.LookAt(new Vector3(0f, 1.2f, 4.0f));
+                RenderToPng(cam, Path.Combine(OutDir, "Phase061_Karaikadu_Street.png"), 1280, 720);
+            }
+
+            AssetDatabase.Refresh();
+            Debug.Log("[Phase061Screenshots] Captured all Phase 06.1 visual evidence.");
+        }
+
+        public static void RenderToPng(Camera cam, string path, int w, int h)
+        {
+            RenderTexture rt = new RenderTexture(w, h, 24, RenderTextureFormat.ARGB32);
+            RenderTexture prev = cam.targetTexture;
+            RenderTexture prevActive = RenderTexture.active;
+            cam.targetTexture = rt;
+            cam.Render();
+            RenderTexture.active = rt;
+            Texture2D tex = new Texture2D(w, h, TextureFormat.RGB24, false);
+            tex.ReadPixels(new Rect(0, 0, w, h), 0, 0);
+            tex.Apply();
+            File.WriteAllBytes(path, tex.EncodeToPNG());
+            cam.targetTexture = prev;
+            RenderTexture.active = prevActive;
+            Object.DestroyImmediate(rt);
+            Object.DestroyImmediate(tex);
+        }
+    }
+}

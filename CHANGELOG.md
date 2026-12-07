@@ -5,6 +5,23 @@ All notable changes to this project are documented in this file in chronological
 
 ---
 
+## [V0.6.1-Phase06.1A-J] — 2026-12-07 (Facial/Arm Recovery, Biomechanics, Complete Controls, Combat, Labs & Windows_Phase06_1)
+
+### Added & Fixed
+- **Facial & Body Mesh Recovery (`add_mpfb_facial_rig_and_blendshapes.py`, `CharacterModelImporter.cs`, `generate_human_skin_textures.py`):**
+  - Restored pre-06 `.blend` source proportions and baked MPFB macro shape keys (`from_mix=True`) before clearing macro keys, recovering Raj's full `2.028m` head/neck proportions.
+  - Removed destructive `z < 1.05` and upper-arm masking on Raj (`9,011` verts), stripped detached `joint-*` eyelid cubes (`> 0.05`), merged `Orbicularis` weights to `Head`, and added PBR skin diffuse/normal maps + MPFB-aligned `T_Eye_Brown.png` / `T_Eye_Azure.png` + stubble `M_*_Beard.mat`.
+- **Biomechanics, Locomotion & Controls (`HumanBiomechanicsController.cs`, `CentralizedPlayerController.cs`, `GameInputManager.cs`, `InteractiveSeatAnchor.cs`):**
+  - Added anatomical joint clamping, CoM balance lean, landing compression, chest/shoulder/head-stabilized breathing, and multi-region `PoseDrivenMuscleController.cs` (`Muscle_Flex` + `Muscle_Chest`).
+  - Added Walk/Run toggle (`CapsLock`), Crouch (`C`), Prone (`X`), Sit/Stand (`Z`), Dodge (`B`), Vault (`Space`), overhead clearance `SphereCastAll`, and full gamepad/PC settings.
+- **Combat, Shooting, Environmental Physics, Labs & Audio (`PlayerCombatController.cs`, `CombatTrainingTarget.cs`, `CharacterFaceLabBuilder.cs`, `CombatControlsLabBuilder.cs`, `ProceduralGameAudio.cs`, `GraphicsProfileManager.cs`):**
+  - Built `CharacterFaceLab.unity` (`F4`) and `CombatControlsLab.unity` (`F8`), melee combo + duplicate-hit guard, Officer aim/shoot/reload with persistent ammo across switches, Raj lifting/ground slam, WaterGirl cryo-freeze, `InteractiveDoor`, `BreakablePhysicsProp`, `WaterVolume`, `Esc` Pause Menu, and `Low`/`Medium`/`High` profiles.
+- **Verification & Build (`Phase061ComprehensiveTests.cs`, `PowerUnknownWindowsBuilder.cs`):**
+  - **`105 / 105`** automated tests passing (`77/77` EditMode, `28/28` PlayMode).
+  - Built `Builds/Windows_Phase06_1/PowerUnknown.exe` (`SHA256_MANIFEST.txt` generated); 3x 120s benchmarks at `1280x720` on Intel UHD 630 measured **`58.9 / 59.9 / 59.9 Avg FPS`**, `0` errors. Visual acceptance **PENDING FOUNDER REVIEW**.
+
+---
+
 ## [V0.6.0-Phase06A-H] — 2026-12-07 (Facial Blendshapes, Biomechanics, Ragdoll, Props/Labs & Windows_Phase06)
 
 ### Added & Fixed

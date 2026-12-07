@@ -185,7 +185,9 @@ namespace CSVS.GodMode.Player
                 _                          => defaultDistance,
             };
 
-            float targetDist = _firstPerson ? 0.8f : Mathf.Clamp(baseDist + _zoomOffset, minDistance, maxDistance);
+            var pc = target != null ? target.GetComponent<CentralizedPlayerController>() : null;
+            bool aiming = pc != null && pc.IsAiming;
+            float targetDist = _firstPerson ? 0.45f : (aiming ? 1.85f : Mathf.Clamp(baseDist + _zoomOffset, minDistance, maxDistance));
             _currentDistance = Mathf.Lerp(_currentDistance, targetDist, Time.deltaTime * 10f);
         }
 

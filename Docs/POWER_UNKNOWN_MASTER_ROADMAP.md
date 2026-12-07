@@ -42,7 +42,7 @@ PHASE 04: Art Direction, Visual Standards & Shader Foundation
 PHASE 05: Main Character High-Fidelity 3D Model & Topology
    │
    ▼
-PHASE 06: Autonomous Human Simulation, Facial Realism, Ragdoll & Physics Labs (06A–06H IMPLEMENTED — PENDING FOUNDER VISUAL REVIEW)
+PHASE 06 / 06.1: Facial Recovery, Scientific Biomechanics, Controls, Combat, Physics & Labs (06.1A–06.1J IMPLEMENTED — PENDING FOUNDER VISUAL REVIEW)
    │
    ▼
 PHASE 07: Professional Third-Person Camera & Targeting System
