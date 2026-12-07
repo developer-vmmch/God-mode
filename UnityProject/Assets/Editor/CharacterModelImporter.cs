@@ -661,19 +661,26 @@ namespace CSVS.GodMode.Editor
             modelInstance.transform.localPosition = Vector3.zero;
             modelInstance.transform.localRotation = Quaternion.identity;
 
-            // Grounding Alignment: compute actual lowest mesh bound so soles rest cleanly at root y = 0
+            // Grounding Alignment: compute actual lowest world-space AABB corner across all SkinnedMeshRenderers
+            // (handles Blender -90 deg X child rotation cleanly so shoe soles sit at y = 0.005m)
             float minY = float.MaxValue;
             foreach (var smr in modelInstance.GetComponentsInChildren<SkinnedMeshRenderer>(true))
             {
                 if (smr.sharedMesh == null) continue;
                 Bounds b = smr.sharedMesh.bounds;
-                Vector3 worldMin = smr.transform.TransformPoint(b.center - new Vector3(0f, b.extents.y, 0f));
-                if (worldMin.y < minY) minY = worldMin.y;
+                for (int cx = -1; cx <= 1; cx += 2)
+                for (int cy = -1; cy <= 1; cy += 2)
+                for (int cz = -1; cz <= 1; cz += 2)
+                {
+                    Vector3 corner = b.center + Vector3.Scale(b.extents, new Vector3(cx, cy, cz));
+                    Vector3 wCorner = smr.transform.TransformPoint(corner);
+                    if (wCorner.y < minY) minY = wCorner.y;
+                }
             }
             if (minY < float.MaxValue && Mathf.Abs(minY) > 0.002f && Mathf.Abs(minY) < 0.5f)
             {
-                modelInstance.transform.localPosition = new Vector3(0f, -minY, 0f);
-                Debug.Log($"[PrefabBuilder] {prefabName} visual grounding offset applied: y = {-minY:F4}m (raw minY={minY:F4}m)");
+                modelInstance.transform.localPosition = new Vector3(0f, -minY + 0.005f, 0f);
+                Debug.Log($"[PrefabBuilder] {prefabName} 8-corner visual grounding offset applied: y = {-minY + 0.005f:F4}m (raw minY={minY:F4}m)");
             }
 
             // Configure Animator
@@ -702,6 +709,10 @@ namespace CSVS.GodMode.Editor
             root.AddComponent<GravityReceiver>();
             root.AddComponent<CharacterPersonalSpace>();
             root.AddComponent<CharacterAnimationController>();
+            root.AddComponent<FacialExpressionController>();
+            root.AddComponent<PoseDrivenMuscleController>();
+            root.AddComponent<HumanoidRagdollController>();
+            root.AddComponent<SecondarySpringBone>();
             var ai = root.AddComponent<CharacterAIController>();
             ai.SetCharacterID(charID);
 

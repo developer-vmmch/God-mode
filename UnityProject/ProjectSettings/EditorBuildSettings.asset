@@ -9,6 +9,12 @@ EditorBuildSettings:
     path: Assets/Scenes/Karaikadu_VisualSlice.unity
     guid: 25aa29708c333a2408cfe8f194d2a167
   - enabled: 1
+    path: Assets/Scenes/HumanSimulationLab.unity
+    guid: d462d407ae0ebfd4dbb2703b03845b3e
+  - enabled: 1
+    path: Assets/Scenes/PhysicsInteractionLab.unity
+    guid: 2c4e3657a480db04a80534e1b6b491de
+  - enabled: 1
     path: Assets/Scenes/Phase04_PlayableTest.unity
     guid: 86addcc4b02fad04f99d5fd7cbe9ff28
   m_configObjects: {}

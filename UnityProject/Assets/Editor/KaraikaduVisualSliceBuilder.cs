@@ -264,6 +264,8 @@ namespace CSVS.GodMode.Editor
             EditorBuildSettings.scenes = new[]
             {
                 new EditorBuildSettingsScene("Assets/Scenes/Karaikadu_VisualSlice.unity", true),
+                new EditorBuildSettingsScene("Assets/Scenes/HumanSimulationLab.unity", true),
+                new EditorBuildSettingsScene("Assets/Scenes/PhysicsInteractionLab.unity", true),
                 new EditorBuildSettingsScene("Assets/Scenes/Phase04_PlayableTest.unity", true),
             };
             Debug.Log($"[Phase 05B.3] Created Realistic Karaikadu Commercial Street -> {ScenePath}");

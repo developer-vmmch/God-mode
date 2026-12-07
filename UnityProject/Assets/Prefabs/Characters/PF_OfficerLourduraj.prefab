@@ -46,6 +46,10 @@ GameObject:
   - component: {fileID: 6401376354413726844}
   - component: {fileID: 1971266918783570804}
   - component: {fileID: 5781362390600199011}
+  - component: {fileID: 679751921318306307}
+  - component: {fileID: 8999962605535557051}
+  - component: {fileID: 3465795306099918669}
+  - component: {fileID: 3078163822542716528}
   - component: {fileID: 7620473643027764110}
   - component: {fileID: 5503862542799033102}
   m_Layer: 0
@@ -197,12 +201,73 @@ MonoBehaviour:
   locomotionDampTime: 0.08
   enableFootIK: 1
   footRayDistance: 0.45
-  footSoleOffset: 0.075
+  footSoleOffset: 0.092
   ikBlendSpeed: 10
   pelvisOffsetSpeed: 8
+  balanceLeanDegrees: 4.5
   groundLayers:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!114 &679751921318306307
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3601196223482133578}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9abf61931143c1a4b8524d61c6e61dbc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  autoBlink: 1
+  minBlinkInterval: 2.8
+  maxBlinkInterval: 5.4
+  expressionBlendSpeed: 8
+--- !u!114 &8999962605535557051
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3601196223482133578}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca88f5173e771394ba7af90ef3a80152, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  flexBlendSpeed: 6
+--- !u!114 &3465795306099918669
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3601196223482133578}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66104f21e2de069468142a07675085f4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  totalBodyMass: 75
+  recoveryGroundOffset: 0.05
+--- !u!114 &3078163822542716528
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3601196223482133578}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 833267918a8dfe84a95ee55720f97eb3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  targetBone: {fileID: 0}
+  stiffness: 18
+  damping: 6
+  maxAngleDeg: 14
+  maxCullDistance: 28
 --- !u!114 &7620473643027764110
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -252,7 +317,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 995e9eda15cb72e49852bf1fe5131a7e, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.10924758
+      value: 0.008277071
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 995e9eda15cb72e49852bf1fe5131a7e, type: 3}
       propertyPath: m_LocalPosition.z

@@ -5,6 +5,18 @@ All notable changes to this project are documented in this file in chronological
 
 ---
 
+## [V0.6.0-Phase06A-H] — 2026-12-07 (Facial Blendshapes, Biomechanics, Ragdoll, Props/Labs & Windows_Phase06)
+
+### Added & Fixed
+- **Grounding & Foot IK (`CharacterModelImporter.cs`, `CharacterAnimationController.cs`):** Replaced naive bounds offset with 8-corner world-space AABB `minY` grounding during prefab build, and configured `footSoleOffset = 0.092f` + `OnAnimatorIK` balance lean.
+- **MPFB Facial Rig & 14 Blendshapes (`Tools/Blender/add_mpfb_facial_rig_and_blendshapes.py`):** Cleared macro shape keys, pruned `HelperGeometry` and `Delete.*` masked vertices in `bmesh`, and generated 14 shape keys (`Basis`, `Blink_L`, `Blink_R`, `Smile`, `Frown`, `Anger`, `Surprise`, `Concern`, `Pain`, `JawOpen`, `Viseme_AA`, `Viseme_EE`, `Viseme_OO`, `Muscle_Flex`) on `OfficerLourduraj.fbx` (7,840 body verts), `StrengthHeroRaj.fbx` (5,020 body verts), and `WaterGirl.fbx` (9,190 body verts).
+- **Facial Animation, Muscle Tension & Secondary Spring (`FacialExpressionController.cs`, `PoseDrivenMuscleController.cs`, `SecondarySpringBone.cs`):** Added runtime expression blending, natural blinking, `OnAnimatorIK` look-at, viseme sequencing, pose-driven `Muscle_Flex`, and damped spring bones.
+- **11-Segment Ragdoll & Environmental Physics (`HumanoidRagdollController.cs`, `SurfacePhysicalMaterial.cs`, `InteractivePhysicsProp.cs`):** Implemented articulated ragdoll activation/recovery and calibrated surface/prop physics.
+- **Simulation Labs & Hotkey Switching (`HumanSimulationLab.unity`, `PhysicsInteractionLab.unity`, `Phase06LabInspectorHUD.cs`, `Phase05GameplayHUD.cs`):** Built interactive inspection scenes accessible via `F5`/`F6`/`F7`.
+- **Verification & Build (`Phase06ComprehensiveTests.cs`, `PowerUnknownWindowsBuilder.cs`):** **`101 / 101`** automated tests passing (`77/77` EditMode, `24/24` PlayMode); `Builds/Windows_Phase06/PowerUnknown.exe` (`SHA256: 6BC6B635407D73E61F0B7480903C79A899E18C73FD6D10CE41ED58FB275A03D7AB`) measured **`59.8 Avg FPS`**, **`16.77 ms P99`**, `0` errors over 60s at `1280x720` on Intel UHD Graphics 630. Visual acceptance **PENDING FOUNDER REVIEW**.
+
+---
+
 ## [V0.5.0-Phase05B.3] — 2026-12-07 (CC0 PBR Textures, Varied Architecture, Living Street & URP Polish)
 
 ### Added & Fixed

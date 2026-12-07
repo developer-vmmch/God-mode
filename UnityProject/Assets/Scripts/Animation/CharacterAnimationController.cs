@@ -14,12 +14,13 @@ namespace CSVS.GodMode.Animation
         [SerializeField] private PlayableCharacterID characterID;
         [SerializeField] private float locomotionDampTime = 0.08f;
 
-        [Header("Foot IK Grounding")]
+        [Header("Foot IK Grounding & Biomechanics")]
         [SerializeField] private bool enableFootIK = true;
         [SerializeField] private float footRayDistance = 0.45f;
-        [SerializeField] private float footSoleOffset = 0.075f;
+        [SerializeField] private float footSoleOffset = 0.092f;
         [SerializeField] private float ikBlendSpeed = 10f;
         [SerializeField] private float pelvisOffsetSpeed = 8f;
+        [SerializeField] private float balanceLeanDegrees = 4.5f;
         [SerializeField] private LayerMask groundLayers = ~0;
 
         private Animator _animator;
@@ -135,6 +136,15 @@ namespace CSVS.GodMode.Animation
             Vector3 bodyPos = _animator.bodyPosition;
             bodyPos.y += _lastPelvisOffsetY;
             _animator.bodyPosition = bodyPos;
+
+            // Center-of-mass balance approximation: subtle forward lean on sprint/accel & lateral lean on turns
+            if (_playerController != null)
+            {
+                float speedRatio = Mathf.Clamp01(_playerController.CurrentSpeed / Mathf.Max(0.1f, _playerController.MaxSprintSpeed));
+                float turnInput = _animator.GetFloat(HashTurnAngle);
+                Quaternion balanceTilt = Quaternion.Euler(speedRatio * balanceLeanDegrees, 0f, -turnInput * balanceLeanDegrees * 0.7f);
+                _animator.bodyRotation = _animator.bodyRotation * balanceTilt;
+            }
         }
 
         private float SolveFootIK(AvatarIKGoal footGoal)

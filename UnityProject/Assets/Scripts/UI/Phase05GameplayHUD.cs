@@ -264,6 +264,12 @@ namespace CSVS.GodMode.UI
                 showFPS = !showFPS;
                 if (_fpsText != null) _fpsText.gameObject.SetActive(showFPS);
             }
+            if (Input.GetKeyDown(KeyCode.F5))
+                UnityEngine.SceneManagement.SceneManager.LoadScene("Karaikadu_VisualSlice");
+            else if (Input.GetKeyDown(KeyCode.F6))
+                UnityEngine.SceneManagement.SceneManager.LoadScene("HumanSimulationLab");
+            else if (Input.GetKeyDown(KeyCode.F7))
+                UnityEngine.SceneManagement.SceneManager.LoadScene("PhysicsInteractionLab");
 
             UpdateFPS();
             RefreshHUD();

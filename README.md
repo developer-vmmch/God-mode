@@ -220,8 +220,8 @@ CSVS-GodMode/
 - [x] **v0.2.0 Karaikal GIS Integration:** Real OpenStreetMap coordinate bounds, Arasalar River delta, coastal beach boundary, South Indian color schemes.
 - [x] **v0.2.2 Living City & Vehicles:** Auto-rickshaw handling, basic NPC pedestrians, police response escalation, minimap radar.
 - [x] **v0.3.0 Blender 4.5 Asset Pipeline:** Automated Python 3D model generation, armored hero mesh, vertical slice integration, Git LFS repository backup.
-- [ ] **v0.4.0 Dynamic Combat & Soundscape:** Authentic Tamil street ambience, localized voice acting, enhanced Voronoi building fracture, advanced AI behavior trees.
-- [ ] **v0.5.0 Story Campaign & Missions:** Faction missions across Karaikal Port, Temple defense, high-speed highway chases.
+- [x] **v0.4.0–v0.6.0 Phase 05–06A–H Human Simulation, Facial Blendshapes, Ragdoll & Karaikadu Vertical Slice:** MPFB 2.0.18 heroes (`Officer Lourduraj`, `Strength Hero Raj`, `Water Girl`) with 14 blendshapes, `FacialExpressionController`, 11-segment `HumanoidRagdollController`, `HumanSimulationLab.unity`, `PhysicsInteractionLab.unity`, `101/101` passing tests, and `Builds/Windows_Phase06/PowerUnknown.exe` (`59.8 Avg FPS` @ `1280x720`).
+- [ ] **v0.7.0+ Story Campaign & Missions:** Faction missions across Karaikal Port, Temple defense, high-speed highway chases.
 - [ ] **v1.0.0 Commercial Release:** Full optimization, multi-platform builds (Windows, WebGL, Linux), HDR lighting, full controller support.
 
 ---
