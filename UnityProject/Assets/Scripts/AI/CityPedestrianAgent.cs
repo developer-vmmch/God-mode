@@ -21,6 +21,27 @@ namespace CSVS.GodMode.AI
         private int _wpIndex = 0;
         private float _fleeTimer = 0f;
         private Vector3 _fleeDir = Vector3.forward;
+        private Transform _legL, _legR, _armL, _armR;
+        private float _walkPhase = 0f;
+
+        private void Awake()
+        {
+            _legL = transform.Find("Leg_L");
+            _legR = transform.Find("Leg_R");
+            _armL = transform.Find("Arm_L");
+            _armR = transform.Find("Arm_R");
+        }
+
+        private void AnimateLimbs(float speedRatio)
+        {
+            if (_legL == null || _legR == null) return;
+            _walkPhase += Time.deltaTime * (4.5f + speedRatio * 4.5f);
+            float swing = Mathf.Sin(_walkPhase) * 28f * Mathf.Clamp01(speedRatio);
+            _legL.localRotation = Quaternion.Euler(swing, 0f, 0f);
+            _legR.localRotation = Quaternion.Euler(-swing, 0f, 0f);
+            if (_armL != null) _armL.localRotation = Quaternion.Euler(-swing * 0.75f, 0f, 0f);
+            if (_armR != null) _armR.localRotation = Quaternion.Euler(swing * 0.75f, 0f, 0f);
+        }
 
         public void SetSidewalkRoute(List<Vector3> waypoints)
         {
@@ -49,11 +70,12 @@ namespace CSVS.GodMode.AI
                 _fleeTimer -= Time.deltaTime;
                 transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(_fleeDir), Time.deltaTime * 8f);
                 transform.position += _fleeDir * (fleeSpeed * Time.deltaTime);
+                AnimateLimbs(1.5f);
                 if (_fleeTimer <= 0f) CurrentState = PedestrianState.Walking;
                 return;
             }
 
-            if (_waypoints.Count == 0) { CurrentState = PedestrianState.Idle; return; }
+            if (_waypoints.Count == 0) { CurrentState = PedestrianState.Idle; AnimateLimbs(0f); return; }
 
             // Obstacle & personal-space avoidance check
             if (Physics.SphereCast(transform.position + Vector3.up * 0.9f, 0.3f, transform.forward, out RaycastHit hit, personalSpaceRadius, ~0, QueryTriggerInteraction.Ignore))
@@ -63,6 +85,7 @@ namespace CSVS.GodMode.AI
                     CurrentState = PedestrianState.Avoiding;
                     transform.Rotate(Vector3.up, 75f * Time.deltaTime);
                     transform.position += transform.forward * (walkSpeed * 0.4f * Time.deltaTime);
+                    AnimateLimbs(0.4f);
                     return;
                 }
             }
@@ -82,6 +105,7 @@ namespace CSVS.GodMode.AI
                 Quaternion look = Quaternion.LookRotation(toTarget.normalized);
                 transform.rotation = Quaternion.Slerp(transform.rotation, look, Time.deltaTime * 6f);
                 transform.position += transform.forward * (walkSpeed * Time.deltaTime);
+                AnimateLimbs(1.0f);
             }
         }
     }

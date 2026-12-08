@@ -23,15 +23,21 @@ namespace CSVS.GodMode.World
         [SerializeField] private string buildingName = "Karaikadu Service";
         [SerializeField] private BuildingServiceType serviceType = BuildingServiceType.ShopSupply;
         [SerializeField] private float interactionRadius = 4.5f;
+        [SerializeField] private bool hasInterior = false;
+        [SerializeField] private Vector3 destinationWorldPos;
 
         public string BuildingName => buildingName;
         public BuildingServiceType ServiceType => serviceType;
+        public bool HasInterior => hasInterior;
         public int InteractionCount { get; private set; }
+        public bool IsPlayerInside { get; private set; }
 
-        public void Configure(string bName, BuildingServiceType type)
+        public void Configure(string bName, BuildingServiceType type, bool interiorPortal = false, Vector3 teleportTarget = default)
         {
             buildingName = bName;
             serviceType = type;
+            hasInterior = interiorPortal;
+            destinationWorldPos = teleportTarget;
         }
 
         private void Update()
@@ -52,6 +58,14 @@ namespace CSVS.GodMode.World
                 if (pc != null && pc.CharacterID == activeId &&
                     Vector3.Distance(pc.transform.position, transform.position) <= interactionRadius)
                 {
+                    if (hasInterior)
+                    {
+                        var cc = pc.GetComponent<CharacterController>();
+                        if (cc != null) cc.enabled = false;
+                        pc.transform.position = destinationWorldPos;
+                        if (cc != null) cc.enabled = true;
+                        IsPlayerInside = !IsPlayerInside;
+                    }
                     return ExecuteService(activeId);
                 }
             }

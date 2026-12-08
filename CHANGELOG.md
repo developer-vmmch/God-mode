@@ -5,6 +5,15 @@ All notable changes to this project are documented in this file in chronological
 
 ---
 
+## [V0.8.1-Phase08.1] — 2026-12-08 (Visual QA, Articulated NPCs, Blender Traffic, 5 Accessible Interiors, Visible Rain & 131/131 Tests)
+
+### Added & Fixed
+- **Living City & Interiors (`KaraikaduVisualSliceBuilder.cs`, `CityPedestrianAgent.cs`, `InteractiveBuildingPortal.cs`):** Replaced primitive capsule NPCs with 7-part articulated walking humanoids, replaced cube traffic with Blender prefabs (`PF_Karaikadu_AutoRickshaw`, `PF_Karaikadu_Hatchback`, `PF_Karaikadu_Motorcycle`), and built 5 furnished accessible interiors (`PoliceHQ_Interior`, `KaraikaduShop_Interior`, `TeaShop_Interior`, `SafeHouse_Interior`, `VMM112_Garage_Interior`) with `E`-key entry/exit doors.
+- **River Channel, Night Lighting & Visible Rain (`KaraikaduVisualSliceBuilder.cs`, `KaraikaduDayNightWeather.cs`):** Trimmed `Karaikadu_500m_Ground` north of `Z = -198m` to expose `ArasalarRiver_Channel` cleanly beneath `Arasalar_CentralBridge`, added URP `Karaikadu_RainParticles` for `CoastalShower`, and tuned night ambient lighting.
+- **Verification & Build (`Phase081ComprehensiveTests.cs`, `PowerUnknownWindowsBuilder.cs`):** **`131 / 131`** tests passing (`77/77` EditMode, `54/54` PlayMode), captured runtime screenshots (`Screenshots/Phase08_1/`), delivered `Builds/Windows_Phase08_1/PowerUnknown.exe` (`SHA256_MANIFEST.txt`, `NormalLaunchAlive=True`), and measured **`59.8 / 59.9 / 59.9 Avg FPS`** over 3× 120s runs. Visual acceptance **PENDING FOUNDER REVIEW**.
+
+---
+
 ## [V0.8.0-Phase07.2R-Phase08A-08L] — 2026-12-08 (World Rendering Recovery, URP Ocean & Beach, Circular Minimap, Offline NPC AI, Interactive Buildings & Day-Night Weather)
 
 ### Added & Fixed

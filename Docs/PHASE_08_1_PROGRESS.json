@@ -1,0 +1,10 @@
+{
+  "phase": "08.1",
+  "title": "Visual QA, Sea/Coastline & Map Verification, Living City, Interiors, Weather & Windows Delivery",
+  "status": "COMPLETED",
+  "founderVisualAcceptance": "PENDING FOUNDER REVIEW",
+  "testsPassed": 131,
+  "testsTotal": 131,
+  "buildPath": "Builds/Windows_Phase08_1/PowerUnknown.exe",
+  "backupPath": "Builds/Backup_Phase08/PowerUnknown.exe"
+}

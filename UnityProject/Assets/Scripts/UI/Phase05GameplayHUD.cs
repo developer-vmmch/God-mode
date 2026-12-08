@@ -88,7 +88,7 @@ namespace CSVS.GodMode.UI
                     StartCoroutine(RunPhase061BenchmarkRoutine());
                     break;
                 }
-                if (arg == "-phase062-bench" || arg == "-phase05cg-bench" || arg == "-phase07-bench" || arg == "-phase071-bench" || arg == "-phase072-bench")
+                if (arg == "-phase062-bench" || arg == "-phase05cg-bench" || arg == "-phase07-bench" || arg == "-phase071-bench" || arg == "-phase072-bench" || arg == "-phase081-bench")
                 {
                     StartCoroutine(RunPhase062BenchmarkRoutine());
                     break;

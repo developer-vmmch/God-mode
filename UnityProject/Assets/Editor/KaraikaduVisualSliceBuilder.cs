@@ -554,12 +554,12 @@ namespace CSVS.GodMode.Editor
             Material pedMat     = GetOrCreateMat("M_Slice_Pedestrian", new Color(0.28f, 0.48f, 0.66f), 0.25f);
             Material trafficMat = GetOrCreateMat("M_Slice_Traffic", new Color(0.86f, 0.72f, 0.16f), 0.55f, 0.2f);
 
-            // 1. 500m x 500m City Ground (trimmed at X=+245m so green terrain never enters beach/sea)
+            // 1. 500m x 500m City Ground (trimmed at X=+245m & Z>=-198m so green terrain never covers Arasalar River Z=-220m or Sea X>+245m)
             var baseGround = GameObject.CreatePrimitive(PrimitiveType.Cube);
             baseGround.name = "Karaikadu_500m_Ground";
             baseGround.transform.SetParent(parent);
-            baseGround.transform.position = new Vector3(-2.5f, -0.35f, 0f);
-            baseGround.transform.localScale = new Vector3(495f, 0.5f, 500f);
+            baseGround.transform.position = new Vector3(-2.5f, -0.35f, 26f);
+            baseGround.transform.localScale = new Vector3(495f, 0.5f, 448f);
             baseGround.GetComponent<Renderer>().sharedMaterial = grassMat;
 
             var crossRoad = GameObject.CreatePrimitive(PrimitiveType.Cube);
@@ -772,6 +772,77 @@ namespace CSVS.GodMode.Editor
             CreatePortal(portalsRoot.transform, "Portal_CoreChargingBay", new Vector3(-20f, 0.2f, 30f), "Core Charging Bay", BuildingServiceType.CoreChargingStation);
             CreatePortal(portalsRoot.transform, "Portal_PoliceHQ", new Vector3(-120f, 0.2f, 22f), "Police HQ", BuildingServiceType.PoliceHQBriefing);
             CreatePortal(portalsRoot.transform, "Portal_MunicipalHospital", new Vector3(140f, 0.2f, -150f), "Municipal Hospital", BuildingServiceType.HospitalHeal);
+
+            // Stage F: 5 Accessible Furnished Building Interiors (Police HQ, Convenience Shop, Tea Shop, Safe House, VMM-112 Garage)
+            var interiorsRoot = new GameObject("Karaikadu_Phase08_BuildingInteriors");
+            interiorsRoot.transform.SetParent(parent);
+            Material wallMat = GetOrCreateMat("M_Slice_InteriorWall", new Color(0.86f, 0.84f, 0.78f), 0.15f);
+            Material floorMat = GetOrCreateMat("M_Slice_InteriorFloor", new Color(0.32f, 0.30f, 0.28f), 0.35f);
+            Material furnMat = GetOrCreateMat("M_Slice_InteriorFurniture", new Color(0.45f, 0.28f, 0.16f), 0.25f);
+
+            BuildAccessibleInterior(interiorsRoot.transform, portalsRoot.transform, "PoliceHQ_Interior", new Vector3(-120f, 0.2f, 18f), new Vector3(-120f, -40f, -900f), BuildingServiceType.PoliceHQBriefing, wallMat, floorMat, furnMat);
+            BuildAccessibleInterior(interiorsRoot.transform, portalsRoot.transform, "KaraikaduShop_Interior", new Vector3(-14f, 0.2f, 0f), new Vector3(-60f, -40f, -900f), BuildingServiceType.ShopSupply, wallMat, floorMat, furnMat);
+            BuildAccessibleInterior(interiorsRoot.transform, portalsRoot.transform, "TeaShop_Interior", new Vector3(14f, 0.2f, -8f), new Vector3(0f, -40f, -900f), BuildingServiceType.ShopSupply, wallMat, floorMat, furnMat);
+            BuildAccessibleInterior(interiorsRoot.transform, portalsRoot.transform, "SafeHouse_Interior", new Vector3(125f, 0.2f, 20f), new Vector3(60f, -40f, -900f), BuildingServiceType.SafeHouseRest, wallMat, floorMat, furnMat);
+            BuildAccessibleInterior(interiorsRoot.transform, portalsRoot.transform, "VMM112_Garage_Interior", new Vector3(-14f, 0.2f, 22f), new Vector3(120f, -40f, -900f), BuildingServiceType.CoreChargingStation, wallMat, floorMat, furnMat);
+        }
+
+        private static void BuildAccessibleInterior(Transform interiorsParent, Transform portalsParent, string name, Vector3 streetDoorPos, Vector3 roomOrigin, BuildingServiceType service, Material wallMat, Material floorMat, Material furnMat)
+        {
+            var room = new GameObject(name);
+            room.transform.SetParent(interiorsParent);
+            room.transform.position = roomOrigin;
+
+            var floor = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            floor.transform.SetParent(room.transform, false);
+            floor.transform.localPosition = new Vector3(0f, -0.25f, 0f);
+            floor.transform.localScale = new Vector3(12f, 0.5f, 12f);
+            floor.GetComponent<Renderer>().sharedMaterial = floorMat;
+
+            var ceiling = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            ceiling.transform.SetParent(room.transform, false);
+            ceiling.transform.localPosition = new Vector3(0f, 3.8f, 0f);
+            ceiling.transform.localScale = new Vector3(12f, 0.3f, 12f);
+            ceiling.GetComponent<Renderer>().sharedMaterial = wallMat;
+
+            Vector3[] wallPos = { new Vector3(0f, 1.8f, 6f), new Vector3(0f, 1.8f, -6f), new Vector3(-6f, 1.8f, 0f), new Vector3(6f, 1.8f, 0f) };
+            Vector3[] wallScale = { new Vector3(12f, 3.6f, 0.3f), new Vector3(12f, 3.6f, 0.3f), new Vector3(0.3f, 3.6f, 12f), new Vector3(0.3f, 3.6f, 12f) };
+            for (int i = 0; i < 4; i++)
+            {
+                var w = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                w.transform.SetParent(room.transform, false);
+                w.transform.localPosition = wallPos[i];
+                w.transform.localScale = wallScale[i];
+                w.GetComponent<Renderer>().sharedMaterial = wallMat;
+            }
+
+            // Interior desk/counter furniture + point light
+            var counter = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            counter.name = name + "_Counter";
+            counter.transform.SetParent(room.transform, false);
+            counter.transform.localPosition = new Vector3(0f, 0.55f, 2.8f);
+            counter.transform.localScale = new Vector3(4.2f, 1.1f, 1.1f);
+            counter.GetComponent<Renderer>().sharedMaterial = furnMat;
+
+            var lightObj = new GameObject(name + "_Light");
+            lightObj.transform.SetParent(room.transform, false);
+            lightObj.transform.localPosition = new Vector3(0f, 3.2f, 0f);
+            var pt = lightObj.AddComponent<Light>();
+            pt.type = LightType.Point;
+            pt.range = 14f;
+            pt.intensity = 2.4f;
+            pt.color = new Color(1f, 0.94f, 0.84f);
+
+            // Street Entry Door -> Interior, and Interior Exit Door -> Street
+            var entry = new GameObject(name + "_EntryDoor");
+            entry.transform.SetParent(portalsParent);
+            entry.transform.position = streetDoorPos;
+            entry.AddComponent<InteractiveBuildingPortal>().Configure(name + " (Enter)", service, true, roomOrigin + new Vector3(0f, 0.1f, -3.5f));
+
+            var exit = new GameObject(name + "_ExitDoor");
+            exit.transform.SetParent(room.transform, false);
+            exit.transform.localPosition = new Vector3(0f, 0.2f, -4.8f);
+            exit.AddComponent<InteractiveBuildingPortal>().Configure(name + " (Exit)", service, true, streetDoorPos + new Vector3(0f, 0.1f, -1.8f));
         }
 
         private static void CreatePortal(Transform parent, string name, Vector3 pos, string bName, BuildingServiceType type)
@@ -858,27 +929,77 @@ namespace CSVS.GodMode.Editor
 
         private static void SpawnTrafficVehicle(Transform parent, string name, Vector3 pos, List<Vector3> route, bool ns, TrafficVehicleType type, Material mat)
         {
-            var go = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            go.name = name;
-            go.transform.SetParent(parent);
-            go.transform.position = pos;
-            go.transform.localScale = type == TrafficVehicleType.AutoRickshaw ? new Vector3(1.4f, 1.3f, 2.4f) : new Vector3(1.8f, 1.2f, 3.8f);
-            go.GetComponent<Renderer>().sharedMaterial = mat;
+            string prefabPath = type == TrafficVehicleType.AutoRickshaw
+                ? "Assets/Prefabs/Environment/PF_Karaikadu_AutoRickshaw.prefab"
+                : type == TrafficVehicleType.Motorcycle
+                    ? "Assets/Prefabs/Environment/PF_Karaikadu_Motorcycle.prefab"
+                    : "Assets/Prefabs/Environment/PF_Karaikadu_Hatchback.prefab";
+
+            GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath);
+            GameObject go;
+            if (prefab != null)
+            {
+                go = (GameObject)PrefabUtility.InstantiatePrefab(prefab, parent);
+                go.name = name;
+                go.transform.position = pos;
+                if (go.GetComponentInChildren<Collider>() == null)
+                {
+                    var bc = go.AddComponent<BoxCollider>();
+                    bc.size = type == TrafficVehicleType.AutoRickshaw ? new Vector3(1.4f, 1.4f, 2.4f) : new Vector3(1.8f, 1.3f, 3.8f);
+                    bc.center = new Vector3(0f, 0.7f, 0f);
+                }
+            }
+            else
+            {
+                go = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                go.name = name;
+                go.transform.SetParent(parent);
+                go.transform.position = pos;
+                go.transform.localScale = type == TrafficVehicleType.AutoRickshaw ? new Vector3(1.4f, 1.3f, 2.4f) : new Vector3(1.8f, 1.2f, 3.8f);
+                go.GetComponent<Renderer>().sharedMaterial = mat;
+            }
             var agent = go.AddComponent<CityTrafficAgent>();
             agent.SetRoute(route, ns, type);
         }
 
         private static void SpawnPedestrian(Transform parent, string name, Vector3 pos, List<Vector3> route, Material mat)
         {
-            var go = GameObject.CreatePrimitive(PrimitiveType.Capsule);
-            go.name = name;
+            var go = new GameObject(name);
             go.transform.SetParent(parent);
-            go.transform.position = pos;
-            go.GetComponent<Renderer>().sharedMaterial = mat;
+            go.transform.position = new Vector3(pos.x, 0.16f, pos.z);
+            var col = go.AddComponent<CapsuleCollider>();
+            col.center = new Vector3(0f, 0.85f, 0f);
+            col.radius = 0.28f;
+            col.height = 1.70f;
+
+            Material skinMat = GetOrCreateMat("M_Slice_NpcSkin", new Color(0.54f, 0.36f, 0.25f), 0.25f);
+            Material pantMat = GetOrCreateMat("M_Slice_NpcTrousers", new Color(0.16f, 0.19f, 0.26f), 0.18f);
+            Material hairMat = GetOrCreateMat("M_Slice_NpcHair", new Color(0.08f, 0.07f, 0.07f), 0.20f);
+
+            CreateNpcPart(go.transform, "Torso", PrimitiveType.Cube, new Vector3(0f, 1.12f, 0f), new Vector3(0.40f, 0.56f, 0.22f), mat);
+            CreateNpcPart(go.transform, "Head", PrimitiveType.Sphere, new Vector3(0f, 1.56f, 0f), new Vector3(0.22f, 0.24f, 0.22f), skinMat);
+            CreateNpcPart(go.transform, "Hair", PrimitiveType.Sphere, new Vector3(0f, 1.62f, -0.02f), new Vector3(0.23f, 0.16f, 0.23f), hairMat);
+            CreateNpcPart(go.transform, "Leg_L", PrimitiveType.Cube, new Vector3(-0.10f, 0.44f, 0f), new Vector3(0.14f, 0.78f, 0.16f), pantMat);
+            CreateNpcPart(go.transform, "Leg_R", PrimitiveType.Cube, new Vector3(0.10f, 0.44f, 0f), new Vector3(0.14f, 0.78f, 0.16f), pantMat);
+            CreateNpcPart(go.transform, "Arm_L", PrimitiveType.Cube, new Vector3(-0.27f, 1.12f, 0f), new Vector3(0.11f, 0.52f, 0.12f), skinMat);
+            CreateNpcPart(go.transform, "Arm_R", PrimitiveType.Cube, new Vector3(0.27f, 1.12f, 0f), new Vector3(0.11f, 0.52f, 0.12f), skinMat);
+
             var ped = go.AddComponent<CityPedestrianAgent>();
             ped.SetSidewalkRoute(route);
             var npcAi = go.AddComponent<OfflineNpcIntelligence>();
             npcAi.Role = NpcCivicRole.Commuter;
+        }
+
+        private static void CreateNpcPart(Transform parent, string name, PrimitiveType type, Vector3 localPos, Vector3 scale, Material mat)
+        {
+            var part = GameObject.CreatePrimitive(type);
+            part.name = name;
+            part.transform.SetParent(parent, false);
+            part.transform.localPosition = localPos;
+            part.transform.localScale = scale;
+            part.GetComponent<Renderer>().sharedMaterial = mat;
+            var c = part.GetComponent<Collider>();
+            if (c != null) Object.DestroyImmediate(c);
         }
     }
 }
