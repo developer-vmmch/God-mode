@@ -5,6 +5,18 @@ All notable changes to this project are documented in this file in chronological
 
 ---
 
+## [V0.8.0-Phase07.2R-Phase08A-08L] — 2026-12-08 (World Rendering Recovery, URP Ocean & Beach, Circular Minimap, Offline NPC AI, Interactive Buildings & Day-Night Weather)
+
+### Added & Fixed
+- **Phase 07.2R World & HUD Recovery (`KaraikaduOceanURP.shader`, `KaraikaduVisualSliceBuilder.cs`, `KaraikaduWorldMapUI.cs`, `OpenWorldSaveSystem.cs`, `KaraikaduTutorialManager.cs`):**
+  - Expanded Karaikal OSM extract (`1.73 MB`, `5,614` nodes, `3` coastline ways, `643` road polylines, `238` buildings); trimmed green terrain west of the beach (`X <= +245m`); raised `Camera.main.farClipPlane` to `1800f`; added sandy beach + `KaraikaduOceanURP` animated ocean + `WaterVolume` physics + Arasalar River-to-ocean mouth.
+  - Baked real OSM roads/buildings onto map textures, genuinely clipped circular minimap, removed duplicate bottom-left Health/Energy bars to eliminate HUD overlap, added safe-spawn recovery for out-of-bounds saves, and auto-pointed Tutorial Step 2 to `Karaikadu_Bench_1`.
+- **Phase 08A–08L Living City & Delivery (`OfflineNpcIntelligence.cs`, `InteractiveBuildingPortal.cs`, `KaraikaduDayNightWeather.cs`, `Phase08ComprehensiveTests.cs`):**
+  - Added 100% offline rule-based NPC intelligence, interactive building portals (`HospitalHeal`, `CoreChargingStation`, `PoliceHQBriefing`, `ShopSupply`), and 24-hour tropical day-night + weather cycle (`F11`).
+  - **`130 / 130`** tests passing (`77 / 77` EditMode, `53 / 53` PlayMode); delivered `Builds/Windows_Phase07_2_Recovery/PowerUnknown.exe` and `Builds/Windows_Phase08/PowerUnknown.exe` (`SHA256_MANIFEST.txt`, normal launch verified). Visual acceptance **PENDING FOUNDER REVIEW**.
+
+---
+
 ## [V0.7.2-Phase07.2A-07.2J] — 2026-12-08 (Real Karaikal OSM Import, UTM Zone 44N Projection, Street-Level GPS & Save Migration)
 
 ### Added & Fixed

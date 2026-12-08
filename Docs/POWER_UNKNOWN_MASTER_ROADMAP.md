@@ -51,10 +51,10 @@ PHASE 07: 500m × 500m Open-World Karaikadu, Chunk Streaming, Modular Districts,
 PHASE 07.1: Real Karaikal-Inspired 2km × 2km Open World, Offline GIS, 3-Theme World Map, Circular Minimap & A* GPS (07.1A–07.1J IMPLEMENTED — PENDING FOUNDER VISUAL REVIEW)
    │
    ▼
-PHASE 07.2: Real Karaikal OSM Import, UTM Zone 44N Projection, Street-Level GPS & Save Migration (07.2A–07.2J IMPLEMENTED — PENDING FOUNDER VISUAL REVIEW)
+PHASE 07.2: Real Karaikal OSM Import, UTM Zone 44N Projection, Street-Level GPS & Save Migration (07.2A–07.2J & 07.2R RECOVERY IMPLEMENTED — PENDING FOUNDER VISUAL REVIEW)
    │
    ▼
-PHASE 08: Karaikadu World Design, Fictional Districts & Layout
+PHASE 08: Karaikadu Living City, Offline NPC Intelligence, Interactive Portals & Weather (08A–08L IMPLEMENTED — PENDING FOUNDER VISUAL REVIEW)
    │
    ▼
 PHASE 09: Modular Architectural Kits & Environmental Dressing

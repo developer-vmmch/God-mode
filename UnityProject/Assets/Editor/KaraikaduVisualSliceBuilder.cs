@@ -15,6 +15,7 @@ using CSVS.GodMode.AI;
 using CSVS.GodMode.Audio;
 using CSVS.GodMode.Characters;
 using CSVS.GodMode.Core;
+using CSVS.GodMode.Environment;
 using CSVS.GodMode.Player;
 using CSVS.GodMode.UI;
 using CSVS.GodMode.World;
@@ -259,10 +260,12 @@ namespace CSVS.GodMode.Editor
             managers.AddComponent<KaraikaduMapData>();
             managers.AddComponent<WorldNavigationService>();
             managers.AddComponent<KaraikaduWorldMapUI>();
+            managers.AddComponent<KaraikaduDayNightWeather>();
 
             IntegratePhase062GameplayAndSkyline(worldRoot);
             IntegratePhase07OpenWorldCity(worldRoot);
             IntegratePhase071GeographyAndRoadNetwork(worldRoot.transform, matAsphalt);
+            IntegratePhase08LivingCityAndPortals(worldRoot.transform);
             chunkStreamer.RefreshChunkRegistry();
 
             Vector3[] spawns = {
@@ -760,6 +763,26 @@ namespace CSVS.GodMode.Editor
             }
         }
 
+        private static void IntegratePhase08LivingCityAndPortals(Transform parent)
+        {
+            var portalsRoot = new GameObject("Karaikadu_Phase08_InteractivePortals");
+            portalsRoot.transform.SetParent(parent);
+
+            CreatePortal(portalsRoot.transform, "Portal_KaraikaduShop", new Vector3(-16f, 0.2f, 0f), "Karaikadu Central Shop", BuildingServiceType.ShopSupply);
+            CreatePortal(portalsRoot.transform, "Portal_CoreChargingBay", new Vector3(-20f, 0.2f, 30f), "Core Charging Bay", BuildingServiceType.CoreChargingStation);
+            CreatePortal(portalsRoot.transform, "Portal_PoliceHQ", new Vector3(-120f, 0.2f, 22f), "Police HQ", BuildingServiceType.PoliceHQBriefing);
+            CreatePortal(portalsRoot.transform, "Portal_MunicipalHospital", new Vector3(140f, 0.2f, -150f), "Municipal Hospital", BuildingServiceType.HospitalHeal);
+        }
+
+        private static void CreatePortal(Transform parent, string name, Vector3 pos, string bName, BuildingServiceType type)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(parent);
+            go.transform.position = pos;
+            var portal = go.AddComponent<InteractiveBuildingPortal>();
+            portal.Configure(bName, type);
+        }
+
         private static GameObject CreateSubdividedWaterPlane(string name, Transform parent, Vector3 pos, float width, float depth, int divs, Material mat)
         {
             var go = new GameObject(name);
@@ -854,6 +877,8 @@ namespace CSVS.GodMode.Editor
             go.GetComponent<Renderer>().sharedMaterial = mat;
             var ped = go.AddComponent<CityPedestrianAgent>();
             ped.SetSidewalkRoute(route);
+            var npcAi = go.AddComponent<OfflineNpcIntelligence>();
+            npcAi.Role = NpcCivicRole.Commuter;
         }
     }
 }
