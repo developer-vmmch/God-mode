@@ -45,7 +45,7 @@ PHASE 05: Main Character High-Fidelity 3D Model & Topology
 PHASE 06 / 06.2: Integrated Karaikadu Gameplay, Main Menu, Tutorial, Opponents, Physics & Graphics (06.2A–06.2H IMPLEMENTED — PENDING FOUNDER VISUAL REVIEW)
    │
    ▼
-PHASE 07: Professional Third-Person Camera & Targeting System
+PHASE 07: 500m × 500m Open-World Karaikadu, Chunk Streaming, Modular Districts, Traffic & Pedestrians (07A–07J IMPLEMENTED — PENDING FOUNDER VISUAL REVIEW)
    │
    ▼
 PHASE 08: Karaikadu World Design, Fictional Districts & Layout

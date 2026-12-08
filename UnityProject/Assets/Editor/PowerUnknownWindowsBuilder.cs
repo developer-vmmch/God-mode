@@ -115,6 +115,21 @@ namespace CSVS.GodMode.Editor
             });
         }
 
+        [MenuItem("Power Unknown/Phase 07/Build Phase 07 Windows")]
+        public static void BuildPhase07Windows()
+        {
+            BuildToDirectory(@"D:\Development\CSVS-GodMode\Builds\Windows_Phase07", new[]
+            {
+                "Assets/Scenes/MainMenu.unity",
+                "Assets/Scenes/Karaikadu_VisualSlice.unity",
+                "Assets/Scenes/CharacterFaceLab.unity",
+                "Assets/Scenes/HumanSimulationLab.unity",
+                "Assets/Scenes/PhysicsInteractionLab.unity",
+                "Assets/Scenes/CombatControlsLab.unity",
+                "Assets/Scenes/Phase04_PlayableTest.unity"
+            });
+        }
+
         private static void BuildToDirectory(string outputDirectory, string[] customScenes = null)
         {
             string executablePath = Path.Combine(outputDirectory, "PowerUnknown.exe");

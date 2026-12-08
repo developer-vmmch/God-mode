@@ -11,10 +11,13 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using System.IO;
 using System.Collections.Generic;
+using CSVS.GodMode.AI;
+using CSVS.GodMode.Audio;
 using CSVS.GodMode.Characters;
 using CSVS.GodMode.Core;
 using CSVS.GodMode.Player;
 using CSVS.GodMode.UI;
+using CSVS.GodMode.World;
 
 namespace CSVS.GodMode.Editor
 {
@@ -247,9 +250,14 @@ namespace CSVS.GodMode.Editor
             managers.AddComponent<Phase05GameplayHUD>();
             managers.AddComponent<KaraikaduTutorialManager>();
             managers.AddComponent<KevinAISystem>();
-            managers.AddComponent<CSVS.GodMode.Audio.ProceduralGameAudio>();
+            managers.AddComponent<ProceduralGameAudio>();
+            managers.AddComponent<EnvironmentalAmbienceAudio>();
+            managers.AddComponent<TrafficSignalController>();
+            var chunkStreamer = managers.AddComponent<WorldChunkStreamer>();
 
             IntegratePhase062GameplayAndSkyline(worldRoot);
+            IntegratePhase07OpenWorldCity(worldRoot);
+            chunkStreamer.RefreshChunkRegistry();
 
             Vector3[] spawns = {
                 new Vector3( 0.0f, 0f, -1.5f),
@@ -527,6 +535,145 @@ namespace CSVS.GodMode.Editor
             }
             cruiser.AddComponent<Rigidbody>();
             cruiser.AddComponent<CSVS.GodMode.Vehicles.VMM112VehicleController>();
+        }
+
+        private static void IntegratePhase07OpenWorldCity(GameObject worldRoot)
+        {
+            Transform parent = worldRoot != null ? worldRoot.transform : null;
+            Material asphaltMat = AssetDatabase.LoadAssetAtPath<Material>(Path.Combine(EnvMats, "M_Slice_Asphalt.mat")) ?? GetOrCreateMat("M_Slice_Asphalt", new Color(0.24f, 0.25f, 0.27f), 0.14f);
+            Material grassMat   = AssetDatabase.LoadAssetAtPath<Material>(Path.Combine(EnvMats, "M_Slice_Grass.mat")) ?? GetOrCreateMat("M_Slice_Grass", new Color(0.32f, 0.42f, 0.24f), 0.10f);
+            Material pedMat     = GetOrCreateMat("M_Slice_Pedestrian", new Color(0.28f, 0.48f, 0.66f), 0.25f);
+            Material trafficMat = GetOrCreateMat("M_Slice_Traffic", new Color(0.86f, 0.72f, 0.16f), 0.55f, 0.2f);
+
+            // 1. 500m x 500m City Ground & Secondary East-West Cross-Street (kept strictly below Main Avenue y=0)
+            var baseGround = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            baseGround.name = "Karaikadu_500m_Ground";
+            baseGround.transform.SetParent(parent);
+            baseGround.transform.position = new Vector3(0f, -0.35f, 0f);
+            baseGround.transform.localScale = new Vector3(500f, 0.5f, 500f);
+            baseGround.GetComponent<Renderer>().sharedMaterial = grassMat;
+
+            var crossRoad = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            crossRoad.name = "Karaikadu_CrossRoad_EW";
+            crossRoad.transform.SetParent(parent);
+            crossRoad.transform.position = new Vector3(0f, -0.07f, 0f);
+            crossRoad.transform.localScale = new Vector3(460f, 0.10f, 12f);
+            crossRoad.GetComponent<Renderer>().sharedMaterial = asphaltMat;
+
+            // 2. Load Phase 07C Modular Blender District FBXs
+            GameObject hqFbx   = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Art/Models/Environment/Karaikadu_PoliceHQ.fbx");
+            GameObject villaFbx = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Art/Models/Environment/Karaikadu_ResidentialVilla.fbx");
+            GameObject aptFbx  = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Art/Models/Environment/Karaikadu_ApartmentBlock.fbx");
+            GameObject whFbx   = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Art/Models/Environment/Karaikadu_Warehouse.fbx");
+
+            // 3. Create 5 Surrounding Streamable World Chunks (500x500m coverage)
+            CreateDistrictChunk(parent, "Chunk_PoliceHQ", new Vector2Int(-1, 0), new Vector3(-120f, 0f, 0f), "Police Headquarters", ch =>
+            {
+                SpawnDistrictBuilding(hqFbx, ch, new Vector3(-120f, 0f, 22f), Quaternion.identity);
+                SpawnDistrictBuilding(aptFbx, ch, new Vector3(-155f, 0f, -24f), Quaternion.Euler(0f, 180f, 0f));
+            });
+
+            CreateDistrictChunk(parent, "Chunk_Residential", new Vector2Int(1, 0), new Vector3(125f, 0f, 0f), "Residential Quarter", ch =>
+            {
+                SpawnDistrictBuilding(villaFbx, ch, new Vector3(110f, 0f, 20f), Quaternion.identity);
+                SpawnDistrictBuilding(villaFbx, ch, new Vector3(140f, 0f, 20f), Quaternion.identity);
+                SpawnDistrictBuilding(aptFbx, ch, new Vector3(125f, 0f, -24f), Quaternion.Euler(0f, 180f, 0f));
+            });
+
+            CreateDistrictChunk(parent, "Chunk_Coastal", new Vector2Int(0, 1), new Vector3(0f, 0f, 150f), "Coastal Promenade", ch =>
+            {
+                var coastalRoad = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                coastalRoad.name = "Coastal_Boulevard";
+                coastalRoad.transform.SetParent(ch);
+                coastalRoad.transform.position = new Vector3(0f, -0.04f, 125f);
+                coastalRoad.transform.localScale = new Vector3(440f, 0.10f, 14f);
+                coastalRoad.GetComponent<Renderer>().sharedMaterial = asphaltMat;
+            });
+
+            CreateDistrictChunk(parent, "Chunk_PortIndustrial", new Vector2Int(-1, -1), new Vector3(-140f, 0f, -145f), "Port & Logistics", ch =>
+            {
+                SpawnDistrictBuilding(whFbx, ch, new Vector3(-135f, 0f, -140f), Quaternion.identity);
+                SpawnDistrictBuilding(whFbx, ch, new Vector3(-175f, 0f, -140f), Quaternion.identity);
+            });
+
+            CreateDistrictChunk(parent, "Chunk_ResearchCivic", new Vector2Int(1, -1), new Vector3(140f, 0f, -145f), "Research & Public Services", ch =>
+            {
+                SpawnDistrictBuilding(aptFbx, ch, new Vector3(135f, 0f, -140f), Quaternion.identity);
+                SpawnDistrictBuilding(villaFbx, ch, new Vector3(170f, 0f, -140f), Quaternion.identity);
+            });
+
+            // 4. Living City Indian Left-Hand Traffic Agents
+            var nsRoute = new List<Vector3> {
+                new Vector3(-3.2f, 0.55f, -55f),
+                new Vector3(-3.2f, 0.55f,  55f),
+                new Vector3( 3.2f, 0.55f,  55f),
+                new Vector3( 3.2f, 0.55f, -55f)
+            };
+            var ewRoute = new List<Vector3> {
+                new Vector3(-70f, 0.55f, -2.5f),
+                new Vector3( 70f, 0.55f, -2.5f),
+                new Vector3( 70f, 0.55f,  2.5f),
+                new Vector3(-70f, 0.55f,  2.5f)
+            };
+            SpawnTrafficVehicle(parent, "Traffic_AutoRickshaw_1", new Vector3(-3.5f, 0.70f, -38f), nsRoute, true, TrafficVehicleType.AutoRickshaw, trafficMat);
+            SpawnTrafficVehicle(parent, "Traffic_Car_2",          new Vector3( 3.5f, 0.70f,  38f), nsRoute, true, TrafficVehicleType.Car, trafficMat);
+            SpawnTrafficVehicle(parent, "Traffic_Delivery_3",     new Vector3(-35f, 0.70f, -2.5f), ewRoute, false, TrafficVehicleType.DeliveryVan, trafficMat);
+
+            // 5. Living Sidewalk Pedestrians
+            var westSidewalk = new List<Vector3> { new Vector3(-9.2f, 1.0f, -30f), new Vector3(-9.2f, 1.0f, 35f) };
+            var eastSidewalk = new List<Vector3> { new Vector3( 9.2f, 1.0f,  35f), new Vector3( 9.2f, 1.0f, -30f) };
+            for (int i = 0; i < 3; i++)
+            {
+                SpawnPedestrian(parent, $"Pedestrian_West_{i + 1}", new Vector3(-9.2f, 1.0f, -20f + i * 16f), westSidewalk, pedMat);
+                SpawnPedestrian(parent, $"Pedestrian_East_{i + 1}", new Vector3( 9.2f, 1.0f,  25f - i * 16f), eastSidewalk, pedMat);
+            }
+        }
+
+        private static void CreateDistrictChunk(Transform parent, string id, Vector2Int coord, Vector3 center, string districtName, System.Action<Transform> populate)
+        {
+            var go = new GameObject(id);
+            go.transform.SetParent(parent);
+            var ch = go.AddComponent<WorldChunk>();
+            ch.ChunkId = id;
+            ch.GridCoord = coord;
+            ch.CenterPosition = center;
+            ch.DistrictName = districtName;
+            populate?.Invoke(go.transform);
+        }
+
+        private static void SpawnDistrictBuilding(GameObject fbx, Transform parent, Vector3 pos, Quaternion rot)
+        {
+            if (fbx == null) return;
+            GameObject inst = (GameObject)PrefabUtility.InstantiatePrefab(fbx, parent);
+            inst.transform.position = pos;
+            inst.transform.rotation = rot;
+            foreach (var r in inst.GetComponentsInChildren<Renderer>(true))
+            {
+                if (r.GetComponent<Collider>() == null) r.gameObject.AddComponent<BoxCollider>();
+            }
+        }
+
+        private static void SpawnTrafficVehicle(Transform parent, string name, Vector3 pos, List<Vector3> route, bool ns, TrafficVehicleType type, Material mat)
+        {
+            var go = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            go.name = name;
+            go.transform.SetParent(parent);
+            go.transform.position = pos;
+            go.transform.localScale = type == TrafficVehicleType.AutoRickshaw ? new Vector3(1.4f, 1.3f, 2.4f) : new Vector3(1.8f, 1.2f, 3.8f);
+            go.GetComponent<Renderer>().sharedMaterial = mat;
+            var agent = go.AddComponent<CityTrafficAgent>();
+            agent.SetRoute(route, ns, type);
+        }
+
+        private static void SpawnPedestrian(Transform parent, string name, Vector3 pos, List<Vector3> route, Material mat)
+        {
+            var go = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+            go.name = name;
+            go.transform.SetParent(parent);
+            go.transform.position = pos;
+            go.GetComponent<Renderer>().sharedMaterial = mat;
+            var ped = go.AddComponent<CityPedestrianAgent>();
+            ped.SetSidewalkRoute(route);
         }
     }
 }

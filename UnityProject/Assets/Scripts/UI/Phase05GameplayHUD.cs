@@ -88,7 +88,7 @@ namespace CSVS.GodMode.UI
                     StartCoroutine(RunPhase061BenchmarkRoutine());
                     break;
                 }
-                if (arg == "-phase062-bench" || arg == "-phase05cg-bench")
+                if (arg == "-phase062-bench" || arg == "-phase05cg-bench" || arg == "-phase07-bench")
                 {
                     StartCoroutine(RunPhase062BenchmarkRoutine());
                     break;
@@ -446,6 +446,16 @@ namespace CSVS.GodMode.UI
             }
             if (GameInputManager.WasMapToggleTriggered)
                 _showMap = !_showMap;
+            if (Input.GetKeyDown(KeyCode.F9))
+            {
+                if (OpenWorldSaveSystem.SaveGame())
+                    KevinAISystem.Instance?.Notify("Game state saved.", "விளையாட்டு நிலை சேமிக்கப்பட்டது.");
+            }
+            if (Input.GetKeyDown(KeyCode.F10))
+            {
+                if (OpenWorldSaveSystem.LoadGame())
+                    KevinAISystem.Instance?.Notify("Saved game loaded.", "சேமித்த நிலை ஏற்றப்பட்டது.");
+            }
             if (Input.GetKeyDown(KeyCode.Escape))
             {
                 _isPaused = !_isPaused;
@@ -480,7 +490,23 @@ namespace CSVS.GodMode.UI
 
             if (_showMap && !_isPaused)
             {
-                GUI.Box(new Rect(Screen.width - 230f, 52f, 218f, 160f), "KARAIKADU SECTOR MAP (M)\n\nMain Avenue (N-S)\nPolice Checkpoint (West)\nBazaar Plaza (East)\nArasalar Coast (North)");
+                Vector3 pPos = Vector3.zero;
+                if (CharacterSwitchManager.Instance != null)
+                {
+                    var id = CharacterSwitchManager.Instance.ActiveCharacterID;
+                    foreach (var pc in FindObjectsByType<CentralizedPlayerController>(FindObjectsSortMode.None))
+                        if (pc.CharacterID == id) { pPos = pc.transform.position; break; }
+                }
+                GUI.Box(new Rect(Screen.width - 280f, 52f, 268f, 220f),
+                    $"KARAIKADU 500x500m CITY MAP (M)\n\n" +
+                    $"Player Pos: ({pPos.x:F0}m, {pPos.z:F0}m)\n" +
+                    $"North: Coastal Promenade (Z +150)\n" +
+                    $"Center: Commercial Avenue (0, 0)\n" +
+                    $"West: Police HQ (-120, 0)\n" +
+                    $"East: Residential Quarter (+125, 0)\n" +
+                    $"SW: Port & Warehouse (-140, -150)\n" +
+                    $"SE: Research & Hospital (+140, -150)\n" +
+                    $"[F9] Quick Save | [F10] Quick Load");
             }
 
             if (GameInputManager.IsWeaponWheelHeld && !_isPaused)

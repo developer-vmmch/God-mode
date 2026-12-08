@@ -143,6 +143,43 @@ namespace CSVS.GodMode.Editor
             Debug.Log("[Phase05CGScreenshots] Captured VMM-112, Police Armor, Mehazode, and Karaikadu evidence.");
         }
 
+        [MenuItem("POWER UNKNOWN/Capture Phase 07 District Screenshots")]
+        public static void CapturePhase07Screenshots()
+        {
+            Directory.CreateDirectory(OutDir);
+            EditorSceneManager.OpenScene("Assets/Scenes/Karaikadu_VisualSlice.unity", OpenSceneMode.Single);
+            Camera cam = Camera.main;
+            if (cam == null) return;
+
+            // 1. Commercial Core & Traffic/Pedestrians
+            cam.transform.position = new Vector3(0f, 5.5f, -14f);
+            cam.transform.LookAt(new Vector3(0f, 1.5f, 10f));
+            RenderToPng(cam, Path.Combine(OutDir, "Phase07_Commercial_District.png"), 1280, 720);
+
+            // 2. Police HQ District
+            cam.transform.position = new Vector3(-92f, 8.0f, -6f);
+            cam.transform.LookAt(new Vector3(-120f, 4.0f, 22f));
+            RenderToPng(cam, Path.Combine(OutDir, "Phase07_PoliceHQ_District.png"), 1280, 720);
+
+            // 3. Residential District
+            cam.transform.position = new Vector3(95f, 7.5f, -8f);
+            cam.transform.LookAt(new Vector3(125f, 3.5f, 15f));
+            RenderToPng(cam, Path.Combine(OutDir, "Phase07_Residential_District.png"), 1280, 720);
+
+            // 4. Coastal Promenade
+            cam.transform.position = new Vector3(0f, 6.0f, 105f);
+            cam.transform.LookAt(new Vector3(0f, 1.0f, 145f));
+            RenderToPng(cam, Path.Combine(OutDir, "Phase07_Coastal_District.png"), 1280, 720);
+
+            // 5. Port & Industrial
+            cam.transform.position = new Vector3(-115f, 9.0f, -110f);
+            cam.transform.LookAt(new Vector3(-145f, 4.0f, -140f));
+            RenderToPng(cam, Path.Combine(OutDir, "Phase07_Port_District.png"), 1280, 720);
+
+            AssetDatabase.Refresh();
+            Debug.Log("[Phase07Screenshots] Captured all 5 Karaikadu district screenshots.");
+        }
+
         public static void RenderToPng(Camera cam, string path, int w, int h)
         {
             RenderTexture rt = new RenderTexture(w, h, 24, RenderTextureFormat.ARGB32);

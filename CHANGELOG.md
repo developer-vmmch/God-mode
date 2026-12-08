@@ -5,6 +5,16 @@ All notable changes to this project are documented in this file in chronological
 
 ---
 
+## [V0.7.0-Phase07A-07J] — 2026-12-08 (500m × 500m Open-World City, Chunk Streaming, Modular Districts, Traffic, Pedestrians & Save/Load)
+
+### Added & Fixed
+- **500m × 500m Chunked World & Modular Architecture (`WorldChunkStreamer.cs`, `WorldChunk.cs`, `generate_karaikadu_district_assets.py`):** Expanded Karaikadu into 6 districts (`Commercial Core`, `Police HQ`, `Residential Quarter`, `Coastal Promenade`, `Port & Logistics`, `Research & Public Services`) with `Karaikadu_PoliceHQ.fbx`, `Karaikadu_ResidentialVilla.fbx`, `Karaikadu_ApartmentBlock.fbx`, and `Karaikadu_Warehouse.fbx`.
+- **Indian Left-Hand Traffic & Sidewalk Pedestrians (`TrafficSignalController.cs`, `CityTrafficAgent.cs`, `CityPedestrianAgent.cs`):** Added signalized intersection compliance, vehicle spacing/braking, sidewalk walking, personal-space avoidance, and combat panic fleeing.
+- **Open-World Gameplay, Ambience & Save/Load (`OpenWorldSaveSystem.cs`, `EnvironmentalAmbienceAudio.cs`, `MainMenuUI.cs`, `Phase05GameplayHUD.cs`):** Added async city loading, `Continue Saved Game`, `F9` Quick Save / `F10` Quick Load, live `(X, Z)` district map (`M`), and coastal wind ambience.
+- **Verification & Build (`Phase07ComprehensiveTests.cs`, `PowerUnknownWindowsBuilder.cs`):** **`113 / 113`** tests passing (`77/77` EditMode, `36/36` PlayMode); `Builds/Windows_Phase07/PowerUnknown.exe` (`SHA256_MANIFEST.txt`) measured **`59.8 / 59.6 / 59.9 Avg FPS`** over 3x 120s runs @ `1280x720` on Intel UHD 630. Visual acceptance **PENDING FOUNDER REVIEW**.
+
+---
+
 ## [V0.5CG-Phase05C-05G] — 2026-12-08 (Police Armor, VMM-112 Cruiser, Mehazode PZ-01, Kevin AI & 12-Step Tutorial)
 
 ### Added & Fixed

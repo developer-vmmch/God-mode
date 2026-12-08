@@ -12,6 +12,8 @@ namespace CSVS.GodMode.UI
     {
         public enum MenuPage { Main, Settings, Controls }
         public MenuPage ActivePage { get; private set; } = MenuPage.Main;
+        private bool _isLoading = false;
+        private float _loadProgress = 0f;
 
         private void Start()
         {
@@ -22,7 +24,7 @@ namespace CSVS.GodMode.UI
 
             foreach (var arg in System.Environment.GetCommandLineArgs())
             {
-                if (arg == "-phase062-bench" || arg == "-phase061-bench" || arg == "-phase05b1-bench" || arg == "-phase05cg-bench")
+                if (arg == "-phase062-bench" || arg == "-phase061-bench" || arg == "-phase05b1-bench" || arg == "-phase05cg-bench" || arg == "-phase07-bench")
                 {
                     StartPlay();
                     break;
@@ -32,8 +34,28 @@ namespace CSVS.GodMode.UI
 
         public void StartPlay()
         {
+            if (_isLoading) return;
             GameInputManager.CurrentContext = InputContext.Gameplay;
-            SceneManager.LoadScene("Karaikadu_VisualSlice");
+            StartCoroutine(LoadCityAsync(false));
+        }
+
+        public void ContinueSavedGame()
+        {
+            if (_isLoading) return;
+            GameInputManager.CurrentContext = InputContext.Gameplay;
+            StartCoroutine(LoadCityAsync(true));
+        }
+
+        private System.Collections.IEnumerator LoadCityAsync(bool loadSave)
+        {
+            _isLoading = true;
+            AsyncOperation op = SceneManager.LoadSceneAsync("Karaikadu_VisualSlice");
+            while (!op.isDone)
+            {
+                _loadProgress = Mathf.Clamp01(op.progress / 0.9f);
+                yield return null;
+            }
+            if (loadSave) OpenWorldSaveSystem.LoadGame();
         }
 
         public void OpenPage(MenuPage page) => ActivePage = page;
@@ -44,13 +66,24 @@ namespace CSVS.GodMode.UI
             float x = (Screen.width - w) * 0.5f;
             float y = (Screen.height - h) * 0.5f;
 
+            if (_isLoading)
+            {
+                GUI.Box(new Rect(x, y, w, 120f), $"LOADING KARAIKADU 2040... {_loadProgress:P0}");
+                return;
+            }
+
             GUI.Box(new Rect(x, y, w, h), "POWER UNKNOWN — KARAIKADU 2040 (CSVS IT TECH)");
             GUILayout.BeginArea(new Rect(x + 24f, y + 38f, w - 48f, h - 56f));
 
             if (ActivePage == MenuPage.Main)
             {
-                GUILayout.Space(16);
-                if (GUILayout.Button("PLAY (Karaikadu Free-Roam & Tutorial)", GUILayout.Height(42))) StartPlay();
+                GUILayout.Space(8);
+                if (GUILayout.Button("PLAY (New Free-Roam & Tutorial)", GUILayout.Height(38))) StartPlay();
+                if (System.IO.File.Exists(OpenWorldSaveSystem.DefaultSavePath))
+                {
+                    GUILayout.Space(6);
+                    if (GUILayout.Button("CONTINUE SAVED GAME", GUILayout.Height(36))) ContinueSavedGame();
+                }
                 GUILayout.Space(10);
                 if (GUILayout.Button("SETTINGS (Graphics / Audio / Sensitivity)", GUILayout.Height(36))) ActivePage = MenuPage.Settings;
                 GUILayout.Space(10);
