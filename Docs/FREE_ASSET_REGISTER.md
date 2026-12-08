@@ -8,3 +8,4 @@
 | Procedural Game SFX (`ProceduralGameAudio.cs`) | Original (CSVS IT Tech, runtime synthesis) | Footsteps, melee, fictional blaster, reload | INR 0 |
 | Offline Karaikal-Inspired GIS (`KaraikaduMapData.json`) | OpenStreetMap contributors (ODbL) / Original CSVS IT Tech projection | `2km × 2km` road/bridge/river/coastline graph | INR 0 |
 | Procedural 3-Theme Map & Radar Textures (`KaraikaduWorldMapUI.cs`) | Original (CSVS IT Tech, runtime synthesis) | Coastal Terrain, Midnight Tactical, Classic Open World | INR 0 |
+| Real Karaikal OpenStreetMap Extract (`raw_karaikal_osm.osm`, `KaraikaduMapData.json`) | ODbL 1.0 (OpenStreetMap contributors) | `2,682` OSM nodes, `410` road polylines, `114` building footprints, `22` waterways (`Tools/GIS/osm_provenance.json`) | INR 0 |

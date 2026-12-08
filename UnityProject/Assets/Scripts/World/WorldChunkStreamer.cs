@@ -36,6 +36,25 @@ namespace CSVS.GodMode.World
         public float LoadRadius => loadRadius;
         public float UnloadRadius => unloadRadius;
 
+        public WorldChunk GetChunkAtCoord(Vector2Int coord)
+        {
+            foreach (var ch in _chunks)
+            {
+                if (ch != null && ch.GridCoord == coord) return ch;
+            }
+            return null;
+        }
+
+        public int CountByStatus(ChunkDevelopmentStatus status)
+        {
+            int c = 0;
+            foreach (var ch in _chunks)
+            {
+                if (ch != null && ch.DevelopmentStatus == status) c++;
+            }
+            return c;
+        }
+
         private readonly List<WorldChunk> _chunks = new List<WorldChunk>();
         private Transform _focusTransform;
         private float _timer = 0f;

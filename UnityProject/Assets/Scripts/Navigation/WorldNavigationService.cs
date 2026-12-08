@@ -33,6 +33,8 @@ namespace CSVS.GodMode.Navigation
         [SerializeField] private float recalculateCooldownSeconds = 2.0f;
 
         private readonly List<Vector3> _routePoints = new List<Vector3>();
+        private readonly List<string> _traversedEdgeIds = new List<string>();
+        private readonly List<string> _crossedBridgeEdgeIds = new List<string>();
         private NavigationProfile _activeProfile = NavigationProfile.Walking;
         private Vector3 _activeWaypoint;
         private string _destinationLabel = string.Empty;
@@ -59,6 +61,8 @@ namespace CSVS.GodMode.Navigation
         public Vector3 ActiveWaypoint => _activeWaypoint;
         public string DestinationLabel => _destinationLabel;
         public IReadOnlyList<Vector3> RoutePoints => _routePoints;
+        public IReadOnlyList<string> TraversedEdgeIds => _traversedEdgeIds;
+        public IReadOnlyList<string> CrossedBridgeEdgeIds => _crossedBridgeEdgeIds;
         public float DistanceRemaining => _distanceRemaining;
         public float EstimatedTimeSeconds => _estimatedTimeSeconds;
         public float NextTurnBearingDelta => _nextTurnBearingDelta;
@@ -196,6 +200,8 @@ namespace CSVS.GodMode.Navigation
             _hasCustomWaypoint = false;
             _isOffRoute = false;
             _routePoints.Clear();
+            _traversedEdgeIds.Clear();
+            _crossedBridgeEdgeIds.Clear();
             _distanceRemaining = 0f;
             _estimatedTimeSeconds = 0f;
             _nextTurnBearingDelta = 0f;
@@ -253,41 +259,60 @@ namespace CSVS.GodMode.Navigation
         private bool ComputeAStarRoute(Vector3 startWorld, Vector3 endWorld)
         {
             _routePoints.Clear();
+            _traversedEdgeIds.Clear();
+            _crossedBridgeEdgeIds.Clear();
             EnsureMapData();
 
             bool requireMehazode = _activeProfile == NavigationProfile.Mehazode;
-            var startNode = mapData.FindNearestNode(startWorld, requireMehazode) ?? mapData.FindNearestNode(startWorld, false);
-            var endNode = mapData.FindNearestNode(endWorld, requireMehazode) ?? mapData.FindNearestNode(endWorld, false);
+            bool requireVehicle = _activeProfile == NavigationProfile.Driving;
+            var startNode = mapData.FindNearestNode(startWorld, requireMehazode, requireVehicle);
+            var endNode = mapData.FindNearestNode(endWorld, requireMehazode, requireVehicle);
 
             if (startNode == null || endNode == null)
             {
-                _routePoints.Add(new Vector3(startWorld.x, 0f, startWorld.z));
-                _routePoints.Add(new Vector3(endWorld.x, 0f, endWorld.z));
-                return true;
+                _lastError = "No accessible road node for active navigation profile.";
+                return false;
             }
 
-            var nodePath = RunAStar(startNode, endNode, requireMehazode);
-            _routePoints.Add(new Vector3(startWorld.x, 0f, startWorld.z));
-            if (nodePath != null && nodePath.Count > 0)
+            var edgeUsed = new Dictionary<string, KaraikaduMapEdge>(StringComparer.OrdinalIgnoreCase);
+            var nodePath = RunAStar(startNode, endNode, requireMehazode, requireVehicle, edgeUsed);
+            if (nodePath == null || nodePath.Count == 0)
             {
-                foreach (var n in nodePath)
+                _lastError = "No connected road route found (disconnected component or one-way restriction).";
+                return false;
+            }
+
+            _routePoints.Add(new Vector3(startWorld.x, 0f, startWorld.z));
+            for (int idx = 0; idx < nodePath.Count; idx++)
+            {
+                var n = nodePath[idx];
+                Vector3 p = n.WorldPosition;
+                if (_routePoints.Count == 0 || Vector3.Distance(_routePoints[_routePoints.Count - 1], p) > 1f)
                 {
-                    Vector3 p = n.WorldPosition;
-                    if (_routePoints.Count == 0 || Vector3.Distance(_routePoints[_routePoints.Count - 1], p) > 1f)
-                    {
-                        _routePoints.Add(p);
-                    }
+                    _routePoints.Add(p);
+                }
+                if (idx > 0 && edgeUsed.TryGetValue(n.id, out var e) && e != null)
+                {
+                    if (!string.IsNullOrEmpty(e.id)) _traversedEdgeIds.Add(e.id);
+                    if (e.bridge && !string.IsNullOrEmpty(e.id)) _crossedBridgeEdgeIds.Add(e.id);
                 }
             }
+
             Vector3 endFlat = new Vector3(endWorld.x, 0f, endWorld.z);
-            if (_routePoints.Count == 0 || Vector3.Distance(_routePoints[_routePoints.Count - 1], endFlat) > 1f)
+            if (!mapData.IsPointInsideBuilding(endFlat) &&
+                (_routePoints.Count == 0 || Vector3.Distance(_routePoints[_routePoints.Count - 1], endFlat) > 1f))
             {
                 _routePoints.Add(endFlat);
             }
             return _routePoints.Count >= 2;
         }
 
-        private List<KaraikaduMapNode> RunAStar(KaraikaduMapNode start, KaraikaduMapNode goal, bool requireMehazode)
+        private List<KaraikaduMapNode> RunAStar(
+            KaraikaduMapNode start,
+            KaraikaduMapNode goal,
+            bool requireMehazode,
+            bool requireVehicle,
+            Dictionary<string, KaraikaduMapEdge> edgeUsed)
         {
             var open = new List<string> { start.id };
             var cameFrom = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
@@ -323,24 +348,30 @@ namespace CSVS.GodMode.Navigation
                 var currentNode = mapData.GetNode(currentId);
                 if (currentNode == null) continue;
 
-                foreach (var neighborId in mapData.GetNeighbors(currentId))
+                foreach (var dn in mapData.GetDirectedNeighbors(currentId))
                 {
-                    if (closed.Contains(neighborId)) continue;
-                    var neighbor = mapData.GetNode(neighborId);
+                    if (closed.Contains(dn.TargetNodeId)) continue;
+                    var edge = dn.Edge;
+                    if (edge == null) continue;
+                    if (requireVehicle && (!edge.vehicle || dn.IsReverseOfOneway)) continue;
+                    if (!requireVehicle && !edge.pedestrian) continue;
+                    if (requireMehazode && !edge.mehazode) continue;
+
+                    var neighbor = mapData.GetNode(dn.TargetNodeId);
                     if (neighbor == null) continue;
-                    if (requireMehazode && !neighbor.mehazode) continue;
 
                     float edgeCost = EdgeCost(currentNode, neighbor);
                     float tentativeG = gScore[currentId] + edgeCost;
 
-                    if (!gScore.TryGetValue(neighborId, out float existingG) || tentativeG < existingG)
+                    if (!gScore.TryGetValue(dn.TargetNodeId, out float existingG) || tentativeG < existingG)
                     {
-                        cameFrom[neighborId] = currentId;
-                        gScore[neighborId] = tentativeG;
-                        fScore[neighborId] = tentativeG + Heuristic(neighbor, goal);
-                        if (!open.Contains(neighborId))
+                        cameFrom[dn.TargetNodeId] = currentId;
+                        edgeUsed[dn.TargetNodeId] = edge;
+                        gScore[dn.TargetNodeId] = tentativeG;
+                        fScore[dn.TargetNodeId] = tentativeG + Heuristic(neighbor, goal);
+                        if (!open.Contains(dn.TargetNodeId))
                         {
-                            open.Add(neighborId);
+                            open.Add(dn.TargetNodeId);
                         }
                     }
                 }

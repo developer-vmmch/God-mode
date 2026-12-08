@@ -1,0 +1,16 @@
+{
+  "phase": "07.2",
+  "title": "Actual Karaikal OSM GIS Import, UTM 44N Projection, 5kmx5km Framework, Street-Level GPS & Save Migration",
+  "status": "COMPLETED",
+  "founderVisualAcceptance": "PENDING FOUNDER REVIEW",
+  "osmSourceUrl": "https://api.openstreetmap.org/api/0.6/map?bbox=79.825,10.915,79.848,10.938",
+  "osmRawSha256": "0929B5D24BDE2B07FC0C0C21CBD50FFBB1963D53426D0707E19E8968CAA14F9A",
+  "utmZone": "44N",
+  "projectionRoundTripErrorMetres": 0.000134,
+  "graphNodes": 778,
+  "graphEdges": 957,
+  "roadPolylines": 410,
+  "buildingFootprints": 114,
+  "buildPath": "Builds/Windows_Phase07_2/PowerUnknown.exe",
+  "backupPath": "Builds/Backup_Phase07_1/PowerUnknown.exe"
+}

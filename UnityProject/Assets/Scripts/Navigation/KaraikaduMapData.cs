@@ -20,8 +20,17 @@ namespace CSVS.GodMode.Navigation
     [Serializable]
     public class KaraikaduMapEdge
     {
+        public string id;
         public string from;
         public string to;
+        public bool oneway;
+        public string roadClass;
+        public float width = 6f;
+        public float lengthMetres;
+        public bool bridge;
+        public bool pedestrian = true;
+        public bool vehicle = true;
+        public bool mehazode = true;
     }
 
     [Serializable]
@@ -33,6 +42,7 @@ namespace CSVS.GodMode.Navigation
         public float x;
         public float z;
         public bool implemented;
+        public string source;
 
         public Vector3 WorldPosition => new Vector3(x, 0f, z);
     }
@@ -47,23 +57,58 @@ namespace CSVS.GodMode.Navigation
     }
 
     [Serializable]
+    public class KaraikaduRoadPolyline
+    {
+        public string osmId;
+        public string roadClass;
+        public string name;
+        public float width = 6f;
+        public bool bridge;
+        public List<KaraikaduPoint2D> points = new List<KaraikaduPoint2D>();
+    }
+
+    [Serializable]
+    public class KaraikaduBuildingFootprint
+    {
+        public string osmId;
+        public float x;
+        public float z;
+        public float w;
+        public float d;
+    }
+
+    [Serializable]
     public class KaraikaduMapDataset
     {
         public string attribution;
         public float originLat = 10.9254f;
         public float originLon = 79.8380f;
+        public string utmZone = "44N";
+        public double originUtmEasting;
+        public double originUtmNorthing;
+        public float projectionRoundTripErrorMetres;
         public float playableHalfSizeMetres = 1000f;
         public float expansionHalfSizeMetres = 2500f;
+        public int connectedComponents = 1;
         public List<KaraikaduMapNode> nodes = new List<KaraikaduMapNode>();
         public List<KaraikaduMapEdge> edges = new List<KaraikaduMapEdge>();
+        public List<KaraikaduRoadPolyline> roadPolylines = new List<KaraikaduRoadPolyline>();
+        public List<KaraikaduBuildingFootprint> buildings = new List<KaraikaduBuildingFootprint>();
         public List<KaraikaduLandmark> landmarks = new List<KaraikaduLandmark>();
         public List<KaraikaduPoint2D> arasalarRiver = new List<KaraikaduPoint2D>();
         public List<KaraikaduPoint2D> coastline = new List<KaraikaduPoint2D>();
     }
 
+    public struct DirectedNeighbor
+    {
+        public string TargetNodeId;
+        public KaraikaduMapEdge Edge;
+        public bool IsReverseOfOneway;
+    }
+
     /// <summary>
     /// Offline geographic dataset and coordinate projection service for Karaikadu 2040
-    /// (geographically inspired by Karaikal, Puducherry, India).
+    /// (real Karaikal OpenStreetMap vector data projected via WGS84 UTM Zone 44N).
     /// </summary>
     public class KaraikaduMapData : MonoBehaviour
     {
@@ -73,6 +118,7 @@ namespace CSVS.GodMode.Navigation
         private KaraikaduMapDataset _dataset;
         private readonly Dictionary<string, KaraikaduMapNode> _nodesById = new Dictionary<string, KaraikaduMapNode>(StringComparer.OrdinalIgnoreCase);
         private readonly Dictionary<string, List<string>> _adjacency = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
+        private readonly Dictionary<string, List<DirectedNeighbor>> _directedAdjacency = new Dictionary<string, List<DirectedNeighbor>>(StringComparer.OrdinalIgnoreCase);
 
         public KaraikaduMapDataset Dataset
         {
@@ -117,6 +163,7 @@ namespace CSVS.GodMode.Navigation
         {
             _nodesById.Clear();
             _adjacency.Clear();
+            _directedAdjacency.Clear();
 
             if (_dataset == null) return;
 
@@ -124,10 +171,8 @@ namespace CSVS.GodMode.Navigation
             {
                 if (node == null || string.IsNullOrEmpty(node.id)) continue;
                 _nodesById[node.id] = node;
-                if (!_adjacency.ContainsKey(node.id))
-                {
-                    _adjacency[node.id] = new List<string>();
-                }
+                if (!_adjacency.ContainsKey(node.id)) _adjacency[node.id] = new List<string>();
+                if (!_directedAdjacency.ContainsKey(node.id)) _directedAdjacency[node.id] = new List<DirectedNeighbor>();
             }
 
             foreach (var edge in _dataset.edges)
@@ -137,6 +182,9 @@ namespace CSVS.GodMode.Navigation
 
                 if (!_adjacency[edge.from].Contains(edge.to)) _adjacency[edge.from].Add(edge.to);
                 if (!_adjacency[edge.to].Contains(edge.from)) _adjacency[edge.to].Add(edge.from);
+
+                _directedAdjacency[edge.from].Add(new DirectedNeighbor { TargetNodeId = edge.to, Edge = edge, IsReverseOfOneway = false });
+                _directedAdjacency[edge.to].Add(new DirectedNeighbor { TargetNodeId = edge.from, Edge = edge, IsReverseOfOneway = edge.oneway });
             }
         }
 
@@ -151,6 +199,12 @@ namespace CSVS.GodMode.Navigation
         {
             if (Dataset == null || string.IsNullOrEmpty(nodeId)) return Array.Empty<string>();
             return _adjacency.TryGetValue(nodeId, out var list) ? (IReadOnlyList<string>)list : Array.Empty<string>();
+        }
+
+        public IReadOnlyList<DirectedNeighbor> GetDirectedNeighbors(string nodeId)
+        {
+            if (Dataset == null || string.IsNullOrEmpty(nodeId)) return Array.Empty<DirectedNeighbor>();
+            return _directedAdjacency.TryGetValue(nodeId, out var list) ? (IReadOnlyList<DirectedNeighbor>)list : Array.Empty<DirectedNeighbor>();
         }
 
         public KaraikaduLandmark GetLandmark(string idOrName)
@@ -168,7 +222,7 @@ namespace CSVS.GodMode.Navigation
             return null;
         }
 
-        public KaraikaduMapNode FindNearestNode(Vector3 worldPos, bool requireMehazodePassable = false)
+        public KaraikaduMapNode FindNearestNode(Vector3 worldPos, bool requireMehazodePassable = false, bool requireVehicle = false)
         {
             if (Dataset == null || Dataset.nodes == null) return null;
             KaraikaduMapNode best = null;
@@ -177,6 +231,15 @@ namespace CSVS.GodMode.Navigation
             {
                 if (node == null) continue;
                 if (requireMehazodePassable && !node.mehazode) continue;
+                if (!_directedAdjacency.TryGetValue(node.id, out var edges) || edges.Count == 0) continue;
+
+                if (requireVehicle)
+                {
+                    bool hasVeh = false;
+                    foreach (var dn in edges) if (dn.Edge != null && dn.Edge.vehicle) { hasVeh = true; break; }
+                    if (!hasVeh) continue;
+                }
+
                 float dx = node.x - worldPos.x;
                 float dz = node.z - worldPos.z;
                 float dSq = dx * dx + dz * dz;
@@ -189,9 +252,21 @@ namespace CSVS.GodMode.Navigation
             return best;
         }
 
-        /// <summary>
-        /// Converts world XZ coordinates in [-half, +half] to normalized map coordinates in [0, 1].
-        /// </summary>
+        public bool IsPointInsideBuilding(Vector3 worldPos)
+        {
+            if (Dataset == null || Dataset.buildings == null) return false;
+            foreach (var b in Dataset.buildings)
+            {
+                if (b == null) continue;
+                if (Mathf.Abs(worldPos.x - b.x) <= b.w * 0.5f &&
+                    Mathf.Abs(worldPos.z - b.z) <= b.d * 0.5f)
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
         public Vector2 WorldToMap(Vector3 worldPos)
         {
             float half = PlayableHalfSizeMetres;
@@ -200,9 +275,6 @@ namespace CSVS.GodMode.Navigation
             return new Vector2(u, v);
         }
 
-        /// <summary>
-        /// Converts normalized map coordinates in [0, 1] back to world XZ coordinates.
-        /// </summary>
         public Vector3 MapToWorld(Vector2 mapNorm)
         {
             float half = PlayableHalfSizeMetres;
@@ -221,14 +293,9 @@ namespace CSVS.GodMode.Navigation
         private static KaraikaduMapDataset CreateFallbackDataset()
         {
             var ds = new KaraikaduMapDataset();
-            ds.nodes.Add(new KaraikaduMapNode { id = "central", name = "Karaikadu Central", x = 0f, z = 0f, roadClass = "Main", mehazode = true });
-            ds.nodes.Add(new KaraikaduMapNode { id = "police_hq", name = "Police HQ", x = 260f, z = 180f, roadClass = "Main", mehazode = true });
-            ds.nodes.Add(new KaraikaduMapNode { id = "beach", name = "Karaikadu Beach", x = 680f, z = 0f, roadClass = "Coastal", mehazode = true });
-            ds.edges.Add(new KaraikaduMapEdge { from = "central", to = "police_hq" });
-            ds.edges.Add(new KaraikaduMapEdge { from = "police_hq", to = "beach" });
-            ds.landmarks.Add(new KaraikaduLandmark { id = "lm_central", name = "Karaikadu Central", category = "Shop", x = 0f, z = 0f, implemented = true });
-            ds.landmarks.Add(new KaraikaduLandmark { id = "lm_police_hq", name = "Police HQ", category = "PoliceHQ", x = 260f, z = 180f, implemented = true });
-            ds.landmarks.Add(new KaraikaduLandmark { id = "lm_beach", name = "Karaikadu Beach", category = "Beach", x = 680f, z = 0f, implemented = true });
+            ds.nodes.Add(new KaraikaduMapNode { id = "central", name = "Karaikadu Central", x = 0f, z = 0f, roadClass = "primary", mehazode = true });
+            ds.nodes.Add(new KaraikaduMapNode { id = "police_hq", name = "Police HQ", x = -120f, z = 22f, roadClass = "primary", mehazode = true });
+            ds.edges.Add(new KaraikaduMapEdge { id = "e_fb_1", from = "central", to = "police_hq", roadClass = "primary", width = 12f, mehazode = true });
             return ds;
         }
     }

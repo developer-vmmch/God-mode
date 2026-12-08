@@ -156,7 +156,17 @@ namespace CSVS.GodMode.UI
 
         public void ZoomBy(float delta)
         {
-            _zoomLevel = Mathf.Clamp(_zoomLevel + delta, 0.6f, 4.0f);
+            _zoomLevel = Mathf.Clamp(_zoomLevel + delta, 0.6f, 6.0f);
+        }
+
+        public void ZoomAtNormalizedPoint(float delta, Vector2 normFocus)
+        {
+            float oldZoom = _zoomLevel;
+            float newZoom = Mathf.Clamp(oldZoom + delta, 0.6f, 6.0f);
+            if (Mathf.Approximately(oldZoom, newZoom)) return;
+            Vector2 deltaOffset = (normFocus - new Vector2(0.5f, 0.5f)) * (1f / oldZoom - 1f / newZoom);
+            _zoomLevel = newZoom;
+            PanBy(deltaOffset);
         }
 
         public void PanBy(Vector2 delta)
@@ -477,19 +487,53 @@ namespace CSVS.GodMode.UI
             Rect uvRect = new Rect(0.5f + _panOffset.x - uvW * 0.5f, 0.5f + _panOffset.y - uvH * 0.5f, uvW, uvH);
             GUI.DrawTextureWithTexCoords(localRect, tex, uvRect, false);
 
-            // Roads from KaraikaduMapData
+            // Building Footprints from real Karaikal OSM
+            if (mapData.Dataset.buildings != null)
+            {
+                Color bldgCol = currentTheme == WorldMapTheme.MidnightTactical
+                    ? new Color(0.24f, 0.30f, 0.36f, 0.65f)
+                    : new Color(0.45f, 0.42f, 0.36f, 0.55f);
+                foreach (var b in mapData.Dataset.buildings)
+                {
+                    if (b == null) continue;
+                    Vector2 bp = WorldToMapRect(new Vector3(b.x, 0f, b.z), localRect);
+                    float bw = Mathf.Max(2f, (b.w / (2f * mapData.PlayableHalfSizeMetres)) * localRect.width * _zoomLevel);
+                    float bd = Mathf.Max(2f, (b.d / (2f * mapData.PlayableHalfSizeMetres)) * localRect.height * _zoomLevel);
+                    DrawSolidRect(new Rect(bp.x - bw * 0.5f, bp.y - bd * 0.5f, bw, bd), bldgCol);
+                }
+            }
+
+            // Roads from real Karaikal OSM roadPolylines (fallback to edges)
             Color roadCol = currentTheme == WorldMapTheme.MidnightTactical
                 ? new Color(0.55f, 0.62f, 0.68f, 0.85f)
                 : new Color(0.92f, 0.87f, 0.76f, 0.9f);
 
-            foreach (var edge in mapData.Dataset.edges)
+            if (mapData.Dataset.roadPolylines != null && mapData.Dataset.roadPolylines.Count > 0)
             {
-                var n1 = mapData.GetNode(edge.from);
-                var n2 = mapData.GetNode(edge.to);
-                if (n1 == null || n2 == null) continue;
-                Vector2 p1 = WorldToMapRect(n1.WorldPosition, localRect);
-                Vector2 p2 = WorldToMapRect(n2.WorldPosition, localRect);
-                DrawLine(p1, p2, roadCol, 3.5f);
+                foreach (var poly in mapData.Dataset.roadPolylines)
+                {
+                    if (poly == null || poly.points == null || poly.points.Count < 2) continue;
+                    float w = poly.roadClass == "trunk" || poly.roadClass == "primary" ? 3.8f :
+                              poly.roadClass == "secondary" || poly.roadClass == "tertiary" ? 2.6f : 1.5f;
+                    for (int i = 0; i < poly.points.Count - 1; i++)
+                    {
+                        Vector2 p1 = WorldToMapRect(poly.points[i].WorldPosition, localRect);
+                        Vector2 p2 = WorldToMapRect(poly.points[i + 1].WorldPosition, localRect);
+                        DrawLine(p1, p2, roadCol, w);
+                    }
+                }
+            }
+            else
+            {
+                foreach (var edge in mapData.Dataset.edges)
+                {
+                    var n1 = mapData.GetNode(edge.from);
+                    var n2 = mapData.GetNode(edge.to);
+                    if (n1 == null || n2 == null) continue;
+                    Vector2 p1 = WorldToMapRect(n1.WorldPosition, localRect);
+                    Vector2 p2 = WorldToMapRect(n2.WorldPosition, localRect);
+                    DrawLine(p1, p2, roadCol, 3.5f);
+                }
             }
 
             // Purple GPS Route
@@ -505,15 +549,17 @@ namespace CSVS.GodMode.UI
                 }
             }
 
-            // Landmarks & Filter
+            // Landmarks & Filter (zoom-dependent labels for OSM POIs; implemented vs planned distinction)
             foreach (var lm in FindMatchingLandmarks(_searchQuery))
             {
                 if (!PassesFilter(lm.category)) continue;
+                if (!lm.implemented && _zoomLevel < 1.1f && !string.Equals(lm.category, "District", StringComparison.OrdinalIgnoreCase)) continue;
                 Vector2 p = WorldToMapRect(lm.WorldPosition, localRect);
-                Color badge = GetCategoryColor(lm.category);
+                Color badge = lm.implemented ? GetCategoryColor(lm.category) : new Color(0.55f, 0.58f, 0.62f, 0.85f);
                 DrawSolidRect(new Rect(p.x - 6, p.y - 6, 12, 12), Color.black);
                 DrawSolidRect(new Rect(p.x - 4, p.y - 4, 8, 8), badge);
-                GUI.Label(new Rect(p.x + 8, p.y - 8, 160, 20), lm.name, _labelStyle);
+                string lbl = lm.implemented ? lm.name : $"{lm.name} (Planned)";
+                GUI.Label(new Rect(p.x + 8, p.y - 8, 190, 20), lbl, _labelStyle);
             }
 
             // Custom Waypoint Ring

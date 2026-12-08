@@ -697,6 +697,42 @@ namespace CSVS.GodMode.Editor
             kottucherryRoad.transform.position = new Vector3(60f, -0.10f, 450f);
             kottucherryRoad.transform.localScale = new Vector3(10f, 0.1f, 540f);
             kottucherryRoad.GetComponent<Renderer>().sharedMaterial = asphaltMat;
+
+            // 6. Phase 07.2 Real OSM Road Polylines & Building Footprints (Authoritative 3D Geometry)
+            var osmAsset = Resources.Load<TextAsset>("KaraikaduMapData");
+            if (osmAsset != null)
+            {
+                var ds = JsonUtility.FromJson<KaraikaduMapDataset>(osmAsset.text);
+                if (ds != null && ds.roadPolylines != null)
+                {
+                    var osmRoadsRoot = new GameObject("Karaikadu_OSM_Roads");
+                    osmRoadsRoot.transform.SetParent(geoRoot.transform);
+                    int roadSegCount = 0;
+                    foreach (var poly in ds.roadPolylines)
+                    {
+                        if (poly == null || poly.points == null || poly.points.Count < 2) continue;
+                        if (poly.roadClass != "trunk" && poly.roadClass != "primary" && poly.roadClass != "secondary") continue;
+                        for (int i = 0; i < poly.points.Count - 1 && roadSegCount < 160; i++)
+                        {
+                            Vector3 a = poly.points[i].WorldPosition;
+                            Vector3 b = poly.points[i + 1].WorldPosition;
+                            if (a.magnitude > 650f && b.magnitude > 650f) continue;
+                            if (Mathf.Abs(a.x) < 45f && Mathf.Abs(a.z) < 45f) continue;
+                            Vector3 mid = (a + b) * 0.5f;
+                            float len = Vector3.Distance(a, b);
+                            if (len < 2f) continue;
+                            var seg = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                            seg.name = $"OSM_Road_{poly.osmId}_{i}";
+                            seg.transform.SetParent(osmRoadsRoot.transform);
+                            seg.transform.position = new Vector3(mid.x, -0.12f, mid.z);
+                            seg.transform.rotation = Quaternion.LookRotation((b - a).normalized, Vector3.up);
+                            seg.transform.localScale = new Vector3(Mathf.Max(6f, poly.width), 0.12f, len + 0.5f);
+                            seg.GetComponent<Renderer>().sharedMaterial = asphaltMat;
+                            roadSegCount++;
+                        }
+                    }
+                }
+            }
         }
 
         private static void CreateDistrictChunk(Transform parent, string id, Vector2Int coord, Vector3 center, string districtName, System.Action<Transform> populate)

@@ -1,0 +1,37 @@
+{
+  "sourceUrl": "https://api.openstreetmap.org/api/0.6/map?bbox=79.825,10.915,79.848,10.938",
+  "license": "ODbL 1.0 (OpenStreetMap contributors)",
+  "acquiredUtc": "2026-12-08T09:45:58.858836+00:00",
+  "bounds": {
+    "minlat": 10.915,
+    "minlon": 79.825,
+    "maxlat": 10.938,
+    "maxlon": 79.848
+  },
+  "rawSha256": "0929B5D24BDE2B07FC0C0C21CBD50FFBB1963D53426D0707E19E8968CAA14F9A",
+  "derivedSha256": "443A153DD5924B9D0ACE30413101BDBACFF8BEEABFD8A61D0469AB320BF05715",
+  "projection": "WGS84 -> UTM Zone 44N (EPSG:32644)",
+  "projectionRoundTripErrorMetres": 0.00013386877276714765,
+  "sourceCounts": {
+    "totalNodes": 2682,
+    "roads": 410,
+    "waterways": 22,
+    "coastline": 0,
+    "buildings": 114,
+    "railways": 7,
+    "landuse": 16,
+    "landmarks": 56,
+    "invalidGeometries": 0
+  },
+  "derivedCounts": {
+    "graphNodes": 778,
+    "graphEdges": 957,
+    "roadPolylines": 410,
+    "buildingFootprints": 114,
+    "waterways": 22,
+    "coastlineWays": 0,
+    "railways": 7,
+    "landmarks": 44,
+    "connectedComponents": 9
+  }
+}

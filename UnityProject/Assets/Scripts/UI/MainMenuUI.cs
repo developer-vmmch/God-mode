@@ -24,7 +24,7 @@ namespace CSVS.GodMode.UI
 
             foreach (var arg in System.Environment.GetCommandLineArgs())
             {
-                if (arg == "-phase062-bench" || arg == "-phase061-bench" || arg == "-phase05b1-bench" || arg == "-phase05cg-bench" || arg == "-phase07-bench" || arg == "-phase071-bench")
+                if (arg == "-phase062-bench" || arg == "-phase061-bench" || arg == "-phase05b1-bench" || arg == "-phase05cg-bench" || arg == "-phase07-bench" || arg == "-phase071-bench" || arg == "-phase072-bench")
                 {
                     StartPlay();
                     break;

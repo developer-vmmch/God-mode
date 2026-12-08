@@ -71,7 +71,7 @@ namespace CSVS.GodMode.Tests.Runtime
         [Test]
         public void T03_NavigationService_ComputesAStarBridgeRouteAcrossArasalar()
         {
-            bool ok = _navService.SetDestinationLandmark("lm_port", new Vector3(0f, 0f, 0f));
+            bool ok = _navService.SetDestinationLandmark("lm_tr_pattinam", new Vector3(0f, 0f, 0f));
             Assert.IsTrue(ok);
             Assert.IsTrue(_navService.HasActiveRoute);
             Assert.GreaterOrEqual(_navService.RoutePoints.Count, 4);

@@ -13,6 +13,7 @@ namespace CSVS.GodMode.Core
     [Serializable]
     public class KaraikaduSaveData
     {
+        public int saveSchemaVersion = 2;
         public int activeCharacterIndex;
         public int officerModeIndex;
         public int tutorialStep;
@@ -27,6 +28,8 @@ namespace CSVS.GodMode.Core
         public bool hasCustomWaypoint;
         public float waypointX;
         public float waypointZ;
+        public int mapThemeIndex;
+        public bool rotateMinimap = true;
     }
 
     public static class OpenWorldSaveSystem
@@ -74,6 +77,13 @@ namespace CSVS.GodMode.Core
                 data.waypointZ = nav.ActiveWaypoint.z;
             }
 
+            var mapUi = UnityEngine.Object.FindFirstObjectByType<CSVS.GodMode.UI.KaraikaduWorldMapUI>();
+            if (mapUi != null)
+            {
+                data.mapThemeIndex = (int)mapUi.CurrentTheme;
+                data.rotateMinimap = mapUi.RotateMinimapWithHeading;
+            }
+
             File.WriteAllText(targetPath, JsonUtility.ToJson(data, true));
             return true;
         }
@@ -85,6 +95,17 @@ namespace CSVS.GodMode.Core
 
             KaraikaduSaveData data = JsonUtility.FromJson<KaraikaduSaveData>(File.ReadAllText(targetPath));
             if (data == null || CharacterSwitchManager.Instance == null) return false;
+
+            // Schema v0/v1 -> v2 migration & invalid geographic coordinate sanitization
+            if (data.saveSchemaVersion < 2)
+            {
+                data.saveSchemaVersion = 2;
+                data.rotateMinimap = true;
+            }
+            SanitizePosArray(data.officerPos);
+            SanitizePosArray(data.rajPos);
+            SanitizePosArray(data.waterPos);
+            SanitizePosArray(data.vmmPos);
 
             var mgr = CharacterSwitchManager.Instance;
             if (mgr.GetRuntimeState(PlayableCharacterID.OfficerLourduraj) is CharacterRuntimeState ost)
@@ -129,7 +150,25 @@ namespace CSVS.GodMode.Core
                     nav.ClearWaypoint();
                 }
             }
+            var mapUi = UnityEngine.Object.FindFirstObjectByType<CSVS.GodMode.UI.KaraikaduWorldMapUI>();
+            if (mapUi != null)
+            {
+                mapUi.SetTheme((CSVS.GodMode.UI.WorldMapTheme)Mathf.Clamp(data.mapThemeIndex, 0, 2));
+                mapUi.RotateMinimapWithHeading = data.rotateMinimap;
+            }
             return true;
+        }
+
+        private static void SanitizePosArray(float[] arr)
+        {
+            if (arr == null || arr.Length < 3) return;
+            for (int i = 0; i < 3; i++)
+            {
+                if (float.IsNaN(arr[i]) || float.IsInfinity(arr[i])) arr[i] = 0f;
+            }
+            arr[0] = Mathf.Clamp(arr[0], -1000f, 1000f);
+            arr[1] = Mathf.Clamp(arr[1], -10f, 300f);
+            arr[2] = Mathf.Clamp(arr[2], -1000f, 1000f);
         }
     }
 }

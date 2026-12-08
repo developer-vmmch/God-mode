@@ -5,6 +5,16 @@ All notable changes to this project are documented in this file in chronological
 
 ---
 
+## [V0.7.2-Phase07.2A-07.2J] — 2026-12-08 (Real Karaikal OSM Import, UTM Zone 44N Projection, Street-Level GPS & Save Migration)
+
+### Added & Fixed
+- **Real OpenStreetMap GIS Pipeline (`import_karaikal_osm.py`, `project_geographic_coordinates.py`, `build_road_navigation_graph.py`, `build_world_geometry.py`):** Acquired `716,248` bytes of real Karaikal OSM XML (`2,682` nodes) and projected `410` road polylines, `114` building footprints, `22` waterways, and `7` railways via WGS84 -> UTM Zone 44N (`0.000134m` round-trip error) into `KaraikaduMapData.json` (`778` nodes, `957` directed/typed edges, `9` connected components).
+- **Street-Level GPS, Building Footprints & 3-Theme Map (`KaraikaduMapData.cs`, `WorldNavigationService.cs`, `KaraikaduWorldMapUI.cs`):** Added directed/one-way edge routing, `Mehazode` (`width >= 8.0m`) clearance checks, disconnected component rejection, `TraversedEdgeIds` tracking, building footprint rendering, `implemented` vs `(Planned)` landmark distinction, and cursor-relative zoom.
+- **5km × 5km Chunk Status & Save Migration (`WorldChunk.cs`, `WorldChunkStreamer.cs`, `OpenWorldSaveSystem.cs`, `KaraikaduVisualSliceBuilder.cs`):** Added `ChunkDevelopmentStatus`, 3D OSM primary/secondary road segments (`Karaikadu_OSM_Roads`), and `saveSchemaVersion = 2` with v1->v2 migration and coordinate sanitization.
+- **Verification & Build (`Phase072ComprehensiveTests.cs`, `PowerUnknownWindowsBuilder.cs`):** **`126 / 126`** tests passing (`77/77` EditMode, `49/49` PlayMode); `Builds/Windows_Phase07_2/PowerUnknown.exe` (`SHA256_MANIFEST.txt`) measured **`59.8 / 59.9 / 59.9 Avg FPS`** over 3× 120s runs. Visual acceptance **PENDING FOUNDER REVIEW**.
+
+---
+
 ## [V0.7.1-Phase07.1A-07.1J] — 2026-12-08 (Karaikal-Inspired 2km × 2km Open World, Offline GIS, 3-Theme World Map, Circular Minimap & A* GPS)
 
 ### Added & Fixed
