@@ -221,6 +221,7 @@ CSVS-GodMode/
 - [x] **v0.2.2 Living City & Vehicles:** Auto-rickshaw handling, basic NPC pedestrians, police response escalation, minimap radar.
 - [x] **v0.3.0 Blender 4.5 Asset Pipeline:** Automated Python 3D model generation, armored hero mesh, vertical slice integration, Git LFS repository backup.
 - [x] **v0.7.0 Phase 07A–07J 500m × 500m Open-World Karaikadu:** Chunk streaming (`WorldChunkStreamer`), 6 districts with modular Blender architecture, Indian left-hand traffic & signal compliance (`CityTrafficAgent`), sidewalk pedestrians (`CityPedestrianAgent`), `F9`/`F10` JSON Save/Load (`OpenWorldSaveSystem`), `113/113` passing tests, and `Builds/Windows_Phase07/PowerUnknown.exe` (`59.6–59.9 Avg FPS` @ `1280x720`).
+- [x] **v0.7.1 Phase 07.1A–07.1J Karaikal-Inspired 2km × 2km Open World & World Map:** Offline GIS (`KaraikaduMapData.json`), A* road/bridge GPS routing (`WorldNavigationService`), full-screen 3-theme World Map (`CoastalTerrain` default, `MidnightTactical`, `ClassicOpenWorld`), live circular minimap + turn-by-turn GPS card (`KaraikaduWorldMapUI`), waypoint Save/Load persistence, `120/120` passing tests, and `Builds/Windows_Phase07_1/PowerUnknown.exe` (`59.8–59.9 Avg FPS` @ `1280x720`).
 - [ ] **v0.7.0+ Story Campaign & Missions:** Faction missions across Karaikal Port, Temple defense, high-speed highway chases.
 - [ ] **v1.0.0 Commercial Release:** Full optimization, multi-platform builds (Windows, WebGL, Linux), HDR lighting, full controller support.
 

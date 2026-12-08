@@ -6,3 +6,5 @@
 | Poly Haven 1K PBR Textures (`asphalt_02`, `concrete_floor_worn_001`, `plaster_grey_04`, `bark_brown_02`, `brown_mud_dry`) | CC0 Public Domain | Karaikadu road, sidewalk, building plaster, palm bark, soil | INR 0 |
 | Procedural Skin, Normal & Eye Textures (`T_*_Skin_Diffuse`, `T_Human_Skin_Normal`, `T_Eye_Brown`, `T_Eye_Azure`) | Original (CSVS IT Tech, Blender/numpy) | PBR character skin & iris/sclera materials | INR 0 |
 | Procedural Game SFX (`ProceduralGameAudio.cs`) | Original (CSVS IT Tech, runtime synthesis) | Footsteps, melee, fictional blaster, reload | INR 0 |
+| Offline Karaikal-Inspired GIS (`KaraikaduMapData.json`) | OpenStreetMap contributors (ODbL) / Original CSVS IT Tech projection | `2km × 2km` road/bridge/river/coastline graph | INR 0 |
+| Procedural 3-Theme Map & Radar Textures (`KaraikaduWorldMapUI.cs`) | Original (CSVS IT Tech, runtime synthesis) | Coastal Terrain, Midnight Tactical, Classic Open World | INR 0 |

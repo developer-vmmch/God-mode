@@ -48,6 +48,9 @@ PHASE 06 / 06.2: Integrated Karaikadu Gameplay, Main Menu, Tutorial, Opponents, 
 PHASE 07: 500m × 500m Open-World Karaikadu, Chunk Streaming, Modular Districts, Traffic & Pedestrians (07A–07J IMPLEMENTED — PENDING FOUNDER VISUAL REVIEW)
    │
    ▼
+PHASE 07.1: Real Karaikal-Inspired 2km × 2km Open World, Offline GIS, 3-Theme World Map, Circular Minimap & A* GPS (07.1A–07.1J IMPLEMENTED — PENDING FOUNDER VISUAL REVIEW)
+   │
+   ▼
 PHASE 08: Karaikadu World Design, Fictional Districts & Layout
    │
    ▼
