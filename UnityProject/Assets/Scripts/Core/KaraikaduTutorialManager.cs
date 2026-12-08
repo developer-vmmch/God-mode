@@ -5,6 +5,7 @@
 using UnityEngine;
 using CSVS.GodMode.Characters;
 using CSVS.GodMode.Combat;
+using CSVS.GodMode.Navigation;
 using CSVS.GodMode.Vehicles;
 
 namespace CSVS.GodMode.Core
@@ -39,6 +40,13 @@ namespace CSVS.GodMode.Core
         private void Update()
         {
             if (IsCompleted || CharacterSwitchManager.Instance == null) return;
+
+            if (CurrentStepIndex == 1 &&
+                WorldNavigationService.Instance != null &&
+                !WorldNavigationService.Instance.HasActiveRoute)
+            {
+                WorldNavigationService.Instance.SetWaypoint(new Vector3(-6.2f, 0f, 3.0f), false, "Roadside Bench");
+            }
 
             var activeId = CharacterSwitchManager.Instance.ActiveCharacterID;
             CentralizedPlayerController activePc = null;

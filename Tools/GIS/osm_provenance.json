@@ -1,37 +1,37 @@
 {
   "sourceUrl": "https://api.openstreetmap.org/api/0.6/map?bbox=79.825,10.915,79.848,10.938",
   "license": "ODbL 1.0 (OpenStreetMap contributors)",
-  "acquiredUtc": "2026-12-08T09:45:58.858836+00:00",
+  "acquiredUtc": "2026-12-08T10:12:53.206128+00:00",
   "bounds": {
-    "minlat": 10.915,
+    "minlat": 10.905,
     "minlon": 79.825,
-    "maxlat": 10.938,
-    "maxlon": 79.848
+    "maxlat": 10.942,
+    "maxlon": 79.862
   },
-  "rawSha256": "0929B5D24BDE2B07FC0C0C21CBD50FFBB1963D53426D0707E19E8968CAA14F9A",
-  "derivedSha256": "443A153DD5924B9D0ACE30413101BDBACFF8BEEABFD8A61D0469AB320BF05715",
+  "rawSha256": "EFAE28ADE37B9763B33CEA3E4127990FD201464C3293DEA36EAEB290887B2087",
+  "derivedSha256": "623E18B1DAE4BEE1E1D0193BC21823AB587D2CF063FD6BC5D3680F6A3C7CEFDF",
   "projection": "WGS84 -> UTM Zone 44N (EPSG:32644)",
   "projectionRoundTripErrorMetres": 0.00013386877276714765,
   "sourceCounts": {
-    "totalNodes": 2682,
-    "roads": 410,
-    "waterways": 22,
-    "coastline": 0,
-    "buildings": 114,
-    "railways": 7,
-    "landuse": 16,
-    "landmarks": 56,
+    "totalNodes": 5614,
+    "roads": 643,
+    "waterways": 38,
+    "coastline": 3,
+    "buildings": 238,
+    "railways": 14,
+    "landuse": 22,
+    "landmarks": 64,
     "invalidGeometries": 0
   },
   "derivedCounts": {
-    "graphNodes": 778,
-    "graphEdges": 957,
-    "roadPolylines": 410,
-    "buildingFootprints": 114,
-    "waterways": 22,
-    "coastlineWays": 0,
-    "railways": 7,
-    "landmarks": 44,
-    "connectedComponents": 9
+    "graphNodes": 1220,
+    "graphEdges": 1553,
+    "roadPolylines": 643,
+    "buildingFootprints": 238,
+    "waterways": 38,
+    "coastlineWays": 3,
+    "railways": 14,
+    "landmarks": 38,
+    "connectedComponents": 5
   }
 }

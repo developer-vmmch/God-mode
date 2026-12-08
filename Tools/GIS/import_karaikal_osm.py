@@ -81,7 +81,7 @@ def parse_osm():
             landuse.append(entry)
 
     payload = {
-        "sourceUrl": "https://api.openstreetmap.org/api/0.6/map?bbox=79.825,10.915,79.848,10.938",
+        "sourceUrl": "https://api.openstreetmap.org/api/0.6/map?bbox=79.825,10.905,79.862,10.942",
         "license": "ODbL 1.0 (OpenStreetMap contributors)",
         "acquiredUtc": datetime.now(timezone.utc).isoformat(),
         "rawSha256": sha256_file(RAW_OSM_PATH),

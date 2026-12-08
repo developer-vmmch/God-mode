@@ -166,9 +166,13 @@ namespace CSVS.GodMode.Core
             {
                 if (float.IsNaN(arr[i]) || float.IsInfinity(arr[i])) arr[i] = 0f;
             }
-            arr[0] = Mathf.Clamp(arr[0], -1000f, 1000f);
-            arr[1] = Mathf.Clamp(arr[1], -10f, 300f);
-            arr[2] = Mathf.Clamp(arr[2], -1000f, 1000f);
+            // Recover out-of-developed-bounds or deep-ocean positions to safe Karaikadu Central road spawn
+            if (arr[0] < -240f || arr[0] > 240f || arr[2] < -240f || arr[2] > 240f || arr[1] < -2f)
+            {
+                arr[0] = 0f;
+                arr[1] = 0f;
+                arr[2] = -1.5f;
+            }
         }
     }
 }

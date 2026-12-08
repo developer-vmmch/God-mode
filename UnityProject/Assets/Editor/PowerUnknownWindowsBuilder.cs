@@ -145,6 +145,21 @@ namespace CSVS.GodMode.Editor
             });
         }
 
+        [MenuItem("Power Unknown/Phase 07.2/Build Phase 07.2 Recovery Windows")]
+        public static void BuildPhase072RecoveryWindows()
+        {
+            BuildToDirectory(@"D:\Development\CSVS-GodMode\Builds\Windows_Phase07_2_Recovery", new[]
+            {
+                "Assets/Scenes/MainMenu.unity",
+                "Assets/Scenes/Karaikadu_VisualSlice.unity",
+                "Assets/Scenes/CharacterFaceLab.unity",
+                "Assets/Scenes/HumanSimulationLab.unity",
+                "Assets/Scenes/PhysicsInteractionLab.unity",
+                "Assets/Scenes/CombatControlsLab.unity",
+                "Assets/Scenes/Phase04_PlayableTest.unity"
+            });
+        }
+
         [MenuItem("Power Unknown/Phase 07.2/Build Phase 07.2 Windows")]
         public static void BuildPhase072Windows()
         {

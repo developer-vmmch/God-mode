@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Passed" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-08 10:11:55Z" end-time="2026-12-08 10:11:57Z" duration="2.7157496">
+  <test-suite type="TestSuite" id="1075" name="Power Unknown" fullname="Power Unknown" runstate="Runnable" testcasecount="50" result="Passed" start-time="2026-12-08 10:11:55Z" end-time="2026-12-08 10:11:57Z" duration="2.715750" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1067" name="CSVS.GodMode.Runtime.Tests.dll" fullname="D:/Development/CSVS-GodMode/UnityProject/Library/ScriptAssemblies/CSVS.GodMode.Runtime.Tests.dll" runstate="Runnable" testcasecount="50" result="Passed" start-time="2026-12-08 10:11:55Z" end-time="2026-12-08 10:11:57Z" duration="2.704000" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="12968" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1068" name="CSVS" fullname="CSVS" runstate="Runnable" testcasecount="50" result="Passed" start-time="2026-12-08 10:11:55Z" end-time="2026-12-08 10:11:57Z" duration="2.702195" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1069" name="GodMode" fullname="CSVS.GodMode" runstate="Runnable" testcasecount="50" result="Passed" start-time="2026-12-08 10:11:55Z" end-time="2026-12-08 10:11:57Z" duration="2.700761" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1070" name="Tests" fullname="CSVS.GodMode.Tests" runstate="Runnable" testcasecount="50" result="Passed" start-time="2026-12-08 10:11:55Z" end-time="2026-12-08 10:11:57Z" duration="2.699225" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1071" name="Runtime" fullname="CSVS.GodMode.Tests.Runtime" runstate="Runnable" testcasecount="34" result="Passed" start-time="2026-12-08 10:11:55Z" end-time="2026-12-08 10:11:57Z" duration="2.697732" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1061" name="Phase072RecoveryDiagnostic" fullname="CSVS.GodMode.Tests.Runtime.Phase072RecoveryDiagnostic" classname="CSVS.GodMode.Tests.Runtime.Phase072RecoveryDiagnostic" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-08 10:11:55Z" end-time="2026-12-08 10:11:57Z" duration="2.694822" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1062" name="Diagnose_KaraikaduVisualSlice_VisibilityAndElevation" fullname="CSVS.GodMode.Tests.Runtime.Phase072RecoveryDiagnostic.Diagnose_KaraikaduVisualSlice_VisibilityAndElevation" methodname="Diagnose_KaraikaduVisualSlice_VisibilityAndElevation" classname="CSVS.GodMode.Tests.Runtime.Phase072RecoveryDiagnostic" runstate="Runnable" seed="1782066713" result="Passed" start-time="2026-12-08 10:11:55Z" end-time="2026-12-08 10:11:57Z" duration="2.680876" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[DIAG] Camera=Main Camera Pos=(0.42, 2.41, -5.19) Fwd=(0.00, -0.24, 0.97) Far=400
+[DIAG] Hero WaterGirl Active=True Pos=(-3.80, 0.00, 0.80)
+[DIAG] Hero OfficerLourduraj Active=True Pos=(0.00, 0.00, -1.50)
+[DIAG] Hero StrengthHeroRaj Active=True Pos=(3.80, 0.00, 1.20)
+[DIAG] Chunks Total=5 Active=5
+[DIAG] Raycast (0.00, 5.00, 0.00) -> Hit=Karaikadu_BaseGround Y=0.000
+[DIAG] Raycast (-12.00, 5.00, 0.00) -> Hit=Sidewalk_West Y=0.160
+[DIAG] Raycast (-20.00, 5.00, 0.00) -> Hit=SoilShoulder_West Y=0.080
+[DIAG] Raycast (6.20, 5.00, 4.50) -> Hit=Karaikadu_Bench_2 Y=0.500
+[DIAG] TotalActiveRenderers=1307 Nearby60m=1107
+Saving results to: C:/Users/Admin/AppData/LocalLow/CSVS IT Tech/Power Unknown\TestResults.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

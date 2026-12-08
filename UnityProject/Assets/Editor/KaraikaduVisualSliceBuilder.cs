@@ -233,7 +233,7 @@ namespace CSVS.GodMode.Editor
             ImprovedCameraController camCtrl = null;
             if (mainCam != null)
             {
-                mainCam.farClipPlane = 400f;
+                mainCam.farClipPlane = 1800f;
                 var urpCam = mainCam.GetComponent<UniversalAdditionalCameraData>();
                 if (urpCam != null)
                 {
@@ -551,19 +551,19 @@ namespace CSVS.GodMode.Editor
             Material pedMat     = GetOrCreateMat("M_Slice_Pedestrian", new Color(0.28f, 0.48f, 0.66f), 0.25f);
             Material trafficMat = GetOrCreateMat("M_Slice_Traffic", new Color(0.86f, 0.72f, 0.16f), 0.55f, 0.2f);
 
-            // 1. 500m x 500m City Ground & Secondary East-West Cross-Street (kept strictly below Main Avenue y=0)
+            // 1. 500m x 500m City Ground (trimmed at X=+245m so green terrain never enters beach/sea)
             var baseGround = GameObject.CreatePrimitive(PrimitiveType.Cube);
             baseGround.name = "Karaikadu_500m_Ground";
             baseGround.transform.SetParent(parent);
-            baseGround.transform.position = new Vector3(0f, -0.35f, 0f);
-            baseGround.transform.localScale = new Vector3(500f, 0.5f, 500f);
+            baseGround.transform.position = new Vector3(-2.5f, -0.35f, 0f);
+            baseGround.transform.localScale = new Vector3(495f, 0.5f, 500f);
             baseGround.GetComponent<Renderer>().sharedMaterial = grassMat;
 
             var crossRoad = GameObject.CreatePrimitive(PrimitiveType.Cube);
             crossRoad.name = "Karaikadu_CrossRoad_EW";
             crossRoad.transform.SetParent(parent);
             crossRoad.transform.position = new Vector3(0f, -0.07f, 0f);
-            crossRoad.transform.localScale = new Vector3(460f, 0.10f, 12f);
+            crossRoad.transform.localScale = new Vector3(452f, 0.10f, 12f);
             crossRoad.GetComponent<Renderer>().sharedMaterial = asphaltMat;
 
             // 2. Load Phase 07C Modular Blender District FBXs
@@ -639,36 +639,61 @@ namespace CSVS.GodMode.Editor
         {
             Material grassMat = GetOrCreateMat("M_Slice_KaraikaduGrass", new Color(0.24f, 0.34f, 0.19f), 0.12f);
             Material concreteMat = GetOrCreateMat("M_Slice_KaraikaduBridgeConcrete", new Color(0.45f, 0.44f, 0.41f), 0.25f);
+            Material sandDryMat = GetOrCreateMat("M_Slice_BeachSandDry", new Color(0.84f, 0.76f, 0.56f), 0.10f);
+            Material sandWetMat = GetOrCreateMat("M_Slice_BeachSandWet", new Color(0.64f, 0.55f, 0.39f), 0.42f);
+
+            Shader oceanShader = Shader.Find("PowerUnknown/KaraikaduOceanURP");
+            Material oceanMat = new Material(oceanShader != null ? oceanShader : Shader.Find("Universal Render Pipeline/Lit"));
+            oceanMat.name = "M_Slice_KaraikaduOceanURP";
+            if (oceanShader != null) oceanMat.SetFloat("_ShoreX", 280f);
+            else oceanMat.color = new Color(0.11f, 0.42f, 0.62f, 0.90f);
+            string oceanMatPath = Path.Combine(EnvMats, "M_Slice_KaraikaduOceanURP.mat");
+            AssetDatabase.CreateAsset(oceanMat, oceanMatPath);
+
             var geoRoot = new GameObject("Karaikadu_Phase071_Geography");
             geoRoot.transform.SetParent(parent);
 
-            Material waterMat = GetOrCreateMat("M_Slice_KaraikaduWater", new Color(0.11f, 0.42f, 0.62f), 0.78f);
-
-            // 1. 2km x 2km Playable Landmass Base
+            // 1. 2km West-of-Coastline Landmass (never extends under Bay of Bengal X > +245m)
             var terrain2km = GameObject.CreatePrimitive(PrimitiveType.Cube);
             terrain2km.name = "Karaikadu_2km_BaseTerrain";
             terrain2km.transform.SetParent(geoRoot.transform);
-            terrain2km.transform.position = new Vector3(0f, -0.60f, 0f);
-            terrain2km.transform.localScale = new Vector3(2000f, 0.4f, 2000f);
+            terrain2km.transform.position = new Vector3(-377.5f, -0.60f, 0f);
+            terrain2km.transform.localScale = new Vector3(1245f, 0.4f, 2000f);
             terrain2km.GetComponent<Renderer>().sharedMaterial = grassMat;
 
-            // 2. Bay of Bengal Coastline (East)
-            var bay = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            bay.name = "BayOfBengal_Ocean";
-            bay.transform.SetParent(geoRoot.transform);
-            bay.transform.position = new Vector3(880f, -0.45f, 0f);
-            bay.transform.localScale = new Vector3(280f, 0.35f, 2000f);
-            bay.GetComponent<Renderer>().sharedMaterial = waterMat;
+            // 2. Sandy Beach & Coastal Slope (X = +245m..+300m)
+            var dryBeach = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            dryBeach.name = "Karaikadu_Beach_DrySand";
+            dryBeach.transform.SetParent(geoRoot.transform);
+            dryBeach.transform.position = new Vector3(260f, -0.18f, 0f);
+            dryBeach.transform.localScale = new Vector3(32f, 0.28f, 2000f);
+            dryBeach.GetComponent<Renderer>().sharedMaterial = sandDryMat;
 
-            // 3. Arasalar River Channel (Z = -220m)
-            var river = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            river.name = "ArasalarRiver_Channel";
-            river.transform.SetParent(geoRoot.transform);
-            river.transform.position = new Vector3(-120f, -0.42f, -220f);
-            river.transform.localScale = new Vector3(1760f, 0.35f, 36f);
-            river.GetComponent<Renderer>().sharedMaterial = waterMat;
+            var wetBeach = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            wetBeach.name = "Karaikadu_Beach_WetSlope";
+            wetBeach.transform.SetParent(geoRoot.transform);
+            wetBeach.transform.position = new Vector3(284f, -0.34f, 0f);
+            wetBeach.transform.rotation = Quaternion.Euler(0f, 0f, -1.8f);
+            wetBeach.transform.localScale = new Vector3(24f, 0.24f, 2000f);
+            wetBeach.GetComponent<Renderer>().sharedMaterial = sandWetMat;
 
-            // 4. Central & Coastal Bridges across Arasalar River
+            // 3. Continuous Bay of Bengal Ocean Surface (subdivided mesh for animated URP waves + WaterVolume)
+            var bay = CreateSubdividedWaterPlane("BayOfBengal_Ocean", geoRoot.transform, new Vector3(1340f, -0.30f, 0f), 2120f, 3000f, 48, oceanMat);
+            var bayCol = bay.AddComponent<BoxCollider>();
+            bayCol.isTrigger = true;
+            bayCol.size = new Vector3(2120f, 4f, 3000f);
+            bayCol.center = new Vector3(0f, -1.5f, 0f);
+            bay.AddComponent<CSVS.GodMode.Physics3D.WaterVolume>();
+
+            // 4. Arasalar River Channel (Z = -220m, flowing into Bay of Bengal at X=+290m)
+            var river = CreateSubdividedWaterPlane("ArasalarRiver_Channel", geoRoot.transform, new Vector3(-355f, -0.28f, -220f), 1290f, 38f, 24, oceanMat);
+            var riverCol = river.AddComponent<BoxCollider>();
+            riverCol.isTrigger = true;
+            riverCol.size = new Vector3(1290f, 3.5f, 38f);
+            riverCol.center = new Vector3(0f, -1.4f, 0f);
+            river.AddComponent<CSVS.GodMode.Physics3D.WaterVolume>();
+
+            // 5. Central & Coastal Bridges across Arasalar River
             var centralBridge = GameObject.CreatePrimitive(PrimitiveType.Cube);
             centralBridge.name = "Arasalar_CentralBridge";
             centralBridge.transform.SetParent(geoRoot.transform);
@@ -679,16 +704,16 @@ namespace CSVS.GodMode.Editor
             var coastalBridge = GameObject.CreatePrimitive(PrimitiveType.Cube);
             coastalBridge.name = "Arasalar_CoastalBridge";
             coastalBridge.transform.SetParent(geoRoot.transform);
-            coastalBridge.transform.position = new Vector3(680f, 0.20f, -220f);
+            coastalBridge.transform.position = new Vector3(220f, 0.20f, -220f);
             coastalBridge.transform.localScale = new Vector3(16f, 0.8f, 48f);
             coastalBridge.GetComponent<Renderer>().sharedMaterial = concreteMat;
 
-            // 5. Coastal Boulevard & Regional Connectors
+            // 6. Coastal Boulevard (X = +220m, directly beside Karaikadu Beach) & Regional Connectors
             var coastalRoad = GameObject.CreatePrimitive(PrimitiveType.Cube);
             coastalRoad.name = "Karaikadu_CoastalRoad_NS";
             coastalRoad.transform.SetParent(geoRoot.transform);
-            coastalRoad.transform.position = new Vector3(680f, -0.10f, 0f);
-            coastalRoad.transform.localScale = new Vector3(12f, 0.1f, 1680f);
+            coastalRoad.transform.position = new Vector3(220f, -0.06f, 0f);
+            coastalRoad.transform.localScale = new Vector3(12f, 0.12f, 1680f);
             coastalRoad.GetComponent<Renderer>().sharedMaterial = asphaltMat;
 
             var kottucherryRoad = GameObject.CreatePrimitive(PrimitiveType.Cube);
@@ -733,6 +758,55 @@ namespace CSVS.GodMode.Editor
                     }
                 }
             }
+        }
+
+        private static GameObject CreateSubdividedWaterPlane(string name, Transform parent, Vector3 pos, float width, float depth, int divs, Material mat)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(parent);
+            go.transform.position = pos;
+
+            var mesh = new Mesh { name = name + "_Mesh" };
+            int vCount = (divs + 1) * (divs + 1);
+            var verts = new Vector3[vCount];
+            var uvs = new Vector2[vCount];
+            var tris = new int[divs * divs * 6];
+
+            for (int z = 0; z <= divs; z++)
+            {
+                float vz = (z / (float)divs - 0.5f) * depth;
+                for (int x = 0; x <= divs; x++)
+                {
+                    float vx = (x / (float)divs - 0.5f) * width;
+                    int idx = z * (divs + 1) + x;
+                    verts[idx] = new Vector3(vx, 0f, vz);
+                    uvs[idx] = new Vector2(x / (float)divs, z / (float)divs);
+                }
+            }
+
+            int ti = 0;
+            for (int z = 0; z < divs; z++)
+            {
+                for (int x = 0; x < divs; x++)
+                {
+                    int i0 = z * (divs + 1) + x;
+                    int i1 = i0 + 1;
+                    int i2 = i0 + (divs + 1);
+                    int i3 = i2 + 1;
+                    tris[ti++] = i0; tris[ti++] = i2; tris[ti++] = i1;
+                    tris[ti++] = i1; tris[ti++] = i2; tris[ti++] = i3;
+                }
+            }
+
+            mesh.vertices = verts;
+            mesh.uv = uvs;
+            mesh.triangles = tris;
+            mesh.RecalculateNormals();
+            mesh.RecalculateBounds();
+
+            go.AddComponent<MeshFilter>().sharedMesh = mesh;
+            go.AddComponent<MeshRenderer>().sharedMaterial = mat;
+            return go;
         }
 
         private static void CreateDistrictChunk(Transform parent, string id, Vector2Int coord, Vector3 center, string districtName, System.Action<Transform> populate)

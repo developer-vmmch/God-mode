@@ -51,6 +51,10 @@ namespace CSVS.GodMode.UI
 
         private readonly Dictionary<WorldMapTheme, Texture2D> _mapTextures = new Dictionary<WorldMapTheme, Texture2D>();
         private Texture2D _circleMaskTex;
+        private Texture2D _radarClipTex;
+        private Vector3 _lastRadarSamplePos = new Vector3(99999f, 0f, 99999f);
+        private WorldMapTheme _lastRadarTheme = (WorldMapTheme)(-1);
+        private float _lastRadarZoom = -1f;
         private Texture2D _whiteTex;
         private GUIStyle _labelStyle;
         private GUIStyle _boldStyle;
@@ -91,6 +95,7 @@ namespace CSVS.GodMode.UI
             }
             _mapTextures.Clear();
             if (_circleMaskTex != null) Destroy(_circleMaskTex);
+            if (_radarClipTex != null) Destroy(_radarClipTex);
             if (_whiteTex != null) Destroy(_whiteTex);
         }
 
@@ -362,23 +367,21 @@ namespace CSVS.GodMode.UI
                 float v = py / (float)(size - 1);
                 float wz = (v * 2f - 1f) * half;
 
-                // Coastline X coordinate around +740m..+790m
-                float coastX = 745f + 22f * Mathf.Sin(wz * 0.004f);
-                // Arasalar River Z coordinate around -220m
-                float riverZ = -220f + 18f * Mathf.Sin(wz * 0.002f);
+                // Coastline aligned with 3D BayOfBengal_Ocean (X = +280m) & sandy beach (+245m..+280m)
+                float coastX = 280f + 10f * Mathf.Sin(wz * 0.004f);
 
                 for (int px = 0; px < size; px++)
                 {
                     float u = px / (float)(size - 1);
                     float wx = (u * 2f - 1f) * half;
-                    float localRiverZ = -220f + 20f * Mathf.Sin(wx * 0.0055f);
+                    float localRiverZ = -220f + 12f * Mathf.Sin(wx * 0.0055f);
 
                     Color c;
                     if (wx >= coastX)
                     {
                         c = oceanColor;
                     }
-                    else if (Mathf.Abs(wz - localRiverZ) <= 22f)
+                    else if (Mathf.Abs(wz - localRiverZ) <= 20f)
                     {
                         c = riverColor;
                     }
@@ -386,16 +389,9 @@ namespace CSVS.GodMode.UI
                     {
                         float vegNoise = Mathf.PerlinNoise((wx + 1200f) * 0.0035f, (wz + 1200f) * 0.0035f);
                         c = Color.Lerp(landBase, landGreen, Mathf.SmoothStep(0.35f, 0.75f, vegNoise));
-                        if (wx > coastX - 38f && theme == WorldMapTheme.CoastalTerrain)
+                        if (wx > coastX - 35f && theme == WorldMapTheme.CoastalTerrain)
                         {
-                            c = Color.Lerp(c, new Color(0.88f, 0.82f, 0.64f, 1f), 0.7f);
-                        }
-
-                        // Subtle urban street grid around Karaikadu Central & Thirunallar
-                        bool inUrban = (Mathf.Abs(wx) < 420f && Mathf.Abs(wz) < 360f);
-                        if (inUrban && (Mathf.Abs(wx % 80f) < 5f || Mathf.Abs(wz % 80f) < 5f))
-                        {
-                            c = Color.Lerp(c, gridColor, 0.55f);
+                            c = Color.Lerp(c, new Color(0.88f, 0.82f, 0.64f, 1f), 0.85f);
                         }
                     }
 
@@ -403,9 +399,70 @@ namespace CSVS.GodMode.UI
                 }
             }
 
+            // Bake real OSM building footprints & road polylines onto the cached texture (so minimap shows real streets!)
+            Color bldgTexCol = theme == WorldMapTheme.MidnightTactical
+                ? new Color(0.24f, 0.30f, 0.36f, 1f)
+                : new Color(0.50f, 0.47f, 0.40f, 1f);
+            if (mapData.Dataset.buildings != null)
+            {
+                foreach (var b in mapData.Dataset.buildings)
+                {
+                    if (b == null) continue;
+                    Vector2 nm = mapData.WorldToMap(new Vector3(b.x, 0f, b.z));
+                    int cx = Mathf.RoundToInt(nm.x * (size - 1));
+                    int cy = Mathf.RoundToInt(nm.y * (size - 1));
+                    int rw = Mathf.Max(1, Mathf.RoundToInt((b.w / (2f * half)) * size * 0.5f));
+                    int rd = Mathf.Max(1, Mathf.RoundToInt((b.d / (2f * half)) * size * 0.5f));
+                    for (int dy = -rd; dy <= rd; dy++)
+                        for (int dx = -rw; dx <= rw; dx++)
+                            if (cx + dx >= 0 && cx + dx < size && cy + dy >= 0 && cy + dy < size)
+                                tex.SetPixel(cx + dx, cy + dy, bldgTexCol);
+                }
+            }
+
+            Color roadTexCol = theme == WorldMapTheme.MidnightTactical
+                ? new Color(0.58f, 0.65f, 0.72f, 1f)
+                : new Color(0.92f, 0.87f, 0.76f, 1f);
+            if (mapData.Dataset.roadPolylines != null)
+            {
+                foreach (var poly in mapData.Dataset.roadPolylines)
+                {
+                    if (poly == null || poly.points == null || poly.points.Count < 2) continue;
+                    int radius = (poly.roadClass == "trunk" || poly.roadClass == "primary") ? 1 : 0;
+                    for (int i = 0; i < poly.points.Count - 1; i++)
+                    {
+                        Vector2 n1 = mapData.WorldToMap(poly.points[i].WorldPosition);
+                        Vector2 n2 = mapData.WorldToMap(poly.points[i + 1].WorldPosition);
+                        RasterizeLine(tex, size,
+                            Mathf.RoundToInt(n1.x * (size - 1)), Mathf.RoundToInt(n1.y * (size - 1)),
+                            Mathf.RoundToInt(n2.x * (size - 1)), Mathf.RoundToInt(n2.y * (size - 1)),
+                            roadTexCol, radius);
+                    }
+                }
+            }
+
             tex.Apply();
             _mapTextures[theme] = tex;
             return tex;
+        }
+
+        private static void RasterizeLine(Texture2D tex, int size, int x0, int y0, int x1, int y1, Color col, int radius)
+        {
+            int dx = Mathf.Abs(x1 - x0), sx = x0 < x1 ? 1 : -1;
+            int dy = -Mathf.Abs(y1 - y0), sy = y0 < y1 ? 1 : -1;
+            int err = dx + dy;
+            int steps = 0;
+            while (steps++ < 1024)
+            {
+                for (int oy = -radius; oy <= radius; oy++)
+                    for (int ox = -radius; ox <= radius; ox++)
+                        if (x0 + ox >= 0 && x0 + ox < size && y0 + oy >= 0 && y0 + oy < size)
+                            tex.SetPixel(x0 + ox, y0 + oy, col);
+                if (x0 == x1 && y0 == y1) break;
+                int e2 = 2 * err;
+                if (e2 >= dy) { err += dy; x0 += sx; }
+                if (e2 <= dx) { err += dx; y0 += sy; }
+            }
         }
 
         private Texture2D GetOrBuildCircleMaskTexture()
@@ -623,23 +680,19 @@ namespace CSVS.GodMode.UI
 
         private void DrawCircularMinimap()
         {
-            const float radarSize = 152f;
+            const float radarSize = 148f;
             float margin = 20f;
             float radarX = margin;
-            float radarY = Screen.height - radarSize - 46f;
+            // Positioned cleanly above Phase05GameplayHUD bottom-left ControlsPanel (y=20..50 from bottom)
+            float radarY = Screen.height - radarSize - 64f;
             Rect radarRect = new Rect(radarX, radarY, radarSize, radarSize);
 
-            // Background disc & border
-            DrawSolidRect(new Rect(radarX - 3, radarY - 3, radarSize + 6, radarSize + 6), new Color(0.06f, 0.09f, 0.13f, 0.72f));
-
             Vector3 playerPos = ResolvePlayerPosition();
-            Vector2 norm = mapData.WorldToMap(playerPos);
             float modeZoom = navigationService != null && navigationService.ActiveProfile == NavigationProfile.Driving ? 4.2f : 5.5f;
-            float uvW = 1f / modeZoom;
-            Rect uv = new Rect(norm.x - uvW * 0.5f, norm.y - uvW * 0.5f, uvW, uvW);
 
-            GUI.DrawTextureWithTexCoords(radarRect, GetOrBuildThemeTexture(currentTheme), uv, false);
-            GUI.DrawTexture(radarRect, GetOrBuildCircleMaskTexture(), ScaleMode.StretchToFill, true);
+            // Genuinely clipped circular radar texture (zero square corners, real OSM roads/water/buildings)
+            Texture2D radarTex = GetOrUpdateCircularRadarTexture(playerPos, modeZoom);
+            GUI.DrawTexture(radarRect, radarTex, ScaleMode.StretchToFill, true);
 
             // Player center chevron
             Vector2 center = new Vector2(radarX + radarSize * 0.5f, radarY + radarSize * 0.5f);
@@ -649,32 +702,75 @@ namespace CSVS.GodMode.UI
             DrawSolidRect(new Rect(center.x - 11, radarY - 10, 22, 20), new Color(0.08f, 0.11f, 0.16f, 0.95f));
             GUI.Label(new Rect(center.x - 5, radarY - 9, 18, 20), "N", _boldStyle);
 
-            // Health & Energy bars directly beneath minimap (matching founder mockup)
-            float hpRatio = 1f, enRatio = 1f;
-            if (CharacterSwitchManager.Instance != null)
-            {
-                var st = CharacterSwitchManager.Instance.GetRuntimeState(CharacterSwitchManager.Instance.ActiveCharacterID);
-                if (st != null)
-                {
-                    hpRatio = Mathf.Clamp01(st.CurrentHealth / Mathf.Max(1f, st.MaxHealth));
-                    enRatio = Mathf.Clamp01(st.CurrentEnergy / Mathf.Max(1f, st.MaxEnergy));
-                }
-            }
-            DrawSolidRect(new Rect(radarX, radarY + radarSize + 8, radarSize, 8), new Color(0.12f, 0.15f, 0.18f, 0.9f));
-            DrawSolidRect(new Rect(radarX, radarY + radarSize + 8, radarSize * hpRatio, 8), new Color(0.20f, 0.82f, 0.48f, 1f));
-            DrawSolidRect(new Rect(radarX, radarY + radarSize + 19, radarSize, 7), new Color(0.12f, 0.15f, 0.18f, 0.9f));
-            DrawSolidRect(new Rect(radarX, radarY + radarSize + 19, radarSize * enRatio, 7), new Color(0.18f, 0.68f, 0.95f, 1f));
-
             // Turn-by-Turn GPS Card to the right of the circular minimap
             if (navigationService != null && navigationService.HasActiveRoute)
             {
-                Rect gpsCard = new Rect(radarX + radarSize + 16, radarY + 28, 210, 88);
+                Rect gpsCard = new Rect(radarX + radarSize + 16, radarY + 28, 220, 88);
                 DrawSolidRect(gpsCard, new Color(0.07f, 0.11f, 0.16f, 0.92f));
-                GUI.Label(new Rect(gpsCard.x + 12, gpsCard.y + 8, 186, 20), "GPS NAVIGATION", _boldStyle);
-                GUI.Label(new Rect(gpsCard.x + 12, gpsCard.y + 30, 186, 22), navigationService.CurrentInstruction, _titleStyle);
-                GUI.Label(new Rect(gpsCard.x + 12, gpsCard.y + 58, 186, 20),
+                GUI.Label(new Rect(gpsCard.x + 12, gpsCard.y + 8, 196, 20), "GPS NAVIGATION", _boldStyle);
+                GUI.Label(new Rect(gpsCard.x + 12, gpsCard.y + 30, 196, 22), navigationService.CurrentInstruction, _titleStyle);
+                GUI.Label(new Rect(gpsCard.x + 12, gpsCard.y + 58, 196, 20),
                     $"{navigationService.DestinationLabel} ({navigationService.DistanceRemaining:F0}m)", _labelStyle);
             }
+        }
+
+        private Texture2D GetOrUpdateCircularRadarTexture(Vector3 playerPos, float modeZoom)
+        {
+            const int s = 128;
+            if (_radarClipTex == null)
+            {
+                _radarClipTex = new Texture2D(s, s, TextureFormat.RGBA32, false)
+                {
+                    filterMode = FilterMode.Bilinear,
+                    wrapMode = TextureWrapMode.Clamp
+                };
+            }
+
+            if (Vector3.Distance(playerPos, _lastRadarSamplePos) < 1.5f &&
+                _lastRadarTheme == currentTheme &&
+                Mathf.Approximately(_lastRadarZoom, modeZoom))
+            {
+                return _radarClipTex;
+            }
+
+            _lastRadarSamplePos = playerPos;
+            _lastRadarTheme = currentTheme;
+            _lastRadarZoom = modeZoom;
+
+            Texture2D src = GetOrBuildThemeTexture(currentTheme);
+            Vector2 norm = mapData.WorldToMap(playerPos);
+            float uvW = 1f / modeZoom;
+            float r = s * 0.5f;
+            Color borderCol = new Color(0.55f, 0.64f, 0.74f, 0.96f);
+
+            for (int y = 0; y < s; y++)
+            {
+                for (int x = 0; x < s; x++)
+                {
+                    float dx = x + 0.5f - r;
+                    float dy = y + 0.5f - r;
+                    float d = Mathf.Sqrt(dx * dx + dy * dy);
+                    if (d > r)
+                    {
+                        _radarClipTex.SetPixel(x, y, Color.clear);
+                    }
+                    else if (d >= r - 2.5f)
+                    {
+                        _radarClipTex.SetPixel(x, y, borderCol);
+                    }
+                    else
+                    {
+                        float u = norm.x + ((x / (float)(s - 1)) - 0.5f) * uvW;
+                        float v = norm.y + ((y / (float)(s - 1)) - 0.5f) * uvW;
+                        Color c = (u >= 0f && u <= 1f && v >= 0f && v <= 1f)
+                            ? src.GetPixelBilinear(u, v)
+                            : new Color(0.06f, 0.13f, 0.21f, 1f);
+                        _radarClipTex.SetPixel(x, y, c);
+                    }
+                }
+            }
+            _radarClipTex.Apply();
+            return _radarClipTex;
         }
 
         private bool PassesFilter(string category)
