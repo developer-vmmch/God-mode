@@ -1,0 +1,274 @@
+fileFormatVersion: 2
+guid: 7253ce63f0d6553408bc000ce0b0bc14
+ModelImporter:
+  serializedVersion: 24000
+  internalIDToNameTable: []
+  externalObjects: {}
+  materials:
+    materialImportMode: 1
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+    searchTexturesGlobally: 0
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 1
+    importLights: 1
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+  referencedClips: []
+  importAnimation: 1
+  humanDescription:
+    serializedVersion: 3
+    human:
+    - boneName: Mehazode_Pelvis
+      humanName: Hips
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Mehazode_Thigh_L
+      humanName: LeftUpperLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Mehazode_Thigh_R
+      humanName: RightUpperLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Mehazode_Shin_L
+      humanName: LeftLowerLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Mehazode_Shin_R
+      humanName: RightLowerLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Mehazode_Foot_L
+      humanName: LeftFoot
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Mehazode_Foot_R
+      humanName: RightFoot
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    skeleton:
+    - name: Mehazode_PZ01(Clone)
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Mehazode_Pelvis
+      parentName: Mehazode_PZ01(Clone)
+      position: {x: 0, y: 0.00000024586916, z: -0.07100772}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Mehazode_Thigh_L
+      parentName: Mehazode_Pelvis
+      position: {x: 0.62, y: 0, z: 2.0499997}
+      rotation: {x: -0.000000014901163, y: 0.94359934, z: 0.00000017881396, w: 0.33108968}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Mehazode_Shin_L
+      parentName: Mehazode_Thigh_L
+      position: {x: 0.62, y: 0, z: 0.9200001}
+      rotation: {x: -0.068910204, y: -0.13869834, z: 0.088793315, w: 0.983936}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Mehazode_Foot_L
+      parentName: Mehazode_Shin_L
+      position: {x: 0.62, y: -0.18, z: 0.19999981}
+      rotation: {x: -0.060969852, y: -0.88251966, z: -0.09442234, w: 0.45664662}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Mehazode_Thigh_R
+      parentName: Mehazode_Pelvis
+      position: {x: -0.62, y: 0, z: 2.0499997}
+      rotation: {x: -0.000000014901163, y: -0.94359934, z: -0.00000017881396, w: 0.33108968}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Mehazode_Shin_R
+      parentName: Mehazode_Thigh_R
+      position: {x: -0.62, y: 0, z: 0.9200001}
+      rotation: {x: -0.068910204, y: 0.13869834, z: -0.088793315, w: 0.983936}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Mehazode_Foot_R
+      parentName: Mehazode_Shin_R
+      position: {x: -0.62, y: -0.18, z: 0.19999981}
+      rotation: {x: -0.060969852, y: 0.88251966, z: 0.09442234, w: 0.45664662}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Mehazode_Torso
+      parentName: Mehazode_PZ01(Clone)
+      position: {x: -0, y: 0, z: 4.1}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Mehazode_BackThrusters
+      parentName: Mehazode_Torso
+      position: {x: -0, y: 0.92, z: 4.2500005}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Mehazode_ChestHood
+      parentName: Mehazode_Torso
+      position: {x: -0, y: -0.68, z: 4.1999993}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Mehazode_Core
+      parentName: Mehazode_Torso
+      position: {x: -0, y: -0.82, z: 4.2500005}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Mehazode_Head
+      parentName: Mehazode_Torso
+      position: {x: -0, y: 0, z: 5.4200006}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Mehazode_Visor
+      parentName: Mehazode_Head
+      position: {x: -0, y: -0.42, z: 5.46}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Mehazode_Shoulder_L
+      parentName: Mehazode_Torso
+      position: {x: 1.52, y: 0, z: 4.65}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Mehazode_UpperArm_L
+      parentName: Mehazode_Shoulder_L
+      position: {x: 1.6111999, y: 0, z: 3.7200003}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Mehazode_Forearm_L
+      parentName: Mehazode_UpperArm_L
+      position: {x: 1.6416001, y: -0.08, z: 2.6500006}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Mehazode_Hand_L
+      parentName: Mehazode_Forearm_L
+      position: {x: 1.6416001, y: -0.10000001, z: 1.9200001}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Mehazode_Shoulder_R
+      parentName: Mehazode_Torso
+      position: {x: -1.52, y: 0, z: 4.65}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Mehazode_UpperArm_R
+      parentName: Mehazode_Shoulder_R
+      position: {x: -1.6111999, y: 0, z: 3.7200003}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Mehazode_Forearm_R
+      parentName: Mehazode_UpperArm_R
+      position: {x: -1.6416001, y: -0.08, z: 2.6500006}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Mehazode_Hand_R
+      parentName: Mehazode_Forearm_R
+      position: {x: -1.6416001, y: -0.10000001, z: 1.9200001}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 3
+  humanoidOversampling: 1
+  avatarSetup: 1
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

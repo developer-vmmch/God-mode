@@ -186,8 +186,10 @@ namespace CSVS.GodMode.Player
             };
 
             var pc = target != null ? target.GetComponent<CentralizedPlayerController>() : null;
+            var mechCtrl = target != null ? target.GetComponent<OfficerMehazodeController>() : null;
             bool aiming = pc != null && pc.IsAiming;
-            float targetDist = _firstPerson ? 0.45f : (aiming ? 1.85f : Mathf.Clamp(baseDist + _zoomOffset, minDistance, maxDistance));
+            bool isMech = mechCtrl != null && mechCtrl.CurrentMode == OfficerGameplayMode.Mehazode;
+            float targetDist = isMech ? 11.5f : (_firstPerson ? 0.45f : (aiming ? 1.85f : Mathf.Clamp(baseDist + _zoomOffset, minDistance, maxDistance)));
             _currentDistance = Mathf.Lerp(_currentDistance, targetDist, Time.deltaTime * 10f);
         }
 

@@ -338,7 +338,6 @@ MonoBehaviour:
   maxArmorDurability: 250
   mehazodeDurability: 1500
   maxMehazodeDurability: 1500
-  isKevinScanning: 0
   normalOfficerRoot: {fileID: 0}
   policeArmorRoot: {fileID: 0}
   mehazodeRoot: {fileID: 0}

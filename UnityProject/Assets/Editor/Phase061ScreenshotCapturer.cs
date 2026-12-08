@@ -84,6 +84,65 @@ namespace CSVS.GodMode.Editor
             Debug.Log("[Phase061Screenshots] Captured all Phase 06.1 visual evidence.");
         }
 
+        [MenuItem("POWER UNKNOWN/Capture Phase 05CG Visual Evidence")]
+        public static void CapturePhase05CGScreenshots()
+        {
+            Directory.CreateDirectory(OutDir);
+            EditorSceneManager.OpenScene("Assets/Scenes/Karaikadu_VisualSlice.unity", OpenSceneMode.Single);
+            Camera cam = Camera.main;
+            if (cam == null) return;
+
+            // 1. Karaikadu Street Overview (with VMM-112, skyline, benches, crates)
+            cam.transform.position = new Vector3(0f, 3.0f, -6.5f);
+            cam.transform.LookAt(new Vector3(0f, 1.2f, 5.5f));
+            RenderToPng(cam, Path.Combine(OutDir, "Phase05CG_Karaikadu_Environment.png"), 1280, 720);
+
+            // 2. VMM-112 Exterior Close-Up
+            var vmm = GameObject.Find("VMM112_PoliceCruiser");
+            if (vmm != null)
+            {
+                cam.transform.position = vmm.transform.position + new Vector3(3.4f, 1.6f, -3.8f);
+                cam.transform.LookAt(vmm.transform.position + Vector3.up * 0.6f);
+                RenderToPng(cam, Path.Combine(OutDir, "Phase05CG_VMM112_Exterior.png"), 1280, 720);
+
+                // 3. VMM-112 Interior Close-Up
+                cam.transform.position = vmm.transform.position + new Vector3(-0.35f, 1.15f, 0.25f);
+                cam.transform.LookAt(vmm.transform.position + new Vector3(-0.35f, 0.85f, -0.6f));
+                RenderToPng(cam, Path.Combine(OutDir, "Phase05CG_VMM112_Interior.png"), 1280, 720);
+            }
+
+            // 4. Police Armor & Mehazode PZ-01 Showcase
+            var officer = GameObject.Find("PF_OfficerLourduraj");
+            if (officer != null)
+            {
+                var normal = officer.transform.Find("Model");
+                var armor  = officer.transform.Find("PoliceArmorRoot");
+                var mech   = officer.transform.Find("MehazodeRoot");
+
+                if (normal != null) normal.gameObject.SetActive(false);
+                if (armor != null)
+                {
+                    armor.gameObject.SetActive(true);
+                    cam.transform.position = officer.transform.position + new Vector3(1.5f, 1.3f, 2.6f);
+                    cam.transform.LookAt(officer.transform.position + Vector3.up * 1.0f);
+                    RenderToPng(cam, Path.Combine(OutDir, "Phase05CG_PoliceArmor.png"), 1280, 720);
+                    armor.gameObject.SetActive(false);
+                }
+                if (mech != null)
+                {
+                    mech.gameObject.SetActive(true);
+                    cam.transform.position = officer.transform.position + new Vector3(4.5f, 4.2f, 8.5f);
+                    cam.transform.LookAt(officer.transform.position + Vector3.up * 3.0f);
+                    RenderToPng(cam, Path.Combine(OutDir, "Phase05CG_Mehazode_Gameplay.png"), 1280, 720);
+                    mech.gameObject.SetActive(false);
+                }
+                if (normal != null) normal.gameObject.SetActive(true);
+            }
+
+            AssetDatabase.Refresh();
+            Debug.Log("[Phase05CGScreenshots] Captured VMM-112, Police Armor, Mehazode, and Karaikadu evidence.");
+        }
+
         public static void RenderToPng(Camera cam, string path, int w, int h)
         {
             RenderTexture rt = new RenderTexture(w, h, 24, RenderTextureFormat.ARGB32);

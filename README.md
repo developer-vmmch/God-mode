@@ -220,7 +220,7 @@ CSVS-GodMode/
 - [x] **v0.2.0 Karaikal GIS Integration:** Real OpenStreetMap coordinate bounds, Arasalar River delta, coastal beach boundary, South Indian color schemes.
 - [x] **v0.2.2 Living City & Vehicles:** Auto-rickshaw handling, basic NPC pedestrians, police response escalation, minimap radar.
 - [x] **v0.3.0 Blender 4.5 Asset Pipeline:** Automated Python 3D model generation, armored hero mesh, vertical slice integration, Git LFS repository backup.
-- [x] **v0.4.0–v0.6.2 Phase 05–06.2A–H Integrated Playable Karaikadu, Main Menu, Tutorial, Opponents & Cruiser:** Recovered MPFB heroes, `MainMenu.unity` (Play/Settings/Controls/Exit), 10-step `KaraikaduTutorialManager`, `PatrolTrainingOpponent` AI, playable `SimplePlayableVehicle` cruiser (`G`), distant Karaikadu skyline + Arasalar horizon, `107/107` passing tests, and `Builds/Windows_Phase06_2/PowerUnknown.exe` (`59.7–59.9 Avg FPS` @ `1280x720`).
+- [x] **v0.5.0–v0.6.2 Phase 05C–05G & 06.2 Police Armor, VMM-112 Cruiser, Mehazode PZ-01, Kevin AI & Karaikadu:** 4-mode Officer Lourduraj (`NormalOfficer`, sequential `PoliceArmor`, `VMM-112` cruiser, `Mehazode PZ-01`), bilingual `KevinAISystem`, 12-step tutorial, `110/110` passing tests, and `Builds/Windows_Phase05CG/PowerUnknown.exe` (`59.8–59.9 Avg FPS` @ `1280x720`).
 - [ ] **v0.7.0+ Story Campaign & Missions:** Faction missions across Karaikal Port, Temple defense, high-speed highway chases.
 - [ ] **v1.0.0 Commercial Release:** Full optimization, multi-platform builds (Windows, WebGL, Linux), HDR lighting, full controller support.
 

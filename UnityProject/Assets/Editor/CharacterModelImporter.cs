@@ -735,7 +735,31 @@ namespace CSVS.GodMode.Editor
             ai.SetCharacterID(charID);
 
             if (isOfficerOrArmor)
-                root.AddComponent<OfficerMehazodeController>();
+            {
+                var officerCtrl = root.AddComponent<OfficerMehazodeController>();
+                if (prefabName == "PF_OfficerLourduraj")
+                {
+                    GameObject armorFbx = AssetDatabase.LoadAssetAtPath<GameObject>(Path.Combine(ModelsDir, "PoliceArmor.fbx"));
+                    GameObject mechFbx  = AssetDatabase.LoadAssetAtPath<GameObject>(Path.Combine(ModelsDir, "Mehazode_PZ01.fbx"));
+                    GameObject armorInst = null;
+                    GameObject mechInst = null;
+                    if (armorFbx != null)
+                    {
+                        armorInst = (GameObject)PrefabUtility.InstantiatePrefab(armorFbx, root.transform);
+                        armorInst.name = "PoliceArmorRoot";
+                        armorInst.transform.localPosition = Vector3.zero;
+                        armorInst.SetActive(false);
+                    }
+                    if (mechFbx != null)
+                    {
+                        mechInst = (GameObject)PrefabUtility.InstantiatePrefab(mechFbx, root.transform);
+                        mechInst.name = "MehazodeRoot";
+                        mechInst.transform.localPosition = Vector3.zero;
+                        mechInst.SetActive(false);
+                    }
+                    officerCtrl.RegisterModeRoots(armorInst, mechInst);
+                }
+            }
             else if (charID == PlayableCharacterID.StrengthHeroRaj)
                 root.AddComponent<StrengthHeroRajController>();
             else if (charID == PlayableCharacterID.WaterGirl)

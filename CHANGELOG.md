@@ -5,6 +5,17 @@ All notable changes to this project are documented in this file in chronological
 
 ---
 
+## [V0.5CG-Phase05C-05G] — 2026-12-08 (Police Armor, VMM-112 Cruiser, Mehazode PZ-01, Kevin AI & 12-Step Tutorial)
+
+### Added & Fixed
+- **Police Armor Transformation (`upgrade_police_armor_mpfb.py`, `OfficerMehazodeController.cs`):** Upgraded `PoliceArmor.fbx` with beveled/subdivided cobalt-silver panels, thigh/knee armor, cyan core, sequential real-time plate deployment (`T`), reverse retraction, and `H` thruster hover via `GravityReceiver`.
+- **VMM-112 Futuristic Police Cruiser (`generate_vmm112_cruiser.py`, `VMM112VehicleController.cs`):** Created detailed `VMM112_Cruiser.fbx` (hinged doors, interior dashboard/seat/steering wheel, 4 wheel assemblies, red/blue lightbar) with `1550kg` physics, wheel spin/steer, `Space` brake, `H` siren, and `G` enter/exit.
+- **Mehazode PZ-01 (`generate_mehazode_pz01.py`, `OfficerMehazodeController.cs`):** Created articulated `Mehazode_PZ01.fbx` (`~6.2m`), clearance-checked VMM-112 -> Mehazode mechanical transformation (`T`), `6.0m` collider scaling, `11.5m` camera scaling, plasma blast (`Q`/`LMB`), and reverse transformation.
+- **Kevin AI & 12-Step Tutorial (`KevinAISystem.cs`, `KaraikaduTutorialManager.cs`):** Added offline bilingual English + Tamil tactical AI alerts and extended real-action tutorial across all 4 Officer modes, Raj, and Water Girl.
+- **Verification & Build (`Phase05CGComprehensiveTests.cs`, `PowerUnknownWindowsBuilder.cs`):** **`110 / 110`** tests passing (`77/77` EditMode, `33/33` PlayMode); `Builds/Windows_Phase05CG/PowerUnknown.exe` (`SHA256_MANIFEST.txt`) measured **`59.8 / 59.9 / 59.8 Avg FPS`** (`Slowest1PctFPS = 41.8 / 59.0 / 45.2`, `0` errors) over 3x 120s runs @ `1280x720` on Intel UHD 630. Visual acceptance **PENDING FOUNDER REVIEW**.
+
+---
+
 ## [V0.6.2-Phase06.2A-H] — 2026-12-07 (Main Menu, 10-Step Free-Roam Tutorial, Patrol Opponents, Cruiser, Skyline & Cold-Start Profiling)
 
 ### Added & Fixed

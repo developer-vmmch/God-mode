@@ -55,8 +55,8 @@ namespace CSVS.GodMode.Tests.Runtime
             Assert.Less(opp.CurrentHealth, hp0);
             Assert.AreEqual(OpponentAIState.HitReaction, opp.CurrentState);
 
-            // 3. Playable Police Cruiser Entry & Exit
-            var vehicle = Object.FindFirstObjectByType<SimplePlayableVehicle>();
+            // 3. Playable VMM-112 Police Cruiser Entry & Exit
+            var vehicle = Object.FindFirstObjectByType<VMM112VehicleController>();
             Assert.IsNotNull(vehicle);
             var officer = Object.FindFirstObjectByType<CentralizedPlayerController>();
             Assert.IsTrue(vehicle.EnterVehicle(officer));
@@ -64,11 +64,11 @@ namespace CSVS.GodMode.Tests.Runtime
             vehicle.ExitVehicle();
             Assert.IsFalse(vehicle.IsDriven);
 
-            // 4. 10-Step Tutorial Progression
+            // 4. Tutorial Progression
             var tut = Object.FindFirstObjectByType<KaraikaduTutorialManager>();
             Assert.IsNotNull(tut);
             Assert.IsFalse(tut.IsCompleted);
-            for (int i = 0; i < 9; i++) tut.AdvanceStep();
+            for (int i = 0; i < 11; i++) tut.AdvanceStep();
             Assert.IsTrue(tut.IsCompleted);
         }
     }

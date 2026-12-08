@@ -33,7 +33,7 @@ PHASE 03: Realistic Character Production, Skeletal Rigging & Smooth Animation Fo
 PHASE 04: Genuine Skeletal Animations, Movement, Smooth Controls & Prefabs (IN PROGRESS - RUNTIME PENDING UNITY LICENSE)
    │
    ▼
-PHASE 05: Mehazode PZ-01 Full Transformation & Karaikadu Vertical Slice (UPCOMING)
+PHASE 05C–05G: Police Armor, VMM-112 Cruiser, Mehazode PZ-01 & Kevin AI (IMPLEMENTED — PENDING FOUNDER VISUAL REVIEW)
    │
    ▼
 PHASE 04: Art Direction, Visual Standards & Shader Foundation

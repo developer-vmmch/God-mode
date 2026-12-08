@@ -130,7 +130,7 @@ namespace CSVS.GodMode.Characters
             {
                 // Keep inactive characters grounded so they never float on spawn or after switching
                 UpdateGroundStatus();
-                if (!isGrounded)
+                if (!isGrounded && _cc != null && _cc.enabled && gameObject.activeInHierarchy)
                 {
                     _verticalVelocity += Gravity * Time.deltaTime;
                     _cc.Move(Vector3.up * _verticalVelocity * Time.deltaTime);
@@ -319,7 +319,8 @@ namespace CSVS.GodMode.Characters
             // Combined motion vector
             Vector3 finalMotion = (_currentMoveDir * currentSpeed) + (Vector3.up * _verticalVelocity);
             _velocity = finalMotion;
-            _cc.Move(finalMotion * dt);
+            if (_cc != null && _cc.enabled && gameObject.activeInHierarchy)
+                _cc.Move(finalMotion * dt);
 
             UpdateActionState(isSprint);
         }

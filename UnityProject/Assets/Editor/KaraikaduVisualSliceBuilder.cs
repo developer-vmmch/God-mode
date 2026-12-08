@@ -246,6 +246,7 @@ namespace CSVS.GodMode.Editor
             managers.AddComponent<CharacterSelectionWheel>();
             managers.AddComponent<Phase05GameplayHUD>();
             managers.AddComponent<KaraikaduTutorialManager>();
+            managers.AddComponent<KevinAISystem>();
             managers.AddComponent<CSVS.GodMode.Audio.ProceduralGameAudio>();
 
             IntegratePhase062GameplayAndSkyline(worldRoot);
@@ -486,7 +487,7 @@ namespace CSVS.GodMode.Editor
             var barrier = GameObject.CreatePrimitive(PrimitiveType.Cube);
             barrier.name = "Karaikadu_Breakable_Barrier";
             barrier.transform.SetParent(parent);
-            barrier.transform.position = new Vector3(-2.8f, 0.45f, 8.0f);
+            barrier.transform.position = new Vector3(-3.6f, 0.45f, 12.5f);
             barrier.transform.localScale = new Vector3(1.8f, 0.9f, 0.35f);
             barrier.GetComponent<Renderer>().sharedMaterial = crateMat;
             barrier.AddComponent<CSVS.GodMode.Physics3D.BreakablePhysicsProp>();
@@ -503,15 +504,29 @@ namespace CSVS.GodMode.Editor
                 opp.AddComponent<CSVS.GodMode.Combat.PatrolTrainingOpponent>();
             }
 
-            // 6. Playable Police Cruiser (G to enter/exit, H for siren)
-            var cruiser = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            cruiser.name = "Karaikadu_PoliceCruiser";
-            cruiser.transform.SetParent(parent);
-            cruiser.transform.position = new Vector3(-3.6f, 0.65f, 5.5f);
-            cruiser.transform.localScale = new Vector3(2.0f, 1.2f, 4.2f);
-            cruiser.GetComponent<Renderer>().sharedMaterial = cruiserMat;
+            // 6. Playable VMM-112 Police Cruiser (G to enter/exit, H for siren, T -> Mehazode)
+            GameObject vmmModel = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Art/Models/Vehicles/VMM112_Cruiser.fbx");
+            GameObject cruiser;
+            if (vmmModel != null)
+            {
+                cruiser = (GameObject)PrefabUtility.InstantiatePrefab(vmmModel, parent);
+                cruiser.name = "VMM112_PoliceCruiser";
+                cruiser.transform.position = new Vector3(-3.6f, 0.02f, 5.5f);
+                var box = cruiser.AddComponent<BoxCollider>();
+                box.center = new Vector3(0f, 0.72f, 0f);
+                box.size = new Vector3(1.95f, 1.35f, 4.35f);
+            }
+            else
+            {
+                cruiser = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                cruiser.name = "VMM112_PoliceCruiser";
+                cruiser.transform.SetParent(parent);
+                cruiser.transform.position = new Vector3(-3.6f, 0.65f, 5.5f);
+                cruiser.transform.localScale = new Vector3(2.0f, 1.2f, 4.2f);
+                cruiser.GetComponent<Renderer>().sharedMaterial = cruiserMat;
+            }
             cruiser.AddComponent<Rigidbody>();
-            cruiser.AddComponent<CSVS.GodMode.Vehicles.SimplePlayableVehicle>();
+            cruiser.AddComponent<CSVS.GodMode.Vehicles.VMM112VehicleController>();
         }
     }
 }
