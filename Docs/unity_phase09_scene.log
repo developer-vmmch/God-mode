@@ -1,0 +1,487 @@
+[Licensing::Module] Trying to connect to existing licensing client channel...
+Built from '6000.0/staging' branch; Version is '6000.0.84f1 (78ab6fc243d5) revision 7908207'; Using compiler version '193933523'; Build Type 'Release'
+OS: 'Windows 11  (10.0.26200) Professional' Language: 'en' Physical Memory: 8065 MB
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
+System  architecture: x64
+Process architecture: x64
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-Admin" at "2026-12-08T11:10:40.7746747Z"
+Date: 2026-12-08T11:10:40Z
+
+COMMAND LINE ARGUMENTS:
+D:\Unity\Editors\6000.0.84f1\Editor\Unity.exe
+-batchmode
+-quit
+-projectPath
+D:\Development\CSVS-GodMode\UnityProject
+-executeMethod
+CSVS.GodMode.Editor.KaraikaduVisualSliceBuilder.CreateKaraikaduVisualSliceScene
+-logFile
+D:\Development\CSVS-GodMode\Docs\unity_phase09_scene.log
+Successfully changed project path to: D:\Development\CSVS-GodMode\UnityProject
+D:/Development/CSVS-GodMode/UnityProject
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-remapper-allocator-initial-capacity=32768"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gfx=262144"
+Player connection [18436]  Target information:
+
+Player connection [18436]  * "[IP] 192.168.3.105 [Port] 55504 [Flags] 2 [Guid] 2626315629 [EditorId] 2626315629 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-Q81DUC0) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [18436] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [18436] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+[Package Manager] Connected to IPC stream "Upm-18552" after 0.4 seconds.
+Library Redirect Path: Library/
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 16528, path: "C:/Program Files/WindowsApps/UnityTechnologies.UnityHub_4.0.2.65535_x64__2vrhnee42bhxm/app/UnityLicensingClient_V1/Unity.Licensing.Client.exe")
+[Licensing::Module] LicensingClient has failed validation; ignoring
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.19.0+4cc3dda
+  Session Id:              e5ad2f814aee421aa05206448708dfcc
+  Correlation Id:          99f90b941ebbb733810c00f68509e7d3
+  External correlation Id: 6034724628429956698
+  Machine Id:              bJ6jtSnQ9w0IafvvSmKm3cZz9Ak=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-Admin" (connect: 0.00s, validation: 0.00s, handshake: 0.79s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-Admin-notifications" at "2026-12-08T11:10:41.5725484Z"
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: 13470007174292-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+[Licensing::Client] Successfully updated license, isAsync: True, time: 0.00
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] Licensing Background thread has ended after 0.81s
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Refreshing native plugins compatible for Editor in 0.10 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Initialize engine version: 6000.0.84f1 (78ab6fc243d5)
+[Subsystems] Discovering subsystems at path D:/Unity/Editors/6000.0.84f1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path D:/Development/CSVS-GodMode/UnityProject/Assets
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: Intel(R) UHD Graphics 630 (ID=0x9bc8)
+    Vendor:   Intel
+    VRAM:     4032 MB
+    Driver:   31.0.101.2140
+Initialize mono
+Mono path[0] = 'D:/Unity/Editors/6000.0.84f1/Editor/Data/Managed'
+Mono path[1] = 'D:/Unity/Editors/6000.0.84f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'D:/Unity/Editors/6000.0.84f1/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56552
+Using cacheserver namespaces - metadata:defaultmetadata, artifacts:defaultartifacts
+Using cacheserver namespaces - metadata:defaultmetadata, artifacts:defaultartifacts
+ImportWorker Server TCP listen port: 0
+AcceleratorClientConnectionCallback - disconnected - :0
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: D:/Unity/Editors/6000.0.84f1/Editor/Data/PlaybackEngines/WebGLSupport/UnityEditor.WebGL.Extensions.dll
+Register platform support module: D:/Unity/Editors/6000.0.84f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+Registered in 0.003468 seconds.
+- Loaded All Assemblies, in  0.527 seconds
+Native extension for WindowsStandalone target not found
+Native extension for WebGL target not found
+Package Manager log level set to [2]
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  0.437 seconds
+Domain Reload Profiling: 964ms
+	BeginReloadAssembly (167ms)
+		ExecutionOrderSort (0ms)
+		DisableScriptedObjects (0ms)
+		BackupInstance (0ms)
+		ReleaseScriptingObjects (0ms)
+		CreateAndSetChildDomain (1ms)
+	RebuildCommonClasses (56ms)
+	RebuildNativeTypeToScriptingClass (16ms)
+	initialDomainReloadingComplete (69ms)
+	LoadAllAssembliesAndSetupDomain (219ms)
+		LoadAssemblies (167ms)
+		RebuildTransferFunctionScriptingTraits (0ms)
+		AnalyzeDomain (214ms)
+			TypeCache.Refresh (212ms)
+				TypeCache.ScanAssembly (194ms)
+			BuildScriptInfoCaches (0ms)
+			ResolveRequiredComponents (1ms)
+	FinalizeReload (437ms)
+		ReleaseScriptCaches (0ms)
+		RebuildScriptCaches (0ms)
+		SetupLoadedEditorAssemblies (386ms)
+			LogAssemblyErrors (0ms)
+			InitializePlatformSupportModulesInManaged (26ms)
+			SetLoadedEditorAssemblies (6ms)
+			BeforeProcessingInitializeOnLoad (85ms)
+			ProcessInitializeOnLoadAttributes (189ms)
+			ProcessInitializeOnLoadMethodAttributes (80ms)
+			AfterProcessingInitializeOnLoad (0ms)
+			EditorAssembliesLoaded (0ms)
+		ExecutionOrderSort2 (0ms)
+		AwakeInstancesAfterBackupRestoration (0ms)
+[Licensing::Client] Successfully resolved entitlement details
+Application.AssetDatabase Initial Refresh Start
+[Package Manager] Restoring resolved packages state from cache
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Registered 33 packages:
+  Packages from [https://packages.unity.com]:
+    com.unity.cinemachine@3.1.2 (location: D:\Development\CSVS-GodMode\UnityProject\Library\PackageCache\com.unity.cinemachine@b2e7bffab772)
+    com.unity.ide.visualstudio@2.0.22 (location: D:\Development\CSVS-GodMode\UnityProject\Library\PackageCache\com.unity.ide.visualstudio@8140e851d83e)
+    com.unity.inputsystem@1.11.2 (location: D:\Development\CSVS-GodMode\UnityProject\Library\PackageCache\com.unity.inputsystem@3c4a97c3950f)
+    com.unity.mathematics@1.3.2 (location: D:\Development\CSVS-GodMode\UnityProject\Library\PackageCache\com.unity.mathematics@8017b507cc74)
+    com.unity.splines@2.8.4 (location: D:\Development\CSVS-GodMode\UnityProject\Library\PackageCache\com.unity.splines@9b00833aca09)
+    com.unity.searcher@4.9.3 (location: D:\Development\CSVS-GodMode\UnityProject\Library\PackageCache\com.unity.searcher@1e17ce91558d)
+    com.unity.burst@1.8.30 (location: D:\Development\CSVS-GodMode\UnityProject\Library\PackageCache\com.unity.burst@2f3d916873ea)
+    com.unity.collections@2.6.8 (location: D:\Development\CSVS-GodMode\UnityProject\Library\PackageCache\com.unity.collections@84e8eb3fc12e)
+    com.unity.settings-manager@2.1.0 (location: D:\Development\CSVS-GodMode\UnityProject\Library\PackageCache\com.unity.settings-manager@41738c275190)
+    com.unity.nuget.mono-cecil@1.11.6 (location: D:\Development\CSVS-GodMode\UnityProject\Library\PackageCache\com.unity.nuget.mono-cecil@ecb9724e46ff)
+    com.unity.test-framework.performance@3.5.0 (location: D:\Development\CSVS-GodMode\UnityProject\Library\PackageCache\com.unity.test-framework.performance@8b56083ec0f0)
+  Built-in packages:
+    com.unity.render-pipelines.universal@17.0.4 (location: D:\Development\CSVS-GodMode\UnityProject\Library\PackageCache\com.unity.render-pipelines.universal@ab605b8cbe5e)
+    com.unity.test-framework@1.6.0 (location: D:\Development\CSVS-GodMode\UnityProject\Library\PackageCache\com.unity.test-framework@082c24152fd4)
+    com.unity.textmeshpro@5.0.0 (location: D:\Development\CSVS-GodMode\UnityProject\Library\PackageCache\com.unity.textmeshpro@53f43edfd2e0)
+    com.unity.modules.ai@1.0.0 (location: D:\Development\CSVS-GodMode\UnityProject\Library\PackageCache\com.unity.modules.ai)
+    com.unity.modules.animation@1.0.0 (location: D:\Development\CSVS-GodMode\UnityProject\Library\PackageCache\com.unity.modules.animation)
+    com.unity.modules.audio@1.0.0 (location: D:\Development\CSVS-GodMode\UnityProject\Library\PackageCache\com.unity.modules.audio)
+    com.unity.modules.physics@1.0.0 (location: D:\Development\CSVS-GodMode\UnityProject\Library\PackageCache\com.unity.modules.physics)
+    com.unity.modules.particlesystem@1.0.0 (location: D:\Development\CSVS-GodMode\UnityProject\Library\PackageCache\com.unity.modules.particlesystem)
+    com.unity.modules.ui@1.0.0 (location: D:\Development\CSVS-GodMode\UnityProject\Library\PackageCache\com.unity.modules.ui)
+    com.unity.modules.video@1.0.0 (location: D:\Development\CSVS-GodMode\UnityProject\Library\PackageCache\com.unity.modules.video)
+    com.unity.modules.unitywebrequest@1.0.0 (location: D:\Development\CSVS-GodMode\UnityProject\Library\PackageCache\com.unity.modules.unitywebrequest)
+    com.unity.ugui@2.0.0 (location: D:\Development\CSVS-GodMode\UnityProject\Library\PackageCache\com.unity.ugui@5d6a93c81cc4)
+    com.unity.ext.nunit@2.0.5 (location: D:\Development\CSVS-GodMode\UnityProject\Library\PackageCache\com.unity.ext.nunit@031a54704bff)
+    com.unity.modules.imgui@1.0.0 (location: D:\Development\CSVS-GodMode\UnityProject\Library\PackageCache\com.unity.modules.imgui)
+    com.unity.modules.jsonserialize@1.0.0 (location: D:\Development\CSVS-GodMode\UnityProject\Library\PackageCache\com.unity.modules.jsonserialize)
+    com.unity.render-pipelines.core@17.0.4 (location: D:\Development\CSVS-GodMode\UnityProject\Library\PackageCache\com.unity.render-pipelines.core@36dd213002aa)
+    com.unity.shadergraph@17.0.4 (location: D:\Development\CSVS-GodMode\UnityProject\Library\PackageCache\com.unity.shadergraph@867249b1c940)
+    com.unity.render-pipelines.universal-config@17.0.3 (location: D:\Development\CSVS-GodMode\UnityProject\Library\PackageCache\com.unity.render-pipelines.universal-config@dd206bf35d04)
+    com.unity.modules.uielements@1.0.0 (location: D:\Development\CSVS-GodMode\UnityProject\Library\PackageCache\com.unity.modules.uielements)
+    com.unity.modules.terrain@1.0.0 (location: D:\Development\CSVS-GodMode\UnityProject\Library\PackageCache\com.unity.modules.terrain)
+    com.unity.rendering.light-transport@1.0.1 (location: D:\Development\CSVS-GodMode\UnityProject\Library\PackageCache\com.unity.rendering.light-transport@9bd588f963c0)
+    com.unity.modules.hierarchycore@1.0.0 (location: D:\Development\CSVS-GodMode\UnityProject\Library\PackageCache\com.unity.modules.hierarchycore)
+[Package Manager] com.unity.textmeshpro is deprecated: This package is no longer supported. TextMeshPro functionalities are now included in the com.unity.ugui package. To continue using them, consider adding it to your project dependencies.
+[Subsystems] No new subsystems found in resolved package list.
+[Package Manager] Done registering packages in 0.03 seconds
+Assembly reference Packages/com.unity.cinemachine/Editor/Samples/ExposeHDRPInternals/HDRP-Editor-ref.asmref has no target assembly definition
+Assembly reference Packages/com.unity.cinemachine/Editor/Samples/ExposeHDRPInternals/HDRP-Editor-ref.asmref has no target assembly definition
+[ScriptCompilation] Requested script compilation because: Assetdatabase observed changes in script compilation related files
+Starting: D:\Unity\Editors\6000.0.84f1\Editor\Data\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: D:/Development/CSVS-GodMode/UnityProject
+DisplayProgressbar: Compiling Scripts
+ExitCode: 0 Duration: 3s827ms
+[508/645    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+[629/645    2s] Csc Library/Bee/artifacts/1900b0aE.dag/CSVS.GodMode.dll (+2 others)
+Assets\Scripts\Player\HumanoidCharacterController.cs(27,40): warning CS0414: The field 'HumanoidCharacterController.walkSpeed' is assigned but its value is never used
+
+Assets\Scripts\Player\SuperheroFlightController.cs(29,40): warning CS0414: The field 'SuperheroFlightController._hoverVerticalSpeed' is assigned but its value is never used
+
+Assets\Scripts\Characters\StrengthHeroRajController.cs(20,39): warning CS0414: The field 'StrengthHeroRajController.isChargingGroundSlam' is assigned but its value is never used
+
+Assets\Scripts\Destruction\DebrisPoolManager.cs(19,40): warning CS0414: The field 'DebrisPoolManager._defaultDespawnTime' is assigned but its value is never used
+
+Assets\Scripts\Environment\KaraikalCoastalEnvironment.cs(16,40): warning CS0414: The field 'KaraikalCoastalEnvironment.waveFrequency' is assigned but its value is never used
+[630/645    0s] Csc Library/Bee/artifacts/1900b0aE.dag/CSVS.GodMode.Runtime.Tests.dll (+2 others)
+[631/645    0s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/CSVS.GodMode.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aE.dag/CSVS.GodMode.dll, with 132 defines and 233 references
+
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[632/645    0s] CopyFiles Library/ScriptAssemblies/CSVS.GodMode.pdb
+[633/645    0s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/CSVS.GodMode.Runtime.Tests.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aE.dag/CSVS.GodMode.Runtime.Tests.dll, with 132 defines and 228 references
+
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[634/645    0s] CopyFiles Library/ScriptAssemblies/CSVS.GodMode.Runtime.Tests.pdb
+[635/645    0s] Csc Library/Bee/artifacts/1900b0aE.dag/CSVS.GodMode.Editor.dll (+2 others)
+[636/645    0s] CopyFiles Library/ScriptAssemblies/CSVS.GodMode.Runtime.Tests.dll
+[637/645    0s] CopyFiles Library/ScriptAssemblies/CSVS.GodMode.dll
+[638/645    0s] Csc Library/Bee/artifacts/1900b0aE.dag/CSVS.GodMode.Editor.Tests.dll (+2 others)
+[639/645    0s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/CSVS.GodMode.Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aE.dag/CSVS.GodMode.Editor.dll, with 130 defines and 263 references
+
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[640/645    0s] CopyFiles Library/ScriptAssemblies/CSVS.GodMode.Editor.pdb
+[641/645    0s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/CSVS.GodMode.Editor.Tests.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aE.dag/CSVS.GodMode.Editor.Tests.dll, with 130 defines and 258 references
+
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[642/645    0s] CopyFiles Library/ScriptAssemblies/CSVS.GodMode.Editor.Tests.pdb
+[643/645    0s] CopyFiles Library/ScriptAssemblies/CSVS.GodMode.Editor.Tests.dll
+[644/645    0s] CopyFiles Library/ScriptAssemblies/CSVS.GodMode.Editor.dll
+*** Tundra build success (3.78 seconds), 17 items updated, 645 evaluated
+Assets\Scripts\Player\HumanoidCharacterController.cs(27,40): warning CS0414: The field 'HumanoidCharacterController.walkSpeed' is assigned but its value is never used
+Assets\Scripts\Player\SuperheroFlightController.cs(29,40): warning CS0414: The field 'SuperheroFlightController._hoverVerticalSpeed' is assigned but its value is never used
+Assets\Scripts\Characters\StrengthHeroRajController.cs(20,39): warning CS0414: The field 'StrengthHeroRajController.isChargingGroundSlam' is assigned but its value is never used
+Assets\Scripts\Destruction\DebrisPoolManager.cs(19,40): warning CS0414: The field 'DebrisPoolManager._defaultDespawnTime' is assigned but its value is never used
+Assets\Scripts\Environment\KaraikalCoastalEnvironment.cs(16,40): warning CS0414: The field 'KaraikalCoastalEnvironment.waveFrequency' is assigned but its value is never used
+AssetDatabase: script compilation time: 4.375579s
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  1.875 seconds
+'Packages/com.unity.cinemachine/Editor/Editors/CinemachineVirtualCameraBaseEditor.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+'Packages/com.unity.cinemachine/Editor/Obsolete/CinemachineVirtualCameraBaseEditor.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+Refreshing native plugins compatible for Editor in 0.48 ms, found 0 plugins.
+Native extension for WindowsStandalone target not found
+Native extension for WebGL target not found
+Assembly reference Packages/com.unity.cinemachine/Editor/Samples/ExposeHDRPInternals/HDRP-Editor-ref.asmref has no target assembly definition
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  3.254 seconds
+Domain Reload Profiling: 5128ms
+	BeginReloadAssembly (389ms)
+		ExecutionOrderSort (0ms)
+		DisableScriptedObjects (21ms)
+		BackupInstance (0ms)
+		ReleaseScriptingObjects (0ms)
+		CreateAndSetChildDomain (141ms)
+	RebuildCommonClasses (47ms)
+	RebuildNativeTypeToScriptingClass (16ms)
+	initialDomainReloadingComplete (34ms)
+	LoadAllAssembliesAndSetupDomain (1388ms)
+		LoadAssemblies (1360ms)
+		RebuildTransferFunctionScriptingTraits (0ms)
+		AnalyzeDomain (195ms)
+			TypeCache.Refresh (132ms)
+				TypeCache.ScanAssembly (122ms)
+			BuildScriptInfoCaches (44ms)
+			ResolveRequiredComponents (16ms)
+	FinalizeReload (3255ms)
+		ReleaseScriptCaches (0ms)
+		RebuildScriptCaches (0ms)
+		SetupLoadedEditorAssemblies (3020ms)
+			LogAssemblyErrors (0ms)
+			InitializePlatformSupportModulesInManaged (18ms)
+			SetLoadedEditorAssemblies (4ms)
+			BeforeProcessingInitializeOnLoad (159ms)
+			ProcessInitializeOnLoadAttributes (2482ms)
+			ProcessInitializeOnLoadMethodAttributes (354ms)
+			AfterProcessingInitializeOnLoad (3ms)
+			EditorAssembliesLoaded (1ms)
+		ExecutionOrderSort2 (0ms)
+		AwakeInstancesAfterBackupRestoration (16ms)
+Refreshing native plugins compatible for Editor in 0.47 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=cc7ee66900f349e498c709a83015679d): Total: 10.263 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	Summary:
+		Imports: total=0 (actual=0, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=3655 ms
+		Asset DB Callback time: managed=275 ms, native=40 ms
+		Scripting: domain reloads=1, domain reload time=1876 ms, compile time=4378 ms, other=37 ms
+		Project Asset Count: scripts=868, non-scripts=1818
+		Asset File Changes: new=0, changed=5, moved=0, deleted=0
+		Scan Filter Count: 0
+	InvokeCustomDependenciesCallbacks: 0.002ms
+	InvokePackagesCallback: 37.041ms
+	ApplyChangesToAssetFolders: 0.719ms
+	Scan: 84.350ms
+	OnSourceAssetsModified: 1.153ms
+	CategorizeAssetsWithTransientArtifact: 34.371ms
+	ProcessAssetsWithTransientArtifactChanges: 74.893ms
+	CategorizeAssets: 51.592ms
+	ImportOutOfDateAssets: 3262.308ms (-1117.553ms without children)
+		CompileScripts: 4377.712ms
+		ReloadNativeAssets: 0.037ms
+		UnloadImportedAssets: 0.988ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.649ms
+		InitializingProgressBar: 0.001ms
+		PostProcessAllAssetNotificationsAddChangedAssets: 0.001ms
+		OnDemandSchedulerStart: 0.473ms
+	PostProcessAllAssets: 277.058ms
+	Hotreload: 1.845ms
+	GatherAllCurrentPrimaryArtifactRevisions: 0.001ms
+	UnloadStreamsBegin: 1.775ms
+	PersistCurrentRevisions: 0.100ms
+	UnloadStreamsEnd: 0.001ms
+	GenerateScriptTypeHashes: 3.950ms
+	Untracked: 6435.298ms
+
+Application.AssetDatabase Initial Refresh End
+Scanning for USB devices : 4.204ms
+Initializing Unity extensions:
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-Power Unknown
+Unloading 18 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 4063 unused Assets / (4.6 MB). Loaded Objects now: 4769.
+Memory consumption went from 161.8 MB to 157.2 MB.
+Total: 10.233800 ms (FindLiveObjects: 0.694000 ms CreateObjectMapping: 0.761300 ms MarkObjects: 6.286300 ms  DeleteObjects: 2.490400 ms)
+
+Start importing Assets/Art/Textures/Environment/CC0/asphalt_02_diff_1k.jpg using Guid(dffafcec2cbfa9140a18b2b762fbd61e) (TextureImporter) -> (artifact id: '689fb8ee14108dadc6e24efdc775957c') in 0.0908675 seconds
+Refreshing native plugins compatible for Editor in 0.36 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=60f884a8f8fdee7429dc1e429f42488c): Total: 0.199 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Art/Textures/Environment/CC0/asphalt_02_nor_1k.jpg using Guid(bc652695439967248890c26bd0a5934b) (TextureImporter) -> (artifact id: '4aaff8b5e16c81fde5fb16711a43bd5a') in 0.0575939 seconds
+Refreshing native plugins compatible for Editor in 0.41 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=9bd4d93e03aa0584994f6357a41bec2a): Total: 0.084 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Art/Textures/Environment/CC0/concrete_floor_worn_001_diff_1k.jpg using Guid(c897ad8c9a960504ab331c35722813ca) (TextureImporter) -> (artifact id: '90f16b26eef65c36b6040df27bf4e2ec') in 0.0468342 seconds
+Refreshing native plugins compatible for Editor in 0.51 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=5b540ff4c53f6914daf68c9a4677380b): Total: 0.065 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Art/Textures/Environment/CC0/concrete_floor_worn_001_nor_1k.jpg using Guid(ae1192daa4bdead4c827d210073199d1) (TextureImporter) -> (artifact id: '836daf9b9485085ae304a9365ade958a') in 0.033399 seconds
+Refreshing native plugins compatible for Editor in 0.36 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=1b6035f846ecd364987b4517a70d1893): Total: 0.051 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Art/Textures/Environment/CC0/brown_mud_dry_diff_1k.jpg using Guid(d7c0a41469112b7448af227a35341531) (TextureImporter) -> (artifact id: 'f5df88c31ab2fa28818440951186e2ef') in 0.0559404 seconds
+Refreshing native plugins compatible for Editor in 0.41 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=e66ec6248e5ef8441a8bdda648f96c4f): Total: 0.075 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Art/Textures/Environment/CC0/brown_mud_dry_nor_1k.jpg using Guid(c88fe3c630d6b87459d5c40781695aa8) (TextureImporter) -> (artifact id: 'a6e1f88de35a34ca8954d6490115dea6') in 0.0549935 seconds
+Refreshing native plugins compatible for Editor in 0.33 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=2eee07af5e863b147b89c471e4304cb5): Total: 0.070 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Art/Textures/Environment/CC0/plaster_grey_04_diff_1k.jpg using Guid(d124396e29b96364c87b7b39f647008a) (TextureImporter) -> (artifact id: 'df8486e1fa83d137ccdb7ad9bfcb5ff6') in 0.0612235 seconds
+Refreshing native plugins compatible for Editor in 0.42 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=211a3263353ce2d48b3beaaf4fd4bae2): Total: 0.076 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Art/Textures/Environment/CC0/plaster_grey_04_nor_1k.jpg using Guid(ed41b7d211121b6429c266ae49c61266) (TextureImporter) -> (artifact id: 'e6e74713e9bd0390cec83c840b891a1d') in 0.0517623 seconds
+Refreshing native plugins compatible for Editor in 0.44 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=8a8ef8e4d1f905142b138aed208a1936): Total: 0.067 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Art/Textures/Environment/CC0/bark_brown_02_diff_1k.jpg using Guid(9f074004887865041a9cc7681d836a36) (TextureImporter) -> (artifact id: '3cf0fb3cb8ee687fb48b0fe7a828c365') in 0.054946 seconds
+Refreshing native plugins compatible for Editor in 0.48 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=7d899b21fbd89ed44a2a9bc29f196e22): Total: 0.071 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Art/Textures/Environment/CC0/bark_brown_02_nor_1k.jpg using Guid(06e30f6c2c44c0c4995859465f1ff98c) (TextureImporter) -> (artifact id: '72db780e518d19b77a7ae41874a2dc38') in 0.0553422 seconds
+Refreshing native plugins compatible for Editor in 0.49 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=29b714bb95c09ed4fbc08895a1607932): Total: 0.077 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=90732c55ba82e3f49b8e1fcd52330a3e): Total: 0.017 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=5eaa77a112a8b5441b434f3b7bc4f325): Total: 0.016 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=40caf6ce78e546d4ebeaec93e3aa0a04): Total: 0.014 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=872774e9cbcc82c4192f5a40753152bc): Total: 0.013 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=6a9461fc4ed6ce743bcf020ae2ac4fbc): Total: 0.012 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=563bc48aa40348240ac875ea36b8613f): Total: 0.014 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=d5d32b58a7d04e143b88ee197aaf00e9): Total: 0.014 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=719556dd7997bf144ad5c114e0e94ec4): Total: 0.013 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=1027c45f1cae4b64daddd19bf5fec4ba): Total: 0.012 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=2134567d7d8c15143a349e14d13f1973): Total: 0.013 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=b6893badb0e5e2e409eab8eb87cc6c8c): Total: 0.013 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=17744ba6b85005945854c55eb51db45c): Total: 0.014 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=a9214dfed9bbdf243ba62ff84d379758): Total: 0.016 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=524c75a805a7c154aadd8dd68bf1fc46): Total: 0.024 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=49b9bd260de33ac4fb11f87e188109f9): Total: 0.023 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=996ec5aa6c8bb154796056dfb590e62b): Total: 0.020 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 4245 unused Assets / (1.1 MB). Loaded Objects now: 4800.
+Memory consumption went from 183.7 MB to 182.6 MB.
+Total: 30.791300 ms (FindLiveObjects: 1.442000 ms CreateObjectMapping: 2.010000 ms MarkObjects: 18.108300 ms  DeleteObjects: 9.227800 ms)
+
+Asset Pipeline Refresh (id=449bfb2bbb2033f488d55cd5a8af79fe): Total: 0.022 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=95695398a76671a41a391aaf579ed9e8): Total: 0.013 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Art/Materials/Environment/M_Slice_FloatingBuoy.mat using Guid(ff05e85a8f5649a4a90412c67362dd5e) (NativeFormatImporter) -> (artifact id: 'f2b2a5abc553360261269bfdb09eeaa9') in 0.0040072 seconds
+Refreshing native plugins compatible for Editor in 0.41 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=ba6d8b39587133f41a7c7b5d36b83d1e): Total: 0.054 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Art/Materials/Environment/M_Slice_DestructibleCrate.mat using Guid(cddd5e619c09fa646a46961457ae8414) (NativeFormatImporter) -> (artifact id: '87b3986d5f95d37136352c8df5fb722d') in 0.001726 seconds
+Refreshing native plugins compatible for Editor in 0.35 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=446445b4f6baa1047aa0c337212cd643): Total: 0.037 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Art/Materials/Environment/M_Slice_Skyline.mat using Guid(a004f90caab630645a555ceae747a279) (NativeFormatImporter) -> (artifact id: '8cebf6b7cf8ad7c22174cd5cad2a21b0') in 0.0016765 seconds
+Start importing Assets/Art/Materials/Environment/M_Slice_KaraikaduBridgeConcrete.mat using Guid(422878de0e4f78444aa73d2aeb4b7826) (NativeFormatImporter) -> (artifact id: '82bf18c36c7cebbb2aedb167c5c826c5') in 0.0015849 seconds
+Start importing Assets/Art/Materials/Environment/M_Slice_NpcHair.mat using Guid(03890fc9ef90f2042b0aff9e32752d03) (NativeFormatImporter) -> (artifact id: '9766c000bf78842ba8597745168e92a6') in 0.00232 seconds
+Start importing Assets/Art/Materials/Environment/M_Slice_BeachSandWet.mat using Guid(63dc87e1264cf6148a233dce5e9617b8) (NativeFormatImporter) -> (artifact id: '63ef0361560a412fb6361b46301a9da1') in 0.0015413 seconds
+Start importing Assets/Art/Materials/Environment/M_Slice_LineYellow.mat using Guid(e36e75a3617ff374d8c157a51d5bc59e) (NativeFormatImporter) -> (artifact id: 'ac19b076bef9f96e3e5f870ca5e1cba0') in 0.001563 seconds
+Start importing Assets/Art/Materials/Environment/M_Slice_KaraikaduGrass.mat using Guid(9698c46833a31cd4687e4f3bcab91011) (NativeFormatImporter) -> (artifact id: '784c9edc2bede0f2a8e10e914c7c7c7c') in 0.0015578 seconds
+Start importing Assets/Art/Materials/Environment/M_Slice_CurbDark.mat using Guid(0733d5f57b4891a42955b9b0e97c2a12) (NativeFormatImporter) -> (artifact id: '3ee14b6fefbadc40e8d51de644fded9a') in 0.0015241 seconds
+Start importing Assets/Art/Materials/Environment/M_Slice_Sidewalk.mat using Guid(b744b14297aeaca44bd5cbf39b9ebf45) (NativeFormatImporter) -> (artifact id: '66b56e1d4f5bdee64e78ac390612ae5e') in 0.0021136 seconds
+Start importing Assets/Art/Materials/Environment/M_Slice_BenchWood.mat using Guid(b7f6a09a48f5942449ae511ca4c0a0d6) (NativeFormatImporter) -> (artifact id: '65aca67369e66b8837717ee577e106d1') in 0.0019667 seconds
+Start importing Assets/Art/Materials/Environment/M_Slice_Crate.mat using Guid(e7e73443138711343b9248b4c3fa6917) (NativeFormatImporter) -> (artifact id: '2c4bce91bb78e18ac6885ec4d429cf77') in 0.0015742 seconds
+Start importing Assets/Art/Materials/Environment/M_Slice_LineWhite.mat using Guid(28466b34c881f094692af49ca8b300f6) (NativeFormatImporter) -> (artifact id: '88213089e9d1d1d67215ec9b3c865ab5') in 0.0015445 seconds
+Start importing Assets/Art/Materials/Environment/M_Slice_Plaster.mat using Guid(d8b6e11f7753cde4baaf4124e4935f4d) (NativeFormatImporter) -> (artifact id: 'f8b0750424147e85e42f10dd99a618a8') in 0.001543 seconds
+Start importing Assets/Art/Materials/Environment/M_Slice_InteriorFurniture.mat using Guid(79e44fa8eb7d86b409a76d3aeed44672) (NativeFormatImporter) -> (artifact id: '275ac7e7d97c67d0a49254ec9a2e963b') in 0.0015469 seconds
+Start importing Assets/Art/Materials/Environment/M_Slice_Bark.mat using Guid(f9903565dd0082141a4d1c439d8d0d3b) (NativeFormatImporter) -> (artifact id: 'b9657e4ddcd82369c7c3c89a2056af89') in 0.0017195 seconds
+Start importing Assets/Art/Materials/Environment/M_Slice_BeachSandDry.mat using Guid(7a7d8f4d1e2cfff4d957188e9de1b170) (NativeFormatImporter) -> (artifact id: 'cb2cc741e9fda5ee684c0b594910a98d') in 0.0016245 seconds
+Start importing Assets/Art/Materials/Environment/M_Slice_SeaHorizon.mat using Guid(fa5337955590a6946bbe4076c744cab7) (NativeFormatImporter) -> (artifact id: '434df6667172bdcfa6170b1e9966f174') in 0.0015646 seconds
+Start importing Assets/Art/Materials/Environment/M_Slice_Grass.mat using Guid(9b155925434417241b20d24cd3ee24a6) (NativeFormatImporter) -> (artifact id: '908c97a14f050db9caadef6713a5ca76') in 0.001586 seconds
+Start importing Assets/Art/Materials/Environment/M_Slice_InteriorFloor.mat using Guid(abe1f3a11f6f50a4fae220179e14cf8a) (NativeFormatImporter) -> (artifact id: '1ba635cf155050f43902379bd45ee909') in 0.0016638 seconds
+Start importing Assets/Art/Materials/Environment/M_Slice_PoliceCruiser.mat using Guid(bbeca8b9f6c095541b127c27bdf09684) (NativeFormatImporter) -> (artifact id: 'ed5b100bc9c36c742651a0231e74b7e7') in 0.0015428 seconds
+Start importing Assets/Art/Materials/Environment/M_Slice_Opponent.mat using Guid(2c4bd3a1cc4425b4b8859f78d86a1feb) (NativeFormatImporter) -> (artifact id: 'd8b26a4ef65a818d4f913de98f5272b9') in 0.001609 seconds
+Start importing Assets/Art/Materials/Environment/M_Slice_Pedestrian.mat using Guid(9c036f287082c3f429b11e0f8ebbd000) (NativeFormatImporter) -> (artifact id: 'c800466011d6727510e041a41746a31f') in 0.0021602 seconds
+Start importing Assets/Art/Materials/Environment/M_Slice_Asphalt.mat using Guid(ac2853d209fc5e840a98a85911b7c308) (NativeFormatImporter) -> (artifact id: '018611d5b378f4025ac2d186e9389340') in 0.0017398 seconds
+Start importing Assets/Art/Materials/Environment/M_Slice_InteriorWall.mat using Guid(fc8036c429fe04540885ba536b02d63e) (NativeFormatImporter) -> (artifact id: '93ea1e5785838680b74d755dd74b0bb2') in 0.0016102 seconds
+Start importing Assets/Art/Materials/Environment/M_Slice_DestructibleCrate.mat using Guid(cddd5e619c09fa646a46961457ae8414) (NativeFormatImporter) -> (artifact id: '3c79d6141bed5802f543bcd3d1e3d830') in 0.0015092 seconds
+Start importing Assets/Art/Materials/Environment/M_Slice_NpcSkin.mat using Guid(fe01932853b556f418168441db37c040) (NativeFormatImporter) -> (artifact id: '767c50666b88622fff0049da4d179cd0') in 0.0014901 seconds
+Start importing Assets/Art/Materials/Environment/M_Slice_NpcTrousers.mat using Guid(6fc718bf9661f5f4fb1ce9fcc80583ea) (NativeFormatImporter) -> (artifact id: 'a376d4baf9decaa10bce784f18fd2009') in 0.0015047 seconds
+Start importing Assets/Art/Materials/Environment/M_Slice_Traffic.mat using Guid(df589a6c5a41b2e4b904d0594a6bd11f) (NativeFormatImporter) -> (artifact id: '666e276ea93085abced65f44294af3e0') in 0.0015333 seconds
+Start importing Assets/Art/Materials/Environment/M_Slice_FloatingBuoy.mat using Guid(ff05e85a8f5649a4a90412c67362dd5e) (NativeFormatImporter) -> (artifact id: '19ddfffc14d9578e9a41889d289829f9') in 0.0020574 seconds
+Refreshing native plugins compatible for Editor in 0.38 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=10c8a2dc2839bad41b552e43027fb9e8): Total: 0.129 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Scenes/Karaikadu_VisualSlice.unity using Guid(25aa29708c333a2408cfe8f194d2a167) (DefaultImporter) -> (artifact id: 'e03e0f6ac0ecdd1148c6037d0fbfb0fd') in 0.0013058 seconds
+Refreshing native plugins compatible for Editor in 0.47 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=53a720fef11c671459d47205a1c175d9): Total: 0.034 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+[Phase 05B.3] Created Realistic Karaikadu Commercial Street -> Assets/Scenes/Karaikadu_VisualSlice.unity
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CSVS.GodMode.Editor.KaraikaduVisualSliceBuilder:CreateKaraikaduVisualSliceScene () (at Assets/Editor/KaraikaduVisualSliceBuilder.cs:300)
+
+(Filename: Assets/Editor/KaraikaduVisualSliceBuilder.cs Line: 300)
+
+Batchmode quit successfully invoked - shutting down!
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+[Licensing::IpcConnector] LicenseClient-Admin-notifications channel disconnected successfully.
+[Licensing::IpcConnector] LicenseClient-Admin channel disconnected successfully.
+AcceleratorClientConnectionCallback - disconnected - :0
+Cleanup mono
+Exiting batchmode successfully now!
+Exiting without the bug reporter. Application will terminate with return code 0

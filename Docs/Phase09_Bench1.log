@@ -1,0 +1,41 @@
+Mono path[0] = 'D:/Development/CSVS-GodMode/Builds/Windows_Phase09/PowerUnknown_Data/Managed'
+Mono config path = 'D:/Development/CSVS-GodMode/Builds/Windows_Phase09/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.84f1 (78ab6fc243d5)
+[Subsystems] Discovering subsystems at path D:/Development/CSVS-GodMode/Builds/Windows_Phase09/PowerUnknown_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: Intel(R) UHD Graphics 630 (ID=0x9bc8)
+    Vendor:   Intel
+    VRAM:     4032 MB
+    Driver:   31.0.101.2140
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.147 seconds
+- Finished resetting the current domain, in  0.003 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+Using Windows.Gaming.Input
+XInput1_3.dll not found. Trying XInput9_1_0.dll instead...
+<RI> Input initialized.
+UnloadTime: 2.240200 ms
+Unloading 5 Unused Serialized files (Serialized files now loaded: 0)
+RenderGraph is now enabled.
+UnloadTime: 1.288700 ms
+Unloading 7 unused Assets to reduce memory usage. Loaded Objects now: 10619.
+Total: 4.449200 ms (FindLiveObjects: 1.404100 ms CreateObjectMapping: 0.242600 ms MarkObjects: 2.751900 ms  DeleteObjects: 0.050400 ms)
+
+[Phase062 Benchmark] ColdMaxMs=385.19 Frames=7190 AvgFPS=59.9 Slowest1PctFPS=52.1 P95FrameMs=16.67 P99FrameMs=17.00 AvgFrameMs=16.69 GCMemMB=6 AvgSwitchMs=19.98
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

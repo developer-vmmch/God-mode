@@ -35,8 +35,7 @@ namespace CSVS.GodMode.Physics3D
             var rb = other.attachedRigidbody;
             if (rb != null && !rb.isKinematic)
             {
-                rb.AddForce(Vector3.up * buoyancyAcceleration, ForceMode.Acceleration);
-                rb.linearDamping = waterDrag;
+                OceanSurfaceSampler.ApplyBuoyancy(rb, buoyancyAcceleration, waterDrag);
             }
         }
     }

@@ -15,7 +15,9 @@ using CSVS.GodMode.AI;
 using CSVS.GodMode.Audio;
 using CSVS.GodMode.Characters;
 using CSVS.GodMode.Core;
+using CSVS.GodMode.Destruction;
 using CSVS.GodMode.Environment;
+using CSVS.GodMode.Physics3D;
 using CSVS.GodMode.Player;
 using CSVS.GodMode.UI;
 using CSVS.GodMode.World;
@@ -156,6 +158,7 @@ namespace CSVS.GodMode.Editor
             baseGround.transform.position = new Vector3(0f, -0.5f, 0f);
             baseGround.transform.localScale = new Vector3(150f, 1f, 150f);
             baseGround.GetComponent<Renderer>().sharedMaterial = matAsphalt;
+            baseGround.GetComponent<Collider>().sharedMaterial = PhysicalMaterialLibrary.GetOrCreateMaterial(Phase09SurfaceType.Asphalt);
 
             for (int side = -1; side <= 1; side += 2)
             {
@@ -772,6 +775,29 @@ namespace CSVS.GodMode.Editor
             CreatePortal(portalsRoot.transform, "Portal_CoreChargingBay", new Vector3(-20f, 0.2f, 30f), "Core Charging Bay", BuildingServiceType.CoreChargingStation);
             CreatePortal(portalsRoot.transform, "Portal_PoliceHQ", new Vector3(-120f, 0.2f, 22f), "Police HQ", BuildingServiceType.PoliceHQBriefing);
             CreatePortal(portalsRoot.transform, "Portal_MunicipalHospital", new Vector3(140f, 0.2f, -150f), "Municipal Hospital", BuildingServiceType.HospitalHeal);
+
+            // Phase 09F/09G: Floating Ocean Buoys & Destructible Training Crates
+            Material buoyMat = GetOrCreateMat("M_Slice_FloatingBuoy", new Color(0.92f, 0.42f, 0.12f), 0.35f);
+            Material crateMat = GetOrCreateMat("M_Slice_DestructibleCrate", new Color(0.62f, 0.44f, 0.22f), 0.20f);
+            for (int i = 0; i < 2; i++)
+            {
+                var buoy = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                buoy.name = $"Coastal_FloatingBuoy_{i + 1}";
+                buoy.transform.SetParent(portalsRoot.transform);
+                buoy.transform.position = new Vector3(296f + i * 6f, 0.1f, -12f + i * 24f);
+                buoy.transform.localScale = new Vector3(1.1f, 0.9f, 1.1f);
+                buoy.GetComponent<Renderer>().sharedMaterial = buoyMat;
+                var rb = buoy.AddComponent<Rigidbody>();
+                rb.mass = 18f;
+
+                var dCrate = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                dCrate.name = $"Training_DestructibleCrate_{i + 1}";
+                dCrate.transform.SetParent(portalsRoot.transform);
+                dCrate.transform.position = new Vector3(-7.5f + i * 15f, 0.55f, -14f);
+                dCrate.transform.localScale = new Vector3(1.0f, 1.0f, 1.0f);
+                dCrate.GetComponent<Renderer>().sharedMaterial = crateMat;
+                dCrate.AddComponent<DestructibleStreetProp>().Configure(35f, false, Phase09SurfaceType.Wood);
+            }
 
             // Stage F: 5 Accessible Furnished Building Interiors (Police HQ, Convenience Shop, Tea Shop, Safe House, VMM-112 Garage)
             var interiorsRoot = new GameObject("Karaikadu_Phase08_BuildingInteriors");

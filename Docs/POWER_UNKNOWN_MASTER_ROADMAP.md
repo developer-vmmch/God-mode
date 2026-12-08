@@ -57,7 +57,7 @@ PHASE 07.2: Real Karaikal OSM Import, UTM Zone 44N Projection, Street-Level GPS 
 PHASE 08: Karaikadu Living City, Offline NPC Intelligence, Interactive Portals & Weather (08A–08L IMPLEMENTED — PENDING FOUNDER VISUAL REVIEW)
    │
    ▼
-PHASE 09: Modular Architectural Kits & Environmental Dressing
+PHASE 09: Advanced Physics, Physical Materials, Ocean Buoyancy & Controlled Destruction (09A–09L IMPLEMENTED — PENDING FOUNDER VISUAL REVIEW)
    │
    ▼
 PHASE 10: First High-Quality Playable District (Vertical Slice)

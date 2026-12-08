@@ -5,6 +5,16 @@ All notable changes to this project are documented in this file in chronological
 
 ---
 
+## [V0.9.0-Phase09A-09L] — 2026-12-08 (Physical Material Library, Ocean Buoyancy Sampling, Controlled Destruction & 134/134 Tests)
+
+### Added & Fixed
+- **Physical Material Library (`PhysicalMaterialLibrary.cs`):** Added 12 surface physics profiles (`Asphalt`, `Concrete`, `Metal`, `Wood`, `Glass`, `Rubber`, `DrySand`, `WetSand`, `Soil`, `Grass`, `WetPavement`, `Ice`) with cached Unity `PhysicsMaterial`s.
+- **Ocean Buoyancy & Wave Sampling (`OceanSurfaceSampler.cs`, `WaterVolume.cs`):** Synchronized analytical wave sampling with `KaraikaduOceanURP.shader` and added wave-sampled buoyancy + drag on floating `Rigidbody` props (`Coastal_FloatingBuoy_1`, `Coastal_FloatingBuoy_2`).
+- **Controlled Destruction (`DestructibleStreetProp.cs`, `KaraikaduVisualSliceBuilder.cs`):** Added damage-threshold fracture, protected-landmark preservation, pooled sleeping debris chunks, and destructible training crates (`Training_DestructibleCrate_1`, `Training_DestructibleCrate_2`).
+- **Verification & Build (`Phase09ComprehensiveTests.cs`, `PowerUnknownWindowsBuilder.cs`):** **`134 / 134`** tests passing (`77/77` EditMode, `57/57` PlayMode), delivered `Builds/Windows_Phase09/PowerUnknown.exe` (`SHA256_MANIFEST.txt`, `NormalLaunchAlive=True`), and measured **`59.9 / 59.9 / 59.9 Avg FPS`** over 3× 120s runs. Visual acceptance **PENDING FOUNDER REVIEW**.
+
+---
+
 ## [V0.8.1-Phase08.1] — 2026-12-08 (Visual QA, Articulated NPCs, Blender Traffic, 5 Accessible Interiors, Visible Rain & 131/131 Tests)
 
 ### Added & Fixed
