@@ -5,6 +5,7 @@ using System;
 using System.IO;
 using UnityEngine;
 using CSVS.GodMode.Characters;
+using CSVS.GodMode.Navigation;
 using CSVS.GodMode.Vehicles;
 
 namespace CSVS.GodMode.Core
@@ -23,6 +24,9 @@ namespace CSVS.GodMode.Core
         public float[] rajPos = new float[3];
         public float[] waterPos = new float[3];
         public float[] vmmPos = new float[3];
+        public bool hasCustomWaypoint;
+        public float waypointX;
+        public float waypointZ;
     }
 
     public static class OpenWorldSaveSystem
@@ -59,6 +63,16 @@ namespace CSVS.GodMode.Core
             var vmm = UnityEngine.Object.FindFirstObjectByType<VMM112VehicleController>();
             if (vmm != null)
                 data.vmmPos = new[] { vmm.transform.position.x, vmm.transform.position.y, vmm.transform.position.z };
+
+            var nav = WorldNavigationService.Instance != null
+                ? WorldNavigationService.Instance
+                : UnityEngine.Object.FindFirstObjectByType<WorldNavigationService>();
+            if (nav != null && nav.HasActiveRoute)
+            {
+                data.hasCustomWaypoint = true;
+                data.waypointX = nav.ActiveWaypoint.x;
+                data.waypointZ = nav.ActiveWaypoint.z;
+            }
 
             File.WriteAllText(targetPath, JsonUtility.ToJson(data, true));
             return true;
@@ -100,6 +114,21 @@ namespace CSVS.GodMode.Core
             var tut = UnityEngine.Object.FindFirstObjectByType<KaraikaduTutorialManager>();
             if (tut != null) tut.ForceSetStep(data.tutorialStep);
             mgr.SwitchImmediate((PlayableCharacterID)data.activeCharacterIndex);
+
+            var nav = WorldNavigationService.Instance != null
+                ? WorldNavigationService.Instance
+                : UnityEngine.Object.FindFirstObjectByType<WorldNavigationService>();
+            if (nav != null)
+            {
+                if (data.hasCustomWaypoint)
+                {
+                    nav.SetWaypoint(new Vector3(data.waypointX, 0f, data.waypointZ), isCustom: true, label: "Saved Waypoint");
+                }
+                else
+                {
+                    nav.ClearWaypoint();
+                }
+            }
             return true;
         }
     }

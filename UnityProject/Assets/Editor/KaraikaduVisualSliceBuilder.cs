@@ -18,6 +18,7 @@ using CSVS.GodMode.Core;
 using CSVS.GodMode.Player;
 using CSVS.GodMode.UI;
 using CSVS.GodMode.World;
+using CSVS.GodMode.Navigation;
 
 namespace CSVS.GodMode.Editor
 {
@@ -254,9 +255,14 @@ namespace CSVS.GodMode.Editor
             managers.AddComponent<EnvironmentalAmbienceAudio>();
             managers.AddComponent<TrafficSignalController>();
             var chunkStreamer = managers.AddComponent<WorldChunkStreamer>();
+            chunkStreamer.ConfigureRadii(320f, 420f);
+            managers.AddComponent<KaraikaduMapData>();
+            managers.AddComponent<WorldNavigationService>();
+            managers.AddComponent<KaraikaduWorldMapUI>();
 
             IntegratePhase062GameplayAndSkyline(worldRoot);
             IntegratePhase07OpenWorldCity(worldRoot);
+            IntegratePhase071GeographyAndRoadNetwork(worldRoot.transform, matAsphalt);
             chunkStreamer.RefreshChunkRegistry();
 
             Vector3[] spawns = {
@@ -627,6 +633,70 @@ namespace CSVS.GodMode.Editor
                 SpawnPedestrian(parent, $"Pedestrian_West_{i + 1}", new Vector3(-9.2f, 1.0f, -20f + i * 16f), westSidewalk, pedMat);
                 SpawnPedestrian(parent, $"Pedestrian_East_{i + 1}", new Vector3( 9.2f, 1.0f,  25f - i * 16f), eastSidewalk, pedMat);
             }
+        }
+
+        private static void IntegratePhase071GeographyAndRoadNetwork(Transform parent, Material asphaltMat)
+        {
+            Material grassMat = GetOrCreateMat("M_Slice_KaraikaduGrass", new Color(0.24f, 0.34f, 0.19f), 0.12f);
+            Material concreteMat = GetOrCreateMat("M_Slice_KaraikaduBridgeConcrete", new Color(0.45f, 0.44f, 0.41f), 0.25f);
+            var geoRoot = new GameObject("Karaikadu_Phase071_Geography");
+            geoRoot.transform.SetParent(parent);
+
+            Material waterMat = GetOrCreateMat("M_Slice_KaraikaduWater", new Color(0.11f, 0.42f, 0.62f), 0.78f);
+
+            // 1. 2km x 2km Playable Landmass Base
+            var terrain2km = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            terrain2km.name = "Karaikadu_2km_BaseTerrain";
+            terrain2km.transform.SetParent(geoRoot.transform);
+            terrain2km.transform.position = new Vector3(0f, -0.60f, 0f);
+            terrain2km.transform.localScale = new Vector3(2000f, 0.4f, 2000f);
+            terrain2km.GetComponent<Renderer>().sharedMaterial = grassMat;
+
+            // 2. Bay of Bengal Coastline (East)
+            var bay = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            bay.name = "BayOfBengal_Ocean";
+            bay.transform.SetParent(geoRoot.transform);
+            bay.transform.position = new Vector3(880f, -0.45f, 0f);
+            bay.transform.localScale = new Vector3(280f, 0.35f, 2000f);
+            bay.GetComponent<Renderer>().sharedMaterial = waterMat;
+
+            // 3. Arasalar River Channel (Z = -220m)
+            var river = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            river.name = "ArasalarRiver_Channel";
+            river.transform.SetParent(geoRoot.transform);
+            river.transform.position = new Vector3(-120f, -0.42f, -220f);
+            river.transform.localScale = new Vector3(1760f, 0.35f, 36f);
+            river.GetComponent<Renderer>().sharedMaterial = waterMat;
+
+            // 4. Central & Coastal Bridges across Arasalar River
+            var centralBridge = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            centralBridge.name = "Arasalar_CentralBridge";
+            centralBridge.transform.SetParent(geoRoot.transform);
+            centralBridge.transform.position = new Vector3(0f, 0.20f, -220f);
+            centralBridge.transform.localScale = new Vector3(16f, 0.8f, 48f);
+            centralBridge.GetComponent<Renderer>().sharedMaterial = concreteMat;
+
+            var coastalBridge = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            coastalBridge.name = "Arasalar_CoastalBridge";
+            coastalBridge.transform.SetParent(geoRoot.transform);
+            coastalBridge.transform.position = new Vector3(680f, 0.20f, -220f);
+            coastalBridge.transform.localScale = new Vector3(16f, 0.8f, 48f);
+            coastalBridge.GetComponent<Renderer>().sharedMaterial = concreteMat;
+
+            // 5. Coastal Boulevard & Regional Connectors
+            var coastalRoad = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            coastalRoad.name = "Karaikadu_CoastalRoad_NS";
+            coastalRoad.transform.SetParent(geoRoot.transform);
+            coastalRoad.transform.position = new Vector3(680f, -0.10f, 0f);
+            coastalRoad.transform.localScale = new Vector3(12f, 0.1f, 1680f);
+            coastalRoad.GetComponent<Renderer>().sharedMaterial = asphaltMat;
+
+            var kottucherryRoad = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            kottucherryRoad.name = "Karaikadu_Kottucherry_Road";
+            kottucherryRoad.transform.SetParent(geoRoot.transform);
+            kottucherryRoad.transform.position = new Vector3(60f, -0.10f, 450f);
+            kottucherryRoad.transform.localScale = new Vector3(10f, 0.1f, 540f);
+            kottucherryRoad.GetComponent<Renderer>().sharedMaterial = asphaltMat;
         }
 
         private static void CreateDistrictChunk(Transform parent, string id, Vector2Int coord, Vector3 center, string districtName, System.Action<Transform> populate)

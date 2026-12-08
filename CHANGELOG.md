@@ -5,6 +5,16 @@ All notable changes to this project are documented in this file in chronological
 
 ---
 
+## [V0.7.1-Phase07.1A-07.1J] — 2026-12-08 (Karaikal-Inspired 2km × 2km Open World, Offline GIS, 3-Theme World Map, Circular Minimap & A* GPS)
+
+### Added & Fixed
+- **Offline Karaikal-Inspired Geography & GIS (`generate_karaikadu_map_data.py`, `KaraikaduMapData.json`, `KaraikaduMapData.cs`):** Projected Karaikal origin (`10.9254° N, 79.8380° E`) into a `2km × 2km` playable Karaikadu 2040 open world (`5km × 5km` expansion-ready) with `18` road/bridge nodes, `23` bidirectional edges, `14` landmarks, Arasalar River (`Z ≈ -220m`) with Central & Coastal bridges, and Bay of Bengal coastline.
+- **Offline A* GPS Routing & Save Persistence (`WorldNavigationService.cs`, `OpenWorldSaveSystem.cs`):** Implemented mode-aware A* routing (`Walking`, `Driving`, `PoliceArmor`, `Mehazode`, `WaterGirl`), out-of-bounds/NaN rejection, off-route auto-recalculation, arrival detection, bilingual English+Tamil Kevin AI alerts, and Save/Load waypoint persistence (`hasCustomWaypoint`, `waypointX`, `waypointZ`).
+- **Full-Screen 3-Theme World Map & Live Circular Minimap (`KaraikaduWorldMapUI.cs`, `Phase05GameplayHUD.cs`):** Added `M`-toggled full-screen map with `InputContext.Menu` isolation, 3 themes (`CoastalTerrain` default, `MidnightTactical`, `ClassicOpenWorld`), `LMB`/`RMB` waypoints, wheel zoom, pan, `Home` recenter, `Tab` marker filters, landmark search, and a live bottom-left circular minimap with Health/Energy bars and turn-by-turn GPS card.
+- **Verification & Build (`Phase071ComprehensiveTests.cs`, `PowerUnknownWindowsBuilder.cs`):** **`120 / 120`** tests passing (`77/77` EditMode, `43/43` PlayMode); `Builds/Windows_Phase07_1/PowerUnknown.exe` (`SHA256_MANIFEST.txt`) measured **`59.8 / 59.9 / 59.9 Avg FPS`** over 3× 120s runs. Visual acceptance **PENDING FOUNDER REVIEW**.
+
+---
+
 ## [V0.7.0-Phase07A-07J] — 2026-12-08 (500m × 500m Open-World City, Chunk Streaming, Modular Districts, Traffic, Pedestrians & Save/Load)
 
 ### Added & Fixed

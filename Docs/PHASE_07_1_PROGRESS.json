@@ -1,0 +1,13 @@
+{
+  "phase": "07.1",
+  "title": "Real Karaikal Geography, Karaikadu 2040 Open World, World Map, Minimap & GPS",
+  "status": "COMPLETED",
+  "founderVisualAcceptance": "PENDING FOUNDER REVIEW",
+  "playableAreaMetres": "2000x2000",
+  "expansionReadyMetres": "5000x5000",
+  "gisNodes": 18,
+  "gisEdges": 23,
+  "gisLandmarks": 14,
+  "buildPath": "Builds/Windows_Phase07_1/PowerUnknown.exe",
+  "backupPath": "Builds/Backup_Phase07/PowerUnknown.exe"
+}

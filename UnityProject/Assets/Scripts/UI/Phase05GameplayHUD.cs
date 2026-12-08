@@ -88,7 +88,7 @@ namespace CSVS.GodMode.UI
                     StartCoroutine(RunPhase061BenchmarkRoutine());
                     break;
                 }
-                if (arg == "-phase062-bench" || arg == "-phase05cg-bench" || arg == "-phase07-bench")
+                if (arg == "-phase062-bench" || arg == "-phase05cg-bench" || arg == "-phase07-bench" || arg == "-phase071-bench")
                 {
                     StartCoroutine(RunPhase062BenchmarkRoutine());
                     break;
@@ -445,7 +445,10 @@ namespace CSVS.GodMode.UI
                 if (_fpsText != null) _fpsText.gameObject.SetActive(showFPS);
             }
             if (GameInputManager.WasMapToggleTriggered)
-                _showMap = !_showMap;
+            {
+                if (KaraikaduWorldMapUI.Instance == null)
+                    _showMap = !_showMap;
+            }
             if (Input.GetKeyDown(KeyCode.F9))
             {
                 if (OpenWorldSaveSystem.SaveGame())
@@ -488,7 +491,7 @@ namespace CSVS.GodMode.UI
                 GUI.Box(new Rect(Screen.width * 0.5f - 260f, 12f, 520f, 34f), _tutorial.CurrentObjectiveText);
             }
 
-            if (_showMap && !_isPaused)
+            if (_showMap && !_isPaused && KaraikaduWorldMapUI.Instance == null)
             {
                 Vector3 pPos = Vector3.zero;
                 if (CharacterSwitchManager.Instance != null)

@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="43" result="Passed" total="43" passed="43" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-08 09:25:13Z" end-time="2026-12-08 09:25:29Z" duration="15.7629855">
+  <test-suite type="TestSuite" id="1066" name="Power Unknown" fullname="Power Unknown" runstate="Runnable" testcasecount="43" result="Passed" start-time="2026-12-08 09:25:13Z" end-time="2026-12-08 09:25:29Z" duration="15.762986" total="43" passed="43" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1058" name="CSVS.GodMode.Runtime.Tests.dll" fullname="D:/Development/CSVS-GodMode/UnityProject/Library/ScriptAssemblies/CSVS.GodMode.Runtime.Tests.dll" runstate="Runnable" testcasecount="43" result="Passed" start-time="2026-12-08 09:25:13Z" end-time="2026-12-08 09:25:29Z" duration="15.752493" total="43" passed="43" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="17208" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1059" name="CSVS" fullname="CSVS" runstate="Runnable" testcasecount="43" result="Passed" start-time="2026-12-08 09:25:13Z" end-time="2026-12-08 09:25:29Z" duration="15.751130" total="43" passed="43" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1060" name="GodMode" fullname="CSVS.GodMode" runstate="Runnable" testcasecount="43" result="Passed" start-time="2026-12-08 09:25:13Z" end-time="2026-12-08 09:25:29Z" duration="15.749845" total="43" passed="43" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1061" name="Tests" fullname="CSVS.GodMode.Tests" runstate="Runnable" testcasecount="43" result="Passed" start-time="2026-12-08 09:25:13Z" end-time="2026-12-08 09:25:29Z" duration="15.748552" total="43" passed="43" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1001" name="AbilityStateTests" fullname="CSVS.GodMode.Tests.AbilityStateTests" classname="CSVS.GodMode.Tests.AbilityStateTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-08 09:25:13Z" end-time="2026-12-08 09:25:13Z" duration="0.038864" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1004" name="FiringHeatVision_PreventsConflictingGrab" fullname="CSVS.GodMode.Tests.AbilityStateTests.FiringHeatVision_PreventsConflictingGrab" methodname="FiringHeatVision_PreventsConflictingGrab" classname="CSVS.GodMode.Tests.AbilityStateTests" runstate="Runnable" seed="979806285" result="Passed" start-time="2026-12-08 09:25:13Z" end-time="2026-12-08 09:25:13Z" duration="0.021815" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1005" name="GravityTether_CoordinatesStateProperly" fullname="CSVS.GodMode.Tests.AbilityStateTests.GravityTether_CoordinatesStateProperly" methodname="GravityTether_CoordinatesStateProperly" classname="CSVS.GodMode.Tests.AbilityStateTests" runstate="Runnable" seed="1114341161" result="Passed" start-time="2026-12-08 09:25:13Z" end-time="2026-12-08 09:25:13Z" duration="0.000804" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1003" name="HoldingObject_LocksOutHeatVisionAndOffensiveAbilities" fullname="CSVS.GodMode.Tests.AbilityStateTests.HoldingObject_LocksOutHeatVisionAndOffensiveAbilities" methodname="HoldingObject_LocksOutHeatVisionAndOffensiveAbilities" classname="CSVS.GodMode.Tests.AbilityStateTests" runstate="Runnable" seed="39062401" result="Passed" start-time="2026-12-08 09:25:13Z" end-time="2026-12-08 09:25:13Z" duration="0.000395" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1002" name="InitialAbilityState_IsIdle" fullname="CSVS.GodMode.Tests.AbilityStateTests.InitialAbilityState_IsIdle" methodname="InitialAbilityState_IsIdle" classname="CSVS.GodMode.Tests.AbilityStateTests" runstate="Runnable" seed="1756238586" result="Passed" start-time="2026-12-08 09:25:13Z" end-time="2026-12-08 09:25:13Z" duration="0.000321" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1006" name="ChaosSystemTests" fullname="CSVS.GodMode.Tests.ChaosSystemTests" classname="CSVS.GodMode.Tests.ChaosSystemTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-08 09:25:13Z" end-time="2026-12-08 09:25:13Z" duration="0.004415" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1008" name="AddChaos_AccumulatesScoreAndAppliesMultiplier" fullname="CSVS.GodMode.Tests.ChaosSystemTests.AddChaos_AccumulatesScoreAndAppliesMultiplier" methodname="AddChaos_AccumulatesScoreAndAppliesMultiplier" classname="CSVS.GodMode.Tests.ChaosSystemTests" runstate="Runnable" seed="2068347404" result="Passed" start-time="2026-12-08 09:25:13Z" end-time="2026-12-08 09:25:13Z" duration="0.001860" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1007" name="InitialWantedTier_IsPeaceful" fullname="CSVS.GodMode.Tests.ChaosSystemTests.InitialWantedTier_IsPeaceful" methodname="InitialWantedTier_IsPeaceful" classname="CSVS.GodMode.Tests.ChaosSystemTests" runstate="Runnable" seed="1136328379" result="Passed" start-time="2026-12-08 09:25:13Z" end-time="2026-12-08 09:25:13Z" duration="0.000319" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1010" name="WantedTier_EscalatesToHelicopters_AtMaxThreshold" fullname="CSVS.GodMode.Tests.ChaosSystemTests.WantedTier_EscalatesToHelicopters_AtMaxThreshold" methodname="WantedTier_EscalatesToHelicopters_AtMaxThreshold" classname="CSVS.GodMode.Tests.ChaosSystemTests" runstate="Runnable" seed="2123268504" result="Passed" start-time="2026-12-08 09:25:13Z" end-time="2026-12-08 09:25:13Z" duration="0.000257" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1009" name="WantedTier_EscalatesToPolice_AtThreshold" fullname="CSVS.GodMode.Tests.ChaosSystemTests.WantedTier_EscalatesToPolice_AtThreshold" methodname="WantedTier_EscalatesToPolice_AtThreshold" classname="CSVS.GodMode.Tests.ChaosSystemTests" runstate="Runnable" seed="1729304198" result="Passed" start-time="2026-12-08 09:25:13Z" end-time="2026-12-08 09:25:13Z" duration="0.000497" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1011" name="DestructionLogicTests" fullname="CSVS.GodMode.Tests.DestructionLogicTests" classname="CSVS.GodMode.Tests.DestructionLogicTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-08 09:25:13Z" end-time="2026-12-08 09:25:13Z" duration="0.012149" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1012" name="DebrisPoolManager_ConfiguresStandardizedBudgets" fullname="CSVS.GodMode.Tests.DestructionLogicTests.DebrisPoolManager_ConfiguresStandardizedBudgets" methodname="DebrisPoolManager_ConfiguresStandardizedBudgets" classname="CSVS.GodMode.Tests.DestructionLogicTests" runstate="Runnable" seed="575874033" result="Passed" start-time="2026-12-08 09:25:13Z" end-time="2026-12-08 09:25:13Z" duration="0.001846" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1013" name="DebrisPoolManager_EnforcesLowGraphicsCapOf50Bodies" fullname="CSVS.GodMode.Tests.DestructionLogicTests.DebrisPoolManager_EnforcesLowGraphicsCapOf50Bodies" methodname="DebrisPoolManager_EnforcesLowGraphicsCapOf50Bodies" classname="CSVS.GodMode.Tests.DestructionLogicTests" runstate="Runnable" seed="1298046281" result="Passed" start-time="2026-12-08 09:25:13Z" end-time="2026-12-08 09:25:13Z" duration="0.007951" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1014" name="FractureChunk_FreezesWhenVelocityBelowThreshold" fullname="CSVS.GodMode.Tests.DestructionLogicTests.FractureChunk_FreezesWhenVelocityBelowThreshold" methodname="FractureChunk_FreezesWhenVelocityBelowThreshold" classname="CSVS.GodMode.Tests.DestructionLogicTests" runstate="Runnable" seed="1865546490" result="Passed" start-time="2026-12-08 09:25:13Z" end-time="2026-12-08 09:25:13Z" duration="0.000980" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1015" name="FlightKinematicsTests" fullname="CSVS.GodMode.Tests.FlightKinematicsTests" classname="CSVS.GodMode.Tests.FlightKinematicsTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-08 09:25:13Z" end-time="2026-12-08 09:25:13Z" duration="0.008067" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1016" name="FlightController_InitializesInHoverMode_WithoutInput" fullname="CSVS.GodMode.Tests.FlightKinematicsTests.FlightController_InitializesInHoverMode_WithoutInput" methodname="FlightController_InitializesInHoverMode_WithoutInput" classname="CSVS.GodMode.Tests.FlightKinematicsTests" runstate="Runnable" seed="362461305" result="Passed" start-time="2026-12-08 09:25:13Z" end-time="2026-12-08 09:25:13Z" duration="0.004736" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1018" name="GroundSlam_ExactQuadraticRadialImpulseValidation" fullname="CSVS.GodMode.Tests.FlightKinematicsTests.GroundSlam_ExactQuadraticRadialImpulseValidation" methodname="GroundSlam_ExactQuadraticRadialImpulseValidation" classname="CSVS.GodMode.Tests.FlightKinematicsTests" runstate="Runnable" seed="1247486728" result="Passed" start-time="2026-12-08 09:25:13Z" end-time="2026-12-08 09:25:13Z" duration="0.001416" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1017" name="TargetMaxSpeed_ReflectsStandardizedSpeeds" fullname="CSVS.GodMode.Tests.FlightKinematicsTests.TargetMaxSpeed_ReflectsStandardizedSpeeds" methodname="TargetMaxSpeed_ReflectsStandardizedSpeeds" classname="CSVS.GodMode.Tests.FlightKinematicsTests" runstate="Runnable" seed="959690335" result="Passed" start-time="2026-12-08 09:25:13Z" end-time="2026-12-08 09:25:13Z" duration="0.000599" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestSuite" id="1062" name="Runtime" fullname="CSVS.GodMode.Tests.Runtime" runstate="Runnable" testcasecount="27" result="Passed" start-time="2026-12-08 09:25:13Z" end-time="2026-12-08 09:25:29Z" duration="15.664352" total="27" passed="27" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1022" name="Phase05B1VisualAndControlTests" fullname="CSVS.GodMode.Tests.Runtime.Phase05B1VisualAndControlTests" classname="CSVS.GodMode.Tests.Runtime.Phase05B1VisualAndControlTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-08 09:25:13Z" end-time="2026-12-08 09:25:15Z" duration="2.540502" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1024" name="Controls_Movement_Sprint_Jump_MouseLook_Scroll_AndFocusLoss_WorkCorrectly" fullname="CSVS.GodMode.Tests.Runtime.Phase05B1VisualAndControlTests.Controls_Movement_Sprint_Jump_MouseLook_Scroll_AndFocusLoss_WorkCorrectly" methodname="Controls_Movement_Sprint_Jump_MouseLook_Scroll_AndFocusLoss_WorkCorrectly" classname="CSVS.GodMode.Tests.Runtime.Phase05B1VisualAndControlTests" runstate="Runnable" seed="347671794" result="Passed" start-time="2026-12-08 09:25:13Z" end-time="2026-12-08 09:25:15Z" duration="1.743820" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1023" name="KaraikaduVisualSlice_Camera_WorldGeometry_AndAllThreeHeroes_AreVisibleAndValid" fullname="CSVS.GodMode.Tests.Runtime.Phase05B1VisualAndControlTests.KaraikaduVisualSlice_Camera_WorldGeometry_AndAllThreeHeroes_AreVisibleAndValid" methodname="KaraikaduVisualSlice_Camera_WorldGeometry_AndAllThreeHeroes_AreVisibleAndValid" classname="CSVS.GodMode.Tests.Runtime.Phase05B1VisualAndControlTests" runstate="Runnable" seed="649905006" result="Passed" start-time="2026-12-08 09:25:15Z" end-time="2026-12-08 09:25:15Z" duration="0.795137" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1025" name="Phase05B2GravityAndScaleTests" fullname="CSVS.GodMode.Tests.Runtime.Phase05B2GravityAndScaleTests" classname="CSVS.GodMode.Tests.Runtime.Phase05B2GravityAndScaleTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-08 09:25:15Z" end-time="2026-12-08 09:25:16Z" duration="0.889552" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1027" name="CustomHLSLShaders_AndGraphicsProfiles_AreValid" fullname="CSVS.GodMode.Tests.Runtime.Phase05B2GravityAndScaleTests.CustomHLSLShaders_AndGraphicsProfiles_AreValid" methodname="CustomHLSLShaders_AndGraphicsProfiles_AreValid" classname="CSVS.GodMode.Tests.Runtime.Phase05B2GravityAndScaleTests" runstate="Runnable" seed="1172257649" result="Passed" start-time="2026-12-08 09:25:15Z" end-time="2026-12-08 09:25:15Z" duration="0.014395" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1026" name="GravityService_Normal_Reduced_Zero_Overlapping_AndMultiCollider_RestoreCleanly" fullname="CSVS.GodMode.Tests.Runtime.Phase05B2GravityAndScaleTests.GravityService_Normal_Reduced_Zero_Overlapping_AndMultiCollider_RestoreCleanly" methodname="GravityService_Normal_Reduced_Zero_Overlapping_AndMultiCollider_RestoreCleanly" classname="CSVS.GodMode.Tests.Runtime.Phase05B2GravityAndScaleTests" runstate="Runnable" seed="800993080" result="Passed" start-time="2026-12-08 09:25:15Z" end-time="2026-12-08 09:25:16Z" duration="0.015959" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1028" name="KaraikaduVisualSlice_AllThreeHeroes_HaveNaturalAdultScale_AndValidGrounding" fullname="CSVS.GodMode.Tests.Runtime.Phase05B2GravityAndScaleTests.KaraikaduVisualSlice_AllThreeHeroes_HaveNaturalAdultScale_AndValidGrounding" methodname="KaraikaduVisualSlice_AllThreeHeroes_HaveNaturalAdultScale_AndValidGrounding" classname="CSVS.GodMode.Tests.Runtime.Phase05B2GravityAndScaleTests" runstate="Runnable" seed="840804431" result="Passed" start-time="2026-12-08 09:25:16Z" end-time="2026-12-08 09:25:16Z" duration="0.854744" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1029" name="Phase05BGameplayAndGroundingTests" fullname="CSVS.GodMode.Tests.Runtime.Phase05BGameplayAndGroundingTests" classname="CSVS.GodMode.Tests.Runtime.Phase05BGameplayAndGroundingTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-08 09:25:16Z" end-time="2026-12-08 09:25:18Z" duration="1.479698" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1030" name="PlayableScene_AllThreeCharacters_GroundProperly_SwitchSmoothly_AndUpdateCameraAndHUD" fullname="CSVS.GodMode.Tests.Runtime.Phase05BGameplayAndGroundingTests.PlayableScene_AllThreeCharacters_GroundProperly_SwitchSmoothly_AndUpdateCameraAndHUD" methodname="PlayableScene_AllThreeCharacters_GroundProperly_SwitchSmoothly_AndUpdateCameraAndHUD" classname="CSVS.GodMode.Tests.Runtime.Phase05BGameplayAndGroundingTests" runstate="Runnable" seed="699816144" result="Passed" start-time="2026-12-08 09:25:16Z" end-time="2026-12-08 09:25:18Z" duration="1.463744" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[CharacterSwitchManager] Switched active character to: StrengthHeroRaj
+[CharacterSwitchManager] Switched active character to: WaterGirl
+[CharacterSwitchManager] Switched active character to: OfficerLourduraj
+]]></output>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1031" name="Phase05CGComprehensiveTests" fullname="CSVS.GodMode.Tests.Runtime.Phase05CGComprehensiveTests" classname="CSVS.GodMode.Tests.Runtime.Phase05CGComprehensiveTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-08 09:25:18Z" end-time="2026-12-08 09:25:22Z" duration="4.455206" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1034" name="KevinAI_BilingualNotifications_DeliverEnglishAndTamil" fullname="CSVS.GodMode.Tests.Runtime.Phase05CGComprehensiveTests.KevinAI_BilingualNotifications_DeliverEnglishAndTamil" methodname="KevinAI_BilingualNotifications_DeliverEnglishAndTamil" classname="CSVS.GodMode.Tests.Runtime.Phase05CGComprehensiveTests" runstate="Runnable" seed="652894451" result="Passed" start-time="2026-12-08 09:25:18Z" end-time="2026-12-08 09:25:18Z" duration="0.589353" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1032" name="Officer_PoliceArmor_DeployAndRecover_PreservesState" fullname="CSVS.GodMode.Tests.Runtime.Phase05CGComprehensiveTests.Officer_PoliceArmor_DeployAndRecover_PreservesState" methodname="Officer_PoliceArmor_DeployAndRecover_PreservesState" classname="CSVS.GodMode.Tests.Runtime.Phase05CGComprehensiveTests" runstate="Runnable" seed="437702719" result="Passed" start-time="2026-12-08 09:25:18Z" end-time="2026-12-08 09:25:20Z" duration="1.818562" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1033" name="VMM112_Drive_Brake_And_TransformToMehazode_AndBack" fullname="CSVS.GodMode.Tests.Runtime.Phase05CGComprehensiveTests.VMM112_Drive_Brake_And_TransformToMehazode_AndBack" methodname="VMM112_Drive_Brake_And_TransformToMehazode_AndBack" classname="CSVS.GodMode.Tests.Runtime.Phase05CGComprehensiveTests" runstate="Runnable" seed="717949156" result="Passed" start-time="2026-12-08 09:25:20Z" end-time="2026-12-08 09:25:22Z" duration="2.030393" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1035" name="Phase061ComprehensiveTests" fullname="CSVS.GodMode.Tests.Runtime.Phase061ComprehensiveTests" classname="CSVS.GodMode.Tests.Runtime.Phase061ComprehensiveTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-08 09:25:22Z" end-time="2026-12-08 09:25:25Z" duration="2.361142" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1036" name="CharacterFaceLab_AllThreeFaces_ValidMeshesAndMaterials" fullname="CSVS.GodMode.Tests.Runtime.Phase061ComprehensiveTests.CharacterFaceLab_AllThreeFaces_ValidMeshesAndMaterials" methodname="CharacterFaceLab_AllThreeFaces_ValidMeshesAndMaterials" classname="CSVS.GodMode.Tests.Runtime.Phase061ComprehensiveTests" runstate="Runnable" seed="1414027060" result="Passed" start-time="2026-12-08 09:25:22Z" end-time="2026-12-08 09:25:23Z" duration="1.035273" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1039" name="CombatControlsLab_Biomechanics_Breakable_Door_And_Profiles" fullname="CSVS.GodMode.Tests.Runtime.Phase061ComprehensiveTests.CombatControlsLab_Biomechanics_Breakable_Door_And_Profiles" methodname="CombatControlsLab_Biomechanics_Breakable_Door_And_Profiles" classname="CSVS.GodMode.Tests.Runtime.Phase061ComprehensiveTests" runstate="Runnable" seed="1867645702" result="Passed" start-time="2026-12-08 09:25:23Z" end-time="2026-12-08 09:25:24Z" duration="0.270767" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1038" name="CombatControlsLab_Melee_Shooting_Reload_And_AmmoPersistence" fullname="CSVS.GodMode.Tests.Runtime.Phase061ComprehensiveTests.CombatControlsLab_Melee_Shooting_Reload_And_AmmoPersistence" methodname="CombatControlsLab_Melee_Shooting_Reload_And_AmmoPersistence" classname="CSVS.GodMode.Tests.Runtime.Phase061ComprehensiveTests" runstate="Runnable" seed="1732861015" result="Passed" start-time="2026-12-08 09:25:24Z" end-time="2026-12-08 09:25:24Z" duration="0.293140" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1037" name="CombatControlsLab_Postures_Sitting_Crouch_Prone_Dodge" fullname="CSVS.GodMode.Tests.Runtime.Phase061ComprehensiveTests.CombatControlsLab_Postures_Sitting_Crouch_Prone_Dodge" methodname="CombatControlsLab_Postures_Sitting_Crouch_Prone_Dodge" classname="CSVS.GodMode.Tests.Runtime.Phase061ComprehensiveTests" runstate="Runnable" seed="291220275" result="Passed" start-time="2026-12-08 09:25:24Z" end-time="2026-12-08 09:25:25Z" duration="0.744819" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1040" name="Phase062ComprehensiveTests" fullname="CSVS.GodMode.Tests.Runtime.Phase062ComprehensiveTests" classname="CSVS.GodMode.Tests.Runtime.Phase062ComprehensiveTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-08 09:25:25Z" end-time="2026-12-08 09:25:26Z" duration="0.868930" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1042" name="Karaikadu_IntegratedGameplay_Opponents_Vehicle_Skyline_Tutorial" fullname="CSVS.GodMode.Tests.Runtime.Phase062ComprehensiveTests.Karaikadu_IntegratedGameplay_Opponents_Vehicle_Skyline_Tutorial" methodname="Karaikadu_IntegratedGameplay_Opponents_Vehicle_Skyline_Tutorial" classname="CSVS.GodMode.Tests.Runtime.Phase062ComprehensiveTests" runstate="Runnable" seed="2018981941" result="Passed" start-time="2026-12-08 09:25:25Z" end-time="2026-12-08 09:25:25Z" duration="0.606258" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1041" name="MainMenu_NavigationAndSettings_WorkCleanly" fullname="CSVS.GodMode.Tests.Runtime.Phase062ComprehensiveTests.MainMenu_NavigationAndSettings_WorkCleanly" methodname="MainMenu_NavigationAndSettings_WorkCleanly" classname="CSVS.GodMode.Tests.Runtime.Phase062ComprehensiveTests" runstate="Runnable" seed="143814416" result="Passed" start-time="2026-12-08 09:25:25Z" end-time="2026-12-08 09:25:26Z" duration="0.245540" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1043" name="Phase06ComprehensiveTests" fullname="CSVS.GodMode.Tests.Runtime.Phase06ComprehensiveTests" classname="CSVS.GodMode.Tests.Runtime.Phase06ComprehensiveTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-08 09:25:26Z" end-time="2026-12-08 09:25:27Z" duration="1.304987" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1044" name="HumanSimulationLab_Blendshapes_ExpressionDeformation_Blink_And_LookAt_Work" fullname="CSVS.GodMode.Tests.Runtime.Phase06ComprehensiveTests.HumanSimulationLab_Blendshapes_ExpressionDeformation_Blink_And_LookAt_Work" methodname="HumanSimulationLab_Blendshapes_ExpressionDeformation_Blink_And_LookAt_Work" classname="CSVS.GodMode.Tests.Runtime.Phase06ComprehensiveTests" runstate="Runnable" seed="1007377753" result="Passed" start-time="2026-12-08 09:25:26Z" end-time="2026-12-08 09:25:26Z" duration="0.688647" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1045" name="PhysicsInteractionLab_Ragdoll_Recovery_Props_And_Surfaces_Work" fullname="CSVS.GodMode.Tests.Runtime.Phase06ComprehensiveTests.PhysicsInteractionLab_Ragdoll_Recovery_Props_And_Surfaces_Work" methodname="PhysicsInteractionLab_Ragdoll_Recovery_Props_And_Surfaces_Work" classname="CSVS.GodMode.Tests.Runtime.Phase06ComprehensiveTests" runstate="Runnable" seed="1194977539" result="Passed" start-time="2026-12-08 09:25:26Z" end-time="2026-12-08 09:25:27Z" duration="0.612969" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1046" name="Phase071ComprehensiveTests" fullname="CSVS.GodMode.Tests.Runtime.Phase071ComprehensiveTests" classname="CSVS.GodMode.Tests.Runtime.Phase071ComprehensiveTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-08 09:25:27Z" end-time="2026-12-08 09:25:27Z" duration="0.082112" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1047" name="T01_MapData_LoadsKaraikalInspired2KmDataset" fullname="CSVS.GodMode.Tests.Runtime.Phase071ComprehensiveTests.T01_MapData_LoadsKaraikalInspired2KmDataset" methodname="T01_MapData_LoadsKaraikalInspired2KmDataset" classname="CSVS.GodMode.Tests.Runtime.Phase071ComprehensiveTests" runstate="Runnable" seed="2080969991" result="Passed" start-time="2026-12-08 09:25:27Z" end-time="2026-12-08 09:25:27Z" duration="0.001904" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1048" name="T02_WorldToMap_And_MapToWorld_RoundTripAccuracy" fullname="CSVS.GodMode.Tests.Runtime.Phase071ComprehensiveTests.T02_WorldToMap_And_MapToWorld_RoundTripAccuracy" methodname="T02_WorldToMap_And_MapToWorld_RoundTripAccuracy" classname="CSVS.GodMode.Tests.Runtime.Phase071ComprehensiveTests" runstate="Runnable" seed="1968484977" result="Passed" start-time="2026-12-08 09:25:27Z" end-time="2026-12-08 09:25:27Z" duration="0.001123" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1049" name="T03_NavigationService_ComputesAStarBridgeRouteAcrossArasalar" fullname="CSVS.GodMode.Tests.Runtime.Phase071ComprehensiveTests.T03_NavigationService_ComputesAStarBridgeRouteAcrossArasalar" methodname="T03_NavigationService_ComputesAStarBridgeRouteAcrossArasalar" classname="CSVS.GodMode.Tests.Runtime.Phase071ComprehensiveTests" runstate="Runnable" seed="1362324682" result="Passed" start-time="2026-12-08 09:25:27Z" end-time="2026-12-08 09:25:27Z" duration="0.006184" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1050" name="T04_NavigationService_RejectsOutOfBoundsAndNaN" fullname="CSVS.GodMode.Tests.Runtime.Phase071ComprehensiveTests.T04_NavigationService_RejectsOutOfBoundsAndNaN" methodname="T04_NavigationService_RejectsOutOfBoundsAndNaN" classname="CSVS.GodMode.Tests.Runtime.Phase071ComprehensiveTests" runstate="Runnable" seed="1317466042" result="Passed" start-time="2026-12-08 09:25:27Z" end-time="2026-12-08 09:25:27Z" duration="0.001177" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1051" name="T05_NavigationService_OffRouteRecalculation_And_Arrival" fullname="CSVS.GodMode.Tests.Runtime.Phase071ComprehensiveTests.T05_NavigationService_OffRouteRecalculation_And_Arrival" methodname="T05_NavigationService_OffRouteRecalculation_And_Arrival" classname="CSVS.GodMode.Tests.Runtime.Phase071ComprehensiveTests" runstate="Runnable" seed="2127728590" result="Passed" start-time="2026-12-08 09:25:27Z" end-time="2026-12-08 09:25:27Z" duration="0.002318" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1052" name="T06_WorldMapUI_Themes_ZoomPanRecenter_Filters_Search_And_InputIsolation" fullname="CSVS.GodMode.Tests.Runtime.Phase071ComprehensiveTests.T06_WorldMapUI_Themes_ZoomPanRecenter_Filters_Search_And_InputIsolation" methodname="T06_WorldMapUI_Themes_ZoomPanRecenter_Filters_Search_And_InputIsolation" classname="CSVS.GodMode.Tests.Runtime.Phase071ComprehensiveTests" runstate="Runnable" seed="2049697148" result="Passed" start-time="2026-12-08 09:25:27Z" end-time="2026-12-08 09:25:27Z" duration="0.002195" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1053" name="T07_SaveLoad_PersistsAndRestoresActiveWaypoint" fullname="CSVS.GodMode.Tests.Runtime.Phase071ComprehensiveTests.T07_SaveLoad_PersistsAndRestoresActiveWaypoint" methodname="T07_SaveLoad_PersistsAndRestoresActiveWaypoint" classname="CSVS.GodMode.Tests.Runtime.Phase071ComprehensiveTests" runstate="Runnable" seed="1499375000" result="Passed" start-time="2026-12-08 09:25:27Z" end-time="2026-12-08 09:25:27Z" duration="0.049765" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1054" name="Phase07ComprehensiveTests" fullname="CSVS.GodMode.Tests.Runtime.Phase07ComprehensiveTests" classname="CSVS.GodMode.Tests.Runtime.Phase07ComprehensiveTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-08 09:25:27Z" end-time="2026-12-08 09:25:29Z" duration="1.679892" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1055" name="OpenWorld_ChunkStreaming_LoadAndUnload_WorkByDistance" fullname="CSVS.GodMode.Tests.Runtime.Phase07ComprehensiveTests.OpenWorld_ChunkStreaming_LoadAndUnload_WorkByDistance" methodname="OpenWorld_ChunkStreaming_LoadAndUnload_WorkByDistance" classname="CSVS.GodMode.Tests.Runtime.Phase07ComprehensiveTests" runstate="Runnable" seed="813326070" result="Passed" start-time="2026-12-08 09:25:27Z" end-time="2026-12-08 09:25:28Z" duration="0.578776" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1057" name="OpenWorld_SaveAndLoad_PreservesStateAndPosition" fullname="CSVS.GodMode.Tests.Runtime.Phase07ComprehensiveTests.OpenWorld_SaveAndLoad_PreservesStateAndPosition" methodname="OpenWorld_SaveAndLoad_PreservesStateAndPosition" classname="CSVS.GodMode.Tests.Runtime.Phase07ComprehensiveTests" runstate="Runnable" seed="1217920071" result="Passed" start-time="2026-12-08 09:25:28Z" end-time="2026-12-08 09:25:28Z" duration="0.386555" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1056" name="OpenWorld_Traffic_Signals_And_Pedestrian_Behavior" fullname="CSVS.GodMode.Tests.Runtime.Phase07ComprehensiveTests.OpenWorld_Traffic_Signals_And_Pedestrian_Behavior" methodname="OpenWorld_Traffic_Signals_And_Pedestrian_Behavior" classname="CSVS.GodMode.Tests.Runtime.Phase07ComprehensiveTests" runstate="Runnable" seed="1929742164" result="Passed" start-time="2026-12-08 09:25:28Z" end-time="2026-12-08 09:25:29Z" duration="0.712055" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+            </test-suite>
+            <test-suite type="TestFixture" id="1019" name="SuperStrengthTests" fullname="CSVS.GodMode.Tests.SuperStrengthTests" classname="CSVS.GodMode.Tests.SuperStrengthTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-08 09:25:29Z" end-time="2026-12-08 09:25:29Z" duration="0.017861" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1020" name="GrabSystem_StartsWithoutHoldingObject" fullname="CSVS.GodMode.Tests.SuperStrengthTests.GrabSystem_StartsWithoutHoldingObject" methodname="GrabSystem_StartsWithoutHoldingObject" classname="CSVS.GodMode.Tests.SuperStrengthTests" runstate="Runnable" seed="1325183238" result="Passed" start-time="2026-12-08 09:25:29Z" end-time="2026-12-08 09:25:29Z" duration="0.000997" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1021" name="ThrowVelocity_CalculatesLinearMomentumVector" fullname="CSVS.GodMode.Tests.SuperStrengthTests.ThrowVelocity_CalculatesLinearMomentumVector" methodname="ThrowVelocity_CalculatesLinearMomentumVector" classname="CSVS.GodMode.Tests.SuperStrengthTests" runstate="Runnable" seed="393573060" result="Passed" start-time="2026-12-08 09:25:29Z" end-time="2026-12-08 09:25:29Z" duration="0.000356" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Saving results to: C:/Users/Admin/AppData/LocalLow/CSVS IT Tech/Power Unknown\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

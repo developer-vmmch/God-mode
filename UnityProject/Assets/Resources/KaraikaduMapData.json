@@ -1,0 +1,405 @@
+{
+  "attribution": "Geographically inspired by Karaikal, Puducherry (OpenStreetMap contributors, ODbL; Karaikal CDP 2041). Fictionalized as Karaikadu 2040.",
+  "originLat": 10.9254,
+  "originLon": 79.838,
+  "playableHalfSizeMetres": 1000.0,
+  "expansionHalfSizeMetres": 2500.0,
+  "nodes": [
+    {
+      "id": "central",
+      "name": "Karaikadu Central",
+      "x": 0.0,
+      "z": 0.0,
+      "roadClass": "Main",
+      "mehazode": true
+    },
+    {
+      "id": "central_n",
+      "name": "Avenue North",
+      "x": 0.0,
+      "z": 180.0,
+      "roadClass": "Main",
+      "mehazode": true
+    },
+    {
+      "id": "police_hq",
+      "name": "Police HQ",
+      "x": 260.0,
+      "z": 180.0,
+      "roadClass": "Main",
+      "mehazode": true
+    },
+    {
+      "id": "beach_n",
+      "name": "North Promenade",
+      "x": 680.0,
+      "z": 180.0,
+      "roadClass": "Coastal",
+      "mehazode": true
+    },
+    {
+      "id": "beach",
+      "name": "Karaikadu Beach",
+      "x": 680.0,
+      "z": 0.0,
+      "roadClass": "Coastal",
+      "mehazode": true
+    },
+    {
+      "id": "kottucherry",
+      "name": "Kottucherry",
+      "x": 120.0,
+      "z": 720.0,
+      "roadClass": "Main",
+      "mehazode": true
+    },
+    {
+      "id": "nedungadu",
+      "name": "Nedungadu",
+      "x": -620.0,
+      "z": 760.0,
+      "roadClass": "Secondary",
+      "mehazode": true
+    },
+    {
+      "id": "thirunallar",
+      "name": "Thirunallar",
+      "x": -780.0,
+      "z": 180.0,
+      "roadClass": "Main",
+      "mehazode": true
+    },
+    {
+      "id": "hospital",
+      "name": "Municipal Hospital",
+      "x": -320.0,
+      "z": 180.0,
+      "roadClass": "Main",
+      "mehazode": true
+    },
+    {
+      "id": "bridge_c_n",
+      "name": "Arasalar Bridge N",
+      "x": 0.0,
+      "z": -150.0,
+      "roadClass": "Bridge",
+      "mehazode": true
+    },
+    {
+      "id": "bridge_c_s",
+      "name": "Arasalar Bridge S",
+      "x": 0.0,
+      "z": -290.0,
+      "roadClass": "Bridge",
+      "mehazode": true
+    },
+    {
+      "id": "bridge_e_n",
+      "name": "Coastal Bridge N",
+      "x": 680.0,
+      "z": -150.0,
+      "roadClass": "Bridge",
+      "mehazode": true
+    },
+    {
+      "id": "bridge_e_s",
+      "name": "Coastal Bridge S",
+      "x": 680.0,
+      "z": -290.0,
+      "roadClass": "Bridge",
+      "mehazode": true
+    },
+    {
+      "id": "neravy",
+      "name": "Neravy",
+      "x": -480.0,
+      "z": -460.0,
+      "roadClass": "Secondary",
+      "mehazode": true
+    },
+    {
+      "id": "tr_pattinam",
+      "name": "T.R. Pattinam",
+      "x": 180.0,
+      "z": -720.0,
+      "roadClass": "Main",
+      "mehazode": true
+    },
+    {
+      "id": "port",
+      "name": "Port District",
+      "x": 720.0,
+      "z": -840.0,
+      "roadClass": "Main",
+      "mehazode": true
+    },
+    {
+      "id": "research",
+      "name": "CSVS Research Wing",
+      "x": 320.0,
+      "z": -380.0,
+      "roadClass": "Secondary",
+      "mehazode": false
+    },
+    {
+      "id": "safehouse",
+      "name": "Coastal Safe House",
+      "x": 520.0,
+      "z": 420.0,
+      "roadClass": "Lane",
+      "mehazode": false
+    }
+  ],
+  "edges": [
+    {
+      "from": "central",
+      "to": "central_n"
+    },
+    {
+      "from": "central_n",
+      "to": "police_hq"
+    },
+    {
+      "from": "police_hq",
+      "to": "beach_n"
+    },
+    {
+      "from": "beach_n",
+      "to": "beach"
+    },
+    {
+      "from": "central",
+      "to": "beach"
+    },
+    {
+      "from": "central_n",
+      "to": "kottucherry"
+    },
+    {
+      "from": "kottucherry",
+      "to": "nedungadu"
+    },
+    {
+      "from": "nedungadu",
+      "to": "thirunallar"
+    },
+    {
+      "from": "thirunallar",
+      "to": "hospital"
+    },
+    {
+      "from": "hospital",
+      "to": "central_n"
+    },
+    {
+      "from": "central",
+      "to": "bridge_c_n"
+    },
+    {
+      "from": "bridge_c_n",
+      "to": "bridge_c_s"
+    },
+    {
+      "from": "beach",
+      "to": "bridge_e_n"
+    },
+    {
+      "from": "bridge_e_n",
+      "to": "bridge_e_s"
+    },
+    {
+      "from": "bridge_c_s",
+      "to": "neravy"
+    },
+    {
+      "from": "bridge_c_s",
+      "to": "tr_pattinam"
+    },
+    {
+      "from": "bridge_c_s",
+      "to": "research"
+    },
+    {
+      "from": "research",
+      "to": "tr_pattinam"
+    },
+    {
+      "from": "neravy",
+      "to": "tr_pattinam"
+    },
+    {
+      "from": "tr_pattinam",
+      "to": "port"
+    },
+    {
+      "from": "bridge_e_s",
+      "to": "port"
+    },
+    {
+      "from": "police_hq",
+      "to": "safehouse"
+    },
+    {
+      "from": "safehouse",
+      "to": "kottucherry"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "lm_central",
+      "name": "Karaikadu Central",
+      "category": "Shop",
+      "x": 0.0,
+      "z": 0.0,
+      "implemented": true
+    },
+    {
+      "id": "lm_police_hq",
+      "name": "Police HQ",
+      "category": "PoliceHQ",
+      "x": 260.0,
+      "z": 180.0,
+      "implemented": true
+    },
+    {
+      "id": "lm_beach",
+      "name": "Karaikadu Beach",
+      "category": "Beach",
+      "x": 680.0,
+      "z": 0.0,
+      "implemented": true
+    },
+    {
+      "id": "lm_port",
+      "name": "Port District",
+      "category": "Port",
+      "x": 720.0,
+      "z": -840.0,
+      "implemented": true
+    },
+    {
+      "id": "lm_kottucherry",
+      "name": "Kottucherry",
+      "category": "District",
+      "x": 120.0,
+      "z": 720.0,
+      "implemented": true
+    },
+    {
+      "id": "lm_nedungadu",
+      "name": "Nedungadu",
+      "category": "District",
+      "x": -620.0,
+      "z": 760.0,
+      "implemented": true
+    },
+    {
+      "id": "lm_thirunallar",
+      "name": "Thirunallar",
+      "category": "District",
+      "x": -780.0,
+      "z": 180.0,
+      "implemented": true
+    },
+    {
+      "id": "lm_neravy",
+      "name": "Neravy",
+      "category": "District",
+      "x": -480.0,
+      "z": -460.0,
+      "implemented": true
+    },
+    {
+      "id": "lm_trp",
+      "name": "T.R. Pattinam",
+      "category": "District",
+      "x": 180.0,
+      "z": -720.0,
+      "implemented": true
+    },
+    {
+      "id": "lm_hospital",
+      "name": "Municipal Hospital",
+      "category": "Hospital",
+      "x": -320.0,
+      "z": 180.0,
+      "implemented": true
+    },
+    {
+      "id": "lm_research",
+      "name": "CSVS Research Wing",
+      "category": "Research",
+      "x": 320.0,
+      "z": -380.0,
+      "implemented": true
+    },
+    {
+      "id": "lm_safehouse",
+      "name": "Coastal Safe House",
+      "category": "SafeHouse",
+      "x": 520.0,
+      "z": 420.0,
+      "implemented": true
+    },
+    {
+      "id": "lm_garage",
+      "name": "VMM-112 Garage",
+      "category": "Garage",
+      "x": 220.0,
+      "z": 140.0,
+      "implemented": true
+    },
+    {
+      "id": "lm_charge",
+      "name": "Core Charging Bay",
+      "category": "Charging",
+      "x": -20.0,
+      "z": 30.0,
+      "implemented": true
+    }
+  ],
+  "arasalarRiver": [
+    {
+      "x": -1000.0,
+      "z": -230.0
+    },
+    {
+      "x": -450.0,
+      "z": -195.0
+    },
+    {
+      "x": 0.0,
+      "z": -220.0
+    },
+    {
+      "x": 420.0,
+      "z": -235.0
+    },
+    {
+      "x": 1000.0,
+      "z": -215.0
+    }
+  ],
+  "coastline": [
+    {
+      "x": 740.0,
+      "z": 1000.0
+    },
+    {
+      "x": 760.0,
+      "z": 500.0
+    },
+    {
+      "x": 735.0,
+      "z": 0.0
+    },
+    {
+      "x": 755.0,
+      "z": -450.0
+    },
+    {
+      "x": 790.0,
+      "z": -1000.0
+    }
+  ]
+}

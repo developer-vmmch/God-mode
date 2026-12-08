@@ -11,10 +11,16 @@ namespace CSVS.GodMode.World
     public class WorldChunkStreamer : MonoBehaviour
     {
         [Header("Chunk Streaming Configuration")]
-        [SerializeField] private float chunkSize = 125f;
-        [SerializeField] private float loadRadius = 220f;
-        [SerializeField] private float unloadRadius = 290f;
+        [SerializeField] private float chunkSize = 250f;
+        [SerializeField] private float loadRadius = 320f;
+        [SerializeField] private float unloadRadius = 420f;
         [SerializeField] private float updateInterval = 0.25f;
+
+        public void ConfigureRadii(float load, float unload)
+        {
+            loadRadius = Mathf.Max(50f, load);
+            unloadRadius = Mathf.Max(loadRadius + 40f, unload);
+        }
 
         public int TotalChunkCount => _chunks.Count;
         public int ActiveChunkCount
